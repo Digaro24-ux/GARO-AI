@@ -867,6 +867,18 @@ html.in-call body{overflow:hidden}
 .gc-int[hidden]{display:none}
 .gcallscr .c-bar{display:flex}
 @media (prefers-reduced-motion:reduce){.gc-orb::before,.gc-orb::after,.gcallscr .c-av{animation:none!important}}
+
+/* Ask Garo upgrade: menu above the panel, chips that wrap, modes, file highlight */
+.ide-menu{z-index:70}.ide-dlg{z-index:80}
+.ai-chips{flex-wrap:wrap;overflow:visible;gap:4px;padding:0 12px 6px}.ai-chips button{padding:4px 9px;font-size:.72rem;white-space:normal;text-align:left;line-height:1.2}
+.ai-modes{display:flex;gap:4px;padding:5px 12px 4px;flex-wrap:wrap}.ai-modes button{background:transparent;border:1px solid var(--ide-line);color:var(--ide-mut);border-radius:999px;padding:3px 9px;font-size:.72rem;cursor:pointer}
+.ai-modes button[aria-checked=true]{background:var(--ide-panel2);color:var(--ide-acc);border-color:var(--ide-acc)}
+.ai-tools{flex-wrap:wrap}.ai-tools button.txt{padding:3px 10px}
+.ai-src{font-size:.76rem;color:var(--ide-mut);margin-top:6px;word-break:break-word;line-height:1.5}.ai-src a{color:var(--ide-acc)}
+.ai-done .fl{background:var(--ide-panel2);border:1px solid var(--ide-acc);color:var(--ide-ink)}
+.ide-f.fresh{animation:idefresh 2.6s ease 1;box-shadow:inset 2px 0 0 var(--ide-acc)}.ide-f .nw{font-size:.62rem;font-weight:700;color:#06231a;background:var(--ide-acc);border-radius:6px;padding:1px 5px}
+@keyframes idefresh{0%,60%{background:color-mix(in srgb,var(--ide-acc) 30%,transparent)}100%{background:none}}
+@media (prefers-reduced-motion:reduce){.ide-f.fresh{animation:none}}
 </style>
 <style id="gs-css">
 .sicon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}
@@ -1034,7 +1046,7 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
      <div class="lrow"><span>Garo Think</span><span class="c-sky">Writing and research</span></div>
      <div class="lrow"><span>Garo Code</span><span class="c-amb">Programming and Build Mode</span></div>
      <div class="lrow"><span>Garo Image</span><span class="c-amb">Creates pictures (FLUX.1 Schnell)</span></div>
-     <div class="lrow"><span>Garo Vision</span><span class="c-amb">Looks at pictures (Moondream 3.1)</span></div>
+     <div class="lrow"><span>Garo Vision</span><span class="c-amb">Looks at pictures (Gemma 3)</span></div>
      <div class="lrow"><span>Speech to text</span><span>Browser + Whisper tiny</span></div>
      <div class="lrow"><span>Accounts and storage</span><span>Supabase</span></div>
      <div class="lrow"><span>Hosting</span><span>Oracle Cloud Free Tier</span></div>
@@ -1048,10 +1060,10 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
    <details><summary>Who is the owner of GARO AI?</summary><p>GARO AI is owned by <b>Divinewill Gopeh Inyang</b>, also known as <b>Divine Gopeh</b>: a young Nigerian web developer who studied at the University of the People. Born on 24 October 2003. Dark in complexion.</p></details>
    <details><summary>Is it really free?</summary><p>Yes. There are no per-message charges. It runs on a free server, so it is shared and has fair-use limits.</p></details>
    <details><summary>Is the chat unlimited?</summary><p>There is no fixed message cap by default, but the server has limited power. When several people chat at once, replies queue, and each account has a per-minute limit to keep things fair. The administrator can also give an account extra free usage, or set a daily allowance, for a period of time.</p></details>
-   <details><summary>Can Garo read or create images?</summary><p>Yes, both. <b>Read:</b> attach a picture in a chat (or press + then Understand Image), type your question and press send. Garo looks at the picture and answers using Moondream 3.1. <b>Create:</b> press + then Generate Image (or pick Garo Image in the model list), describe the picture and send. Garo draws it with FLUX.1 Schnell, saves it to My files and shows a Download button. Garo only uses an AI model on a picture when you press send. Videos are not supported yet.</p></details>
-   <details><summary>Which models does Garo use?</summary><p>Five. Garo Chat, Garo Think and Garo Code run on GARO AI's private server for text. Garo Image (FLUX.1 Schnell) creates pictures and Garo Vision (Moondream 3.1) looks at pictures. Both picture models run on Cloudflare Workers AI, always through GARO AI's own server, so no access keys are ever in your browser.</p></details>
+   <details><summary>Can Garo read or create images?</summary><p>Yes, both. <b>Read:</b> attach a picture in a chat (or press + then Understand Image), type your question and press send. Garo looks at the picture and answers using Gemma 3 on GARO AI's own server. <b>Create:</b> press + then Generate Image (or pick Garo Image in the model list), describe the picture and send. Garo draws it with FLUX.1 Schnell, saves it to My files and shows a Download button. Garo only uses an AI model on a picture when you press send. Videos are not supported yet.</p></details>
+   <details><summary>Which models does Garo use?</summary><p>Five. Garo Chat, Garo Think and Garo Code run on GARO AI's private server for text. Garo Image (FLUX.1 Schnell) creates pictures and Garo Vision (Gemma 3) looks at pictures and runs on GARO AI's private server like the text models. Garo Image runs on Cloudflare Workers AI, always through GARO AI's own server, so no access keys are ever in your browser.</p></details>
    <details><summary>Are there limits on pictures?</summary><p>Yes. The two picture models share one small free daily allowance, and each account also has its own daily limit. When the shared allowance is nearly used up, picture features pause for everyone and the app shows when they return (they come back automatically at 00:00 UTC, which is 1 AM in Nigeria). Normal chat, groups, private messages and sharing pictures with friends are not affected.</p></details>
-   <details><summary>Do pictures I share with friends go to the AI?</summary><p>No. Pictures you send in groups, private chats or to the Administrator are only stored and delivered. They never reach FLUX or Moondream. Only the two buttons that say Generate Image and Understand Image, or sending a picture you attached in a chat, use those models.</p></details>
+   <details><summary>Do pictures I share with friends go to the AI?</summary><p>No. Pictures you send in groups, private chats or to the Administrator are only stored and delivered. They never reach the picture models (FLUX or Gemma). Only the two buttons that say Generate Image and Understand Image, or sending a picture you attached in a chat, use those models.</p></details>
    <details><summary>Can I message a group member privately?</summary><p>Yes. Tap a member's name or picture in a group (or in Group info) to see their profile card, then press Message. You can also long-press a group message and choose Reply privately. Only the two of you can read a private chat, not other members and not group admins. You can block anyone from their profile.</p></details>
    <details><summary>What is "View once"?</summary><p>When you send a picture in a group, a private chat or to the Administrator you can switch on View once. The receiver taps to open it one time, and it is then locked and erased from our storage soon after. No website can stop a screenshot or a photo of the screen, so only share what you trust the receiver with.</p></details>
    <details><summary>Who can change the group picture?</summary><p>Only group admins and the owner. The person who creates a group is its owner and is always an admin. Anyone can tap the group picture to view it.</p></details>
@@ -1318,10 +1330,11 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
  <div class="ide-menu" id="ide-menu" role="menu" hidden></div>
  <div class="ide-dlg" id="ide-dlg" hidden><div class="ide-card" role="dialog" aria-modal="true" id="ide-dcard"></div></div>
 <aside class="ide-ai" id="ide-ai" aria-label="Ask Garo" hidden>
-  <div class="ai-h"><b>✨ Ask Garo</b><span class="ai-sub">Describe it. Garo writes the files, then runs them.</span><button type="button" class="ib sm" id="ide-ai-x" aria-label="Close Ask Garo">✕</button></div>
+  <div class="ai-h"><b>✨ Ask Garo</b><span class="ai-sub">Ask a question or describe what to build.</span><button type="button" class="ib sm" id="ide-ai-x" aria-label="Close Ask Garo">✕</button></div>
   <div class="ai-log" id="ide-ailog" role="log" aria-live="polite"></div>
+  <div class="ai-modes" id="ide-aimodes" role="radiogroup" aria-label="What should Garo do"><button type="button" role="radio" data-m="auto" aria-checked="true" title="Garo decides: research or build">✨ Auto</button><button type="button" role="radio" data-m="research" aria-checked="false" title="Answer questions with web research">🔎 Research</button><button type="button" role="radio" data-m="build" aria-checked="false" title="Write or change code with Garo Code">🛠 Build</button></div>
   <div class="ai-chips" id="ide-aichips"></div>
-  <div class="ai-in"><textarea id="ide-aiq" rows="2" maxlength="4000" placeholder="e.g. Build a landing page for a coffee shop" aria-label="Tell Garo what to build or change"></textarea><button type="button" id="ide-aisend" class="ide-go" aria-label="Send">↑</button><button type="button" id="ide-aistop" class="ide-go stop" hidden aria-label="Stop">■</button></div>
+  <div class="ai-in"><textarea id="ide-aiq" rows="2" maxlength="4000" placeholder="Ask anything, or describe what to build…" aria-label="Ask Garo a question or tell it what to build or change"></textarea><button type="button" id="ide-aisend" class="ide-go" aria-label="Send">↑</button><button type="button" id="ide-aistop" class="ide-go stop" hidden aria-label="Stop">■</button></div>
   <label class="ai-opt"><input type="checkbox" id="ide-aiauto" checked> Run automatically after Garo writes code</label>
  </aside>
  <input type="file" id="ide-file" multiple hidden>
@@ -1783,7 +1796,7 @@ function buildModelMenu(){
     b.append(el('span',null,el('b',{textContent:gname(o.value)}),el('small',{textContent:(GM[o.value]||{}).description||''})));
     b.onclick=()=>{ setModel(o.value); closePops(); }; m.append(b); }
   m.append(document.createElement('hr'));
-  for(const [name,desc,fn,on] of [['Garo Image','Creates pictures from your description (FLUX.1 Schnell)',()=>toggleMode('image','Generate Image')(),mode==='image'],['Garo Vision','Looks at a picture and answers your question (Moondream 3.1)',()=>openUnderstand(),false]]){
+  for(const [name,desc,fn,on] of [['Garo Image','Creates pictures from your description (FLUX.1 Schnell)',()=>toggleMode('image','Generate Image')(),mode==='image'],['Garo Vision','Looks at a picture and answers your question (Gemma 3)',()=>openUnderstand(),false]]){
     const b=document.createElement('button'); b.type='button'; b.setAttribute('role','option'); b.setAttribute('aria-selected',on); b.append(el('span',null,el('b',{textContent:name}),el('small',{textContent:desc}))); b.onclick=()=>{ closePops(); fn(); }; m.append(b); }
 }
 function setModel(id,auto){ $('model').value=id; if(!auto) lastManual=id; setPref('dv-model',lastManual||id); syncCaps(); }
@@ -2388,6 +2401,14 @@ window.generateImage=async function(text){
   finally{ setBusy(false); render(); await save(); renderList(); refreshImgStatus(); }
 };
 
+
+/* Garo Vision: Gemma 3 on GARO AI's own server. Pictures go to the same /v1/chat as text; the gateway sends them to garo-vision. */
+async function visionAsk(dataUrl,question,onToken){
+  const b64=String(dataUrl).replace(/^data:[^,]*,/,'');
+  try{ return await garoStream({messages:[{role:'user',content:question||'Describe this image.',images:[b64]}],mode:'chat',model:'garo-vision',images:[b64],signal:AbortSignal.timeout(180000),onToken}); }
+  catch(e){ const m=String(e&&e.message||''); if(/not found|404/i.test(m)) e.message='Garo Vision is not switched on on the server yet. Everything else keeps working.'; else if(e&&e.name==='TimeoutError') e.message='Looking at the picture took too long. Try a smaller picture or try again.'; throw e; }
+}
+window.visionAsk=visionAsk;
 /* ----- Understand Image (explicit: pick, preview, ask) ----- */
 async function downscale(file,max){ const url=URL.createObjectURL(file);
   try{ const img=await new Promise((ok,no)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=()=>no(new Error('Could not read that image.')); i.src=url; });
@@ -2401,26 +2422,26 @@ window.openUnderstand=function(){
     let data; try{ data=await downscale(f,1024); }catch(e){ toast(e.message); return; }   // preview only: nothing is sent anywhere yet
     openSheet('Understand Image',b=>{
       const pv=el('img',{className:'undpv',src:data,alt:'Selected image'}); const q=el('input',{type:'text',maxLength:500,placeholder:'What would you like to know? (optional)',value:''}); q.setAttribute('aria-label','Question about the image');
-      const note=el('p',{className:'hint',textContent:'Garo only looks at this image when you press Ask Garo. It uses part of today\'s shared image allowance.'});
+      const note=el('p',{className:'hint',textContent:'Garo only looks at this image when you press Ask Garo. The picture is sent to GARO AI\'s own server to be read.'});
       const ask=el('button',{type:'button',className:'btn',textContent:'Ask Garo'}), no=el('button',{type:'button',className:'btn ghost',textContent:'Cancel'}); no.onclick=()=>{ $('sheet').hidden=true; };
       ask.onclick=async()=>{ if(busy) return; ask.disabled=true; ask.textContent='Looking…'; const question=q.value.trim()||'Describe this image.';
         cur.messages.push({role:'user',content:question,att:[{kind:'image',name:f.name}]}); if(cur.title==='New Chat') cur.title=makeTitle(question);
         const a={role:'assistant',content:'',status:'👁 Looking at your image…'}; cur.messages.push(a); $('sheet').hidden=true; render(); setBusy(true);
-        try{ const j=await imgCall('/v1/image/understand',{image:data,question,task:q.value.trim()?'query':'caption'}); a.content=j.answer; }catch(e){ a.error=true; a.content='⚠ '+e.message; }
-        finally{ a.status=''; setBusy(false); render(); await save(); renderList(); refreshImgStatus(); } };
+        try{ a.content=await visionAsk(data,question,t=>{ a.status=''; a.content=t; paintLast(); }); }catch(e){ a.error=true; a.content='⚠ '+e.message; }
+        finally{ a.status=''; setBusy(false); render(); await save(); renderList(); } };
       q.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); ask.click(); } };
       b.append(pv,q,note,el('div',{className:'undrow'},ask,no)); setTimeout(()=>q.focus(),50); }); };
   inp.click();
 };
-/* Image attached in a normal chat: pressing Send with a picture attached IS the explicit request, so it is answered by Moondream.
+/* Image attached in a normal chat: pressing Send with a picture attached IS the explicit request, so it is answered by Garo Vision (Gemma).
    Choosing or previewing the picture never calls any AI. */
 window.imageChatSend=async function(text,img){
   if(busy) return; const question=(text||'').trim()||'Describe this image.';
   cur.messages.push({role:'user',content:question,att:[{kind:'image',name:img.name}]}); if(cur.title==='New Chat') cur.title=makeTitle(question);
   const a={role:'assistant',content:'',status:'👁 Looking at your image…'}; cur.messages.push(a); render(); setBusy(true);
-  try{ const j=await imgCall('/v1/image/understand',{image:img.dataUrl,question,task:(text||'').trim()?'query':'caption'}); a.content=j.answer; }
+  try{ a.content=await visionAsk(img.dataUrl,question,t=>{ a.status=''; a.content=t; paintLast(); }); }
   catch(e){ a.error=true; a.content='⚠ '+e.message; }
-  finally{ a.status=''; setBusy(false); render(); await save(); renderList(); refreshImgStatus(); } };
+  finally{ a.status=''; setBusy(false); render(); await save(); renderList(); } };
 window.downscaleImage=downscale;
 })();
 
@@ -3017,7 +3038,7 @@ async function loadCf(){
   const state=!d.enabled?['Switched off in server settings','var(--bad)']:d.locked?['Paused until 00:00 UTC'+(d.lock_reason?' · '+d.lock_reason:''),'var(--bad)']:!d.configured?['Cloudflare keys not set','var(--bad)']:['Running','var(--ok)'];
   body.append(el('div',{className:'dgrid'},card('Status',state[0],'',state[1]),card('Used today',d.used+' / '+d.hard_stop,pct+'% of the daily limit'),card('Left for users',String(Math.max(0,userCap-d.used)),'users stop at '+userCap),card('Left for you',String(d.remaining),d.admin_reserve+' kept back for admins')));
   const bar=el('div',{style:'height:10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);overflow:hidden;margin:4px 0 12px'},el('div',{style:'height:100%;width:'+pct+'%;background:'+(pct>85?'var(--bad)':'var(--sky)')})); bar.setAttribute('role','img'); bar.setAttribute('aria-label',pct+' percent of today\'s image allowance used'); body.append(bar);
-  const mods=[['image_generation','Generate Image (FLUX)',d.images_per_user_per_day+' per person a day'],['image_understanding','Understand Image (Moondream)',d.questions_per_user_per_day+' per person a day']];
+  const mods=[['image_generation','Generate Image (FLUX)',d.images_per_user_per_day+' per person a day']];
   const mp=pane('Features');
   for(const [op,name,lim] of mods){ const on=(d.models||{})[op]!==false;
     mp.append(el('div',{style:'display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0'},el('span',{style:'flex:1;min-width:200px'},el('b',{textContent:name+' · '+(on?'on':'OFF'),style:'color:'+(on?'var(--ok)':'var(--bad)')}),el('small',{className:'hint',textContent:' '+lim,style:'display:block'})),
@@ -3281,11 +3302,11 @@ function applyStyle(messages,d){
   out[i].content=typeof c==='string'?c+note:c; return out;
 }
 /* ---------- talking to Garo (chat and groups share this) ---------- */
-async function garoStream({messages,mode:md2,model,onToken,onSources,web,query,signal}){
+async function garoStream({messages,mode:md2,model,onToken,onSources,web,query,signal,images}){
   const tok=user?await token():null; if(user&&!tok) throw new Error('Your session expired. Please sign in again.');
   const p=user?prefs():{}; if(user&&(md2==='chat'||!md2)) messages=applyStyle(messages,p.detail);
   const res=await fetch(CFG.API_URL+(user?'/v1/chat':'/v1/peek'),{method:'POST',signal,headers:{...(tok?{Authorization:'Bearer '+tok}:{}),'Content-Type':'application/json'},
-    body:JSON.stringify(user?{model:model||$('model').value,messages,mode:md2,style:p.cite,detail:p.detail,name:callme(),...(web?{web:true,query}:{})}:{messages})});
+    body:JSON.stringify(user?{model:model||$('model').value,messages,mode:md2,style:p.cite,detail:p.detail,name:callme(),...(web?{web:true,query}:{}),...(images&&images.length?{images}:{})}:{messages})});
   const left=res.headers.get('X-Peek-Remaining'); if(!user&&left!==null) setPeekLeft(+left);
   if(!res.ok){ let d=''; try{ d=(await res.json()).detail; }catch{}
     throw new Error(res.status===429?(user?'You are sending messages too quickly. Wait a moment.':'You have used your free Sneak Peek messages for now. Create a free account to keep chatting.'):res.status===401?'Your session expired. Please sign in again.':(d||'Server error '+res.status)); }
@@ -4169,7 +4190,7 @@ async function savePriv(patch){
 
 /* ---------- notification centre ---------- */
 const N={list:[],ann:[],filter:'all',ch:null,poll:null,seen:new Set()};
-const NICON={message:'💬',mention:'＠',mention_all:'📣',reply:'↩️',group_event:'👥',admin_message:'🛡',birthday:'🎂',announcement:'📢',system:'ℹ️',invite:'✉️',ticket:'🎫'};
+const NICON={message:'💬',mention:'＠',mention_all:'📣',reply:'↩️',group_event:'👥',admin_message:'🛡',birthday:'🎂',announcement:'📢',system:'ℹ️',invite:'✉️',ticket:'🎫',dm:'✉️',call:'📵'};
 const annRead=()=>{ try{ return new Set(JSON.parse(lsGet('dv-ann-read-'+(user&&user.id))||'[]')); }catch{ return new Set(); } };
 function allNotifs(){
   const r=annRead(), a=N.ann.map(x=>({id:'ann:'+x.id,type:'announcement',title:x.title,body:x.body,created_at:x.published_at||x.created_at,read_at:r.has(x.id)?'1':null,count:1,_ann:x}));
@@ -4185,7 +4206,7 @@ function paintBadge(){ const c=unreadN(); for(const id of ['bell-n','g-bell-n','
   const adm=N.list.filter(n=>!n.read_at&&n.type==='admin_message').length, ab=$('adm-n'); if(ab){ ab.textContent=adm; ab.hidden=!adm; } }
 function paintNotifs(){
   paintBadge(); const box=$('notif-list'); if(!box||$('notif').hidden) return; box.innerHTML='';
-  const f=N.filter, rows=allNotifs().filter(n=>f==='all'||(f==='unread'&&!n.read_at)||(f==='mentions'&&['mention','mention_all','reply'].includes(n.type))||(f==='groups'&&['message','group_event','mention','mention_all','reply','invite'].includes(n.type))||(f==='admin'&&['admin_message','announcement','system','ticket'].includes(n.type)));
+  const f=N.filter, rows=allNotifs().filter(n=>f==='all'||(f==='unread'&&!n.read_at)||(f==='mentions'&&['mention','mention_all','reply'].includes(n.type))||(f==='groups'&&['message','group_event','mention','mention_all','reply','invite'].includes(n.type)||f==='groups'&&n.type==='call'&&n.group_id)||(f==='admin'&&['admin_message','announcement','system','ticket'].includes(n.type)));
   if(!rows.length){ box.append(el('p',{className:'hint',style:'padding:18px;text-align:center',textContent:f==='unread'?'You are all caught up.':'No notifications here yet.'})); return; }
   for(const n of rows.slice(0,80)){
     const b=el('button',{type:'button',className:'nitem'+(n.read_at?'':' unread')},el('i',{textContent:NICON[n.type]||'🔔'}),
@@ -4202,6 +4223,7 @@ async function openNotif(n){
   if(n.type==='announcement'){ openSheet(n.title,b=>{ b.append(el('p',{className:'hint',textContent:dtm(n.created_at)}),el('p',{style:'white-space:pre-wrap',textContent:n.body||''})); }); return; }
   if(n.type==='admin_message') return openAdminThread(ref.thread_id);
   if(n.type==='dm') return openDm(ref.thread_id);
+  if(n.type==='call'&&ref.kind==='dm'){ setTab('dms'); try{ await loadDms(); }catch{} return openDm(ref.thread_id); }
   if(n.type==='birthday'){ openSheet('🎂 Happy birthday!',b=>{ b.append(el('p',{style:'white-space:pre-wrap;font-size:1.05rem',textContent:n.body})); }); confetti(); return; }
   if(n.type==='ticket') return openSupport('tickets');
   const gid=n.group_id||ref.group_id; if(!gid) return;
@@ -5269,7 +5291,7 @@ const BLANK=[{n:'main.js',c:"console.log('Hello from the Garo Sandbox');\n"}];
 function drawTree(){
   const t=$i('ide-ftree'); t.innerHTML=''; const files=P.cur.files.slice().sort((a,b)=>a.n.localeCompare(b.n));
   for(const f of files){ const b=document.createElement('button'); b.type='button'; b.className='ide-f'; b.setAttribute('role','option'); b.setAttribute('aria-selected',String(f.n===P.cur.active)); b.dataset.n=f.n;
-    b.innerHTML='<span aria-hidden="true">'+iconOf(f.n)+'</span><span class="n">'+E(f.n)+'</span><span class="x" role="button" aria-label="Delete '+E(f.n)+'" title="Delete">✕</span>';
+    if(FLASH.has(f.n)) b.classList.add('fresh'); b.innerHTML='<span aria-hidden="true">'+iconOf(f.n)+'</span><span class="n">'+E(f.n)+'</span>'+(FLASH.has(f.n)?'<span class="nw">NEW</span>':'')+'<span class="x" role="button" aria-label="Delete '+E(f.n)+'" title="Delete">✕</span>';
     b.onclick=e=>{ if(e.target.closest('.x')){ e.stopPropagation(); delFile(f.n); return; } selectFile(f.n); if(window.innerWidth<761) setView('code'); }; b.ondblclick=()=>renameFile(f.n); t.append(b); }
 }
 function markTree(){ for(const b of $i('ide-ftree').children) b.setAttribute('aria-selected',String(b.dataset.n===P.cur.active)); }
@@ -5297,7 +5319,13 @@ function infoBox(title,nodes){ return dlg((c,close)=>{ c.append(h('h3',{textCont
 const menu=$i('ide-menu');
 function closeMenu(){ menu.hidden=true; $i('ide-more').setAttribute('aria-expanded','false'); }
 function openMenu(items){ menu.innerHTML=''; for(const it of items){ if(it==='-'){ menu.append(h('hr')); continue; } const b=h('button',{type:'button',role:'menuitem'},h('span',{textContent:it[0]}),it[2]?h('small',{textContent:it[2]}):null); b.onclick=()=>{ closeMenu(); setTimeout(it[1],0); }; menu.append(b); } menu.hidden=false; $i('ide-more').setAttribute('aria-expanded','true'); const f=menu.querySelector('button'); if(f) f.focus(); }
-function mainMenu(){ return [['＋  New file',()=>newFile(),'Alt+N'],['✎  Rename current file',()=>renameFile(P.cur.active)],['⇪  Upload files…',()=>$i('ide-file').click()],'-',['📁  New project…',newProjectDlg],['✎  Rename project…',renameProject],['🗂  My projects…',projectsDlg],['🧩  Templates…',templatesDlg],'-',['⬇  Download as .zip',downloadZip],['🔗  Copy share link',shareLink],'-',['⌘  Command palette…',palette,'Ctrl+Shift+P'],['⚙  Settings…',settingsDlg],['⌨  Keyboard shortcuts',shortcutsDlg],['🗑  Delete this project…',deleteCurrent]]; }
+function nextName(n){ const m=/^(.*?)(\.[^./]+)?$/.exec(n), base=m[1], ext=m[2]||''; let k=1,c=base+'-copy'+ext; while(file(c)) c=base+'-copy'+(++k)+ext; return c; }
+function dupFile(){ const f=file(P.cur.active); if(!f) return; if(P.cur.files.length>=MAXF) return toast('This project already has the most files allowed.'); const n=nextName(f.n); P.cur.files.push(Object.assign({},f,{n})); drawTree(); selectFile(n); saveNow(); toast('Created '+n); }
+async function copyFile(){ const f=file(P.cur.active); if(!f||isBin(f)) return toast('Open a text file to copy it.'); const ok=await copyText(f.c); if(ok) toast('Copied '+f.n); }
+function downloadFile(){ const f=file(P.cur.active); if(!f||isBin(f)) return toast('Open a text file to download it.'); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([f.c],{type:'text/plain'})); a.download=f.n.split('/').pop(); document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
+function aiUndoLast(){ if(!AI.lastSnap) return toast('There is no Garo change to undo.'); const s=AI.lastSnap; AI.lastSnap=null; aiUndo(s); }
+async function aiClearChat(){ const ok=await confirmBox('Clear the Ask Garo chat?','The conversation is removed from this project. Your files stay exactly as they are.','Clear',true); if(!ok) return; P.cur.chat=[]; saveNow(); $i('ide-ailog').innerHTML=''; aiHello(); }
+function mainMenu(){ return [['✨  Ask Garo…',()=>aiToggle(true)],'-',['＋  New file',()=>newFile(),'Alt+N'],['✎  Rename current file',()=>renameFile(P.cur.active)],['⧉  Duplicate current file',dupFile],['⇪  Upload files…',()=>$i('ide-file').click()],'-',['🔍  Find and replace…',openFind,'Ctrl+F'],['⎘  Copy current file',copyFile],['⬇  Download current file',downloadFile],'-',['📁  New project…',newProjectDlg],['✎  Rename project…',renameProject],['🗂  My projects…',projectsDlg],['🧩  Templates…',templatesDlg],'-',['⬇  Download as .zip',downloadZip],['🔗  Copy share link',shareLink],'-',['↶  Undo last Garo change',aiUndoLast],['🧹  Clear Ask Garo chat…',aiClearChat],['🧽  Clear console',clearConsole],'-',['⌘  Command palette…',palette,'Ctrl+Shift+P'],['⚙  Settings…',settingsDlg],['⌨  Keyboard shortcuts',shortcutsDlg],['🗑  Delete this project…',deleteCurrent]]; }
 function setView(v){ root.dataset.view=v; for(const b of root.querySelectorAll('.ide-mnav button')) b.setAttribute('aria-current',String(b.dataset.v===v)); if(v==='code') setTimeout(()=>ta.focus({preventScroll:true}),30); }
 function templatesDlg(){ dlg((c,close)=>{ c.append(h('h3',{textContent:'Start from a template'}),h('p',{textContent:'Creates a new project. Your current project stays saved.'})); const l=h('div',{className:'ide-list'}); for(const t of TPL) l.append(h('button',{type:'button',className:'ide-li',onclick:()=>{ close(true); const p=createProject(t.n.split(' · ')[1]||t.n,t.files,t.active); p.stdin=t.stdin||''; $i('ide-stdin').value=p.stdin; saveNow(); }},h('span',{className:'e',textContent:t.e}),h('span',{className:'grow'},h('b',{textContent:t.n}),h('small',{textContent:t.d})))); c.append(l,h('div',{className:'row'},h('button',{type:'button',textContent:'Cancel',onclick:()=>close(false)}))); }); }
 async function renameProject(){ const v=await askText('Rename project','Project name',P.cur.name,'Save',x=>x.trim()?'':'Enter a name.'); if(v==null) return; P.cur.name=v.trim().slice(0,60); $i('ide-pname').value=P.cur.name; saveNow(); toast('Project renamed'); }
@@ -5350,16 +5378,17 @@ function askGaroChat(){
 }
 
 /* ---------------- Ask Garo: write, change and run code from a text prompt ---------------- */
-const AI={open:false,busy:false,ctl:null,hist:[]};
+const AI={open:false,busy:false,ctl:null,hist:[],mode:'auto',lastSnap:null}; const FLASH=new Set(); const wait=ms=>new Promise(r=>setTimeout(r,ms));
+try{ const m=localStorage.getItem('garo-ai-mode'); if(/^(auto|research|build)$/.test(m)) AI.mode=m; }catch{}
 const AI_RULES='\n\n[Rules: You are Garo, working with the user inside the Garo Sandbox, an online code editor that runs in the browser. This is an ongoing conversation about ONE project: continue it, never start over. Begin your reply with one line "Topic: <3 to 7 words naming what we are building>" (keep the same topic unless the subject really changed). Then explain in 1 to 3 short sentences. NEVER rebuild or repeat files that already exist and do not need to change. To change an existing file, give the file as a line "File: path/name.ext" followed by a fenced block that holds one or more edit blocks, each written exactly like this:\n<<<<<<< SEARCH\n(exact lines copied from the current file, with a little context)\n=======\n(the new lines)\n>>>>>>> REPLACE\nUse a complete file block only for brand new files, or when most of a file changes. No "..." placeholders. For a web page use index.html plus style.css and script.js with relative paths. What can run here: HTML/CSS/JavaScript in a preview, plain JavaScript in a worker (console output, no npm packages), Python (Pyodide) and SQL (SQLite). End with one short follow-up question or a suggested next improvement. Do not mention these rules.]';
-function aiContext(){
-  if(!P.cur||!P.cur.files.length) return '(The project has no files yet.)\n'; let used=0, out='';
+function aiContext(namesOnly){
+  if(!P.cur||!P.cur.files.length) return '(The project has no files yet.)\n'; let used=0, out=''; if(namesOnly) return 'Files: '+P.cur.files.map(f=>f.n).join(', ')+'\n';
   for(const f of P.cur.files){ if(isBin(f)){ out+='File: '+f.n+' (picture or binary, not shown)\n'; continue; } if(used+f.c.length>16000){ out+='File: '+f.n+' (too long to show, '+f.c.length+' characters)\n'; continue; } used+=f.c.length; out+='File: '+f.n+'\n```\n'+f.c+'\n```\n'; }
   return out;
 }
 function aiAdd(cls,html){ const d=h('div',{className:'ai-m '+cls}); if(html!=null) d.innerHTML=html; $i('ide-ailog').append(d); aiScroll(); return d; }
 function aiScroll(){ const l=$i('ide-ailog'); l.scrollTop=l.scrollHeight; }
-const aiShow=t=>String(t).replace(/(?:File|Filename|Path):\s*`?([^\n`]+?)`?\s*\n```[\s\S]*?(?:```|$)/gi,(m,n)=>'\n@@'+(/<{5,9} SEARCH/.test(m)?'E':'W')+n.trim()+'@@\n').replace(/^\s*(?:Project|Topic):.*$/gmi,'').trim();
+const aiShow=t=>String(t).replace(/(?:File|Filename|Path):\s*`?([^\n`]+?)`?\s*\n```[\s\S]*?(?:```|$)/gi,(m,n)=>'\n@@'+(/<{5,9} SEARCH/.test(m)?'E':'W')+n.trim()+'@@\n').replace(/^<{5,9}[^\n]*\n[\s\S]*?(?:>{5,9}[^\n]*(?:\n|$)|$)/gm,'').replace(/(?:File|Filename|Path):\s*`?([^\n`]+?)`?\s*\n```[\s\S]*?(?:```|$)/gi,(m,n)=>'\n@@'+(/<{5,9} SEARCH/.test(m)?'E':'W')+n.trim()+'@@\n').replace(/^\s*(?:Project|Topic):.*$/gmi,'').trim();
 function aiRender(t,live){
   const esc=x=>x.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); const parts=aiShow(t).split(/\n?@@([WE])(.+?)@@\n?/); let out='';
   for(let i=0;i<parts.length;i+=3){
@@ -5369,13 +5398,13 @@ function aiRender(t,live){
 }
 function aiSetBusy(b){ AI.busy=b; $i('ide-aisend').hidden=b; $i('ide-aistop').hidden=!b; $i('ide-aiq').disabled=b; if(!b&&AI.open) setTimeout(()=>{ try{ $i('ide-aiq').focus({preventScroll:true}); }catch{} },30); }
 function aiToggle(on){
-  AI.open=on===undefined?!AI.open:on; const p=$i('ide-ai'); p.hidden=!AI.open; root.classList.toggle('ai-on',AI.open); if(!AI.open){ try{ ttsStop(); }catch{} } if(AI.open){ p.style.setProperty('--ide-th',($i('ide-ai').parentNode.querySelector('.ide-top').offsetHeight||56)+'px'); aiChips(); if(!$i('ide-ailog').children.length) aiAdd('g','<p>Tell me what to build or change, and I will write the files straight into this project and run them. You can also ask me to explain or fix your code.</p>'); setTimeout(()=>$i('ide-aiq').focus({preventScroll:true}),60); }
+  AI.open=on===undefined?!AI.open:on; const p=$i('ide-ai'); p.hidden=!AI.open; root.classList.toggle('ai-on',AI.open); if(!AI.open){ try{ ttsStop(); }catch{} } if(AI.open){ p.style.setProperty('--ide-th',($i('ide-ai').parentNode.querySelector('.ide-top').offsetHeight||56)+'px'); aiChips(); if(!$i('ide-ailog').children.length) aiHello(); setTimeout(()=>$i('ide-aiq').focus({preventScroll:true}),60); }
 }
 function aiErrors(){ return [...conEl.querySelectorAll('.l.error')].slice(-6).map(x=>x.textContent).join('\n'); }
 function aiChips(){
-  const box=$i('ide-aichips'); box.innerHTML=''; const empty=!P.cur||P.cur.files.every(f=>!String(f.c||'').trim()||/^\s*(\/\/|#)/.test(f.c)&&f.c.split('\n').length<4);
-  const list=aiErrors()?[['🛠 Fix the errors','Fix the errors shown in the console.']]:[]; 
-  list.push(...(empty?[['🌐 Landing page','Build a modern, responsive landing page for a coffee shop with a hero, menu, and contact form.'],['🐍 Python script','Write a Python program that reads a number and prints its multiplication table.'],['🎮 Small game','Build a small browser game (snake) with score, in index.html, style.css and script.js.']]:[['📖 Explain this code','Explain what this code does, step by step, in simple words.'],['📱 Make it responsive','Make the page responsive for phones and tablets.'],['🎨 Improve the design','Improve the design: nicer colours, spacing and typography.'],['💬 Add comments','Add clear comments to the code without changing how it works.']]));
+  const box=$i('ide-aichips'); box.innerHTML=''; const empty=!aiHasWork();
+  const list=aiErrors()?[['🛠 Fix the errors','Fix the errors shown in the console.']]:[];
+  list.push(...(empty?[['🌐 Landing page','Build a modern, responsive landing page for a coffee shop with a hero, menu, and contact form.'],['🐍 Python script','Write a Python program that reads a number and prints its multiplication table.'],['🎮 Snake game','Build a small browser game (snake) with score, in index.html, style.css and script.js.'],['💡 Best practices','What are the best practices for building a fast, accessible landing page?']]:[['📖 Explain','Explain what this code does, step by step, in simple words.'],['📱 Responsive','Make the page responsive for phones and tablets.'],['🎨 Better design','Improve the design: nicer colours, spacing and typography.'],['💬 Comments','Add clear comments to the code without changing how it works.']]));
   for(const [l,q] of list) box.append(h('button',{type:'button',textContent:l,onclick:()=>aiSend(q)}));
 }
 function applyEdits(text,block){
@@ -5416,40 +5445,132 @@ function setTopic(t){
   if(t){ const unit=t+'   ✦   '; const r=unit.repeat(Math.max(2,Math.ceil(70/unit.length))); $i('ide-mq1').textContent=r; $i('ide-mq2').textContent=r; mq.style.setProperty('--mq-d',Math.max(12,Math.round(r.length*0.2))+'s'); st.title='Topic: '+t; } else st.removeAttribute('title');
   $i('ide-prompt').placeholder=t?'':'Describe what to build, then press Ask Garo…';
 }
-function aiTools(msg,text){
-  const speak=String(text).replace(/@@[WE](.+?)@@/g,' ').trim(); if(!speak||typeof ttsToggle!=='function') return;
-  const b=h('button',{type:'button',title:'Read aloud','aria-label':'Read aloud','aria-pressed':'false'}); b.innerHTML=ICO.speaker; b.onclick=()=>ttsToggle(speak,b);
-  msg.append(h('div',{className:'ai-tools'},b));
+function aiSrc(list){
+  const ok=(list||[]).map(s=>({t:String(s.title||s.t||s.url||s.u||'').slice(0,80),u:String(s.url||s.u||'')})).filter(s=>/^https?:\/\//i.test(s.u)).slice(0,5); if(!ok.length) return null;
+  const d=h('div',{className:'ai-src'},'Sources: '); ok.forEach((s,i)=>{ const a=h('a',{href:s.u,target:'_blank',rel:'noopener noreferrer',textContent:s.t||s.u}); if(i) d.append(' · '); d.append(a); }); return d;
+}
+function aiSaveNote(text,q){
+  if(!P.cur) return; const base=String((P.cur.topic||q||'notes')).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'notes'; let n='research-'+base+'.md', k=2; while(file(n)) n='research-'+base+'-'+(k++)+'.md';
+  if(P.cur.files.length>=MAXF) return toast('This project already has the most files allowed.');
+  P.cur.files.push({n,c:'# '+(P.cur.topic||'Research notes')+'\n\nQuestion: '+String(q||'').slice(0,300)+'\n\n'+String(text).replace(/@@[WE](.+?)@@/g,'').trim()+'\n'});
+  FLASH.add(n); drawTree(); selectFile(n); saveNow(); showFiles(); setTimeout(()=>{ FLASH.delete(n); drawTree(); },9000); toast('Saved to Files as '+n);
+}
+function showFiles(){ if(window.innerWidth>=761){ $i('ide-files').style.display=''; } }
+function aiTools(msg,text,entry){
+  const clean=String(text).replace(/@@[WE](.+?)@@/g,' ').trim(); entry=entry||{}; if(!clean) return;
+  const bar=h('div',{className:'ai-tools'}); bar.setAttribute('role','toolbar'); bar.setAttribute('aria-label','Answer actions');
+  const mk=(ic,label,fn,txt)=>{ const b=h('button',{type:'button',title:label}); b.setAttribute('aria-label',label); b.innerHTML=ic+(txt?'<span>'+txt+'</span>':''); if(txt) b.classList.add('txt'); b.onclick=e=>{ e.stopPropagation(); fn(b); }; return b; };
+  bar.append(mk(ICO.copy,'Copy answer',b=>copyText(clean,b)));
+  if(typeof ttsToggle==='function'){ const sp=mk(ICO.speaker,'Read aloud',b=>ttsToggle(clean,b)); sp.setAttribute('aria-pressed','false'); bar.append(sp); }
+  const paint=()=>{ up.classList.toggle('on',entry.fb==='up'); dn.classList.toggle('on',entry.fb==='down'); up.setAttribute('aria-pressed',String(entry.fb==='up')); dn.setAttribute('aria-pressed',String(entry.fb==='down')); };
+  const up=mk(ICO.up,'Good response',()=>{ entry.fb=entry.fb==='up'?undefined:'up'; paint(); saveNow(); if(entry.fb) toast('Thanks for the feedback.'); });
+  const dn=mk(ICO.down,'Bad response',()=>{ const on=entry.fb!=='down'; entry.fb=on?'down':undefined; paint(); saveNow(); if(on&&user&&typeof rateSheet==='function') rateSheet({content:clean},entry.q); });
+  paint(); bar.append(up,dn);
+  if(entry.k==='r') bar.append(mk('📁','Save this answer to Files',()=>aiSaveNote(clean,entry.q),'Save to Files'));
+  msg.append(bar);
 }
 function aiRestore(){
   const log=$i('ide-ailog'); log.innerHTML=''; try{ ttsStop(); }catch{} setTopic(P.cur&&P.cur.topic||'');
-  for(const m of (P.cur&&P.cur.chat)||[]){ if(m.r==='u') aiAdd('u',null).textContent=m.t; else { const d=aiAdd('g',aiRender(m.t,false)); aiTools(d,m.t); } }
+  for(const m of (P.cur&&P.cur.chat)||[]){ if(m.r==='u') aiAdd('u',null).textContent=m.t; else { const d=aiAdd('g',aiRender(m.t,false)); const s=aiSrc(m.s); if(s) d.append(s); aiTools(d,m.t,m); } }
   if(log.children.length) aiScroll();
 }
+function aiHello(){ aiAdd('g','<p>Hi! Ask me anything and I will research it, or tell me what to build and I will write it with Garo Code. Everything I write lands in <b>Files</b>, and I run it so you can use the <b>Console</b>, <b>Preview</b> and <b>Input</b> tabs right away.</p>'); }
+function aiHasWork(){
+  if(!P.cur) return false; const t0=TPL[0]; if(t0&&P.cur.files.length===t0.files.length&&t0.files.every(t=>{ const f=file(t.n); return f&&f.c===t.c; })) return false;
+  return P.cur.files.some(f=>!isBin(f)&&String(f.c||'').trim().length>60&&!/^\s*(\/\/|#)/.test(f.c)||(!isBin(f)&&f.c.split('\n').length>=4));
+}
+function aiIsNew(q){
+  if(!aiHasWork()) return true; const t=q.toLowerCase();
+  if(P.cur.files.some(f=>t.includes(f.n.toLowerCase()))) return false;
+  if(/\b(new project|from scratch|start over|start again|brand new|another (page|app|site|website|game|project|script|program))\b/.test(t)) return true;
+  if(/^\s*(please\s+)?(can you |could you |i want you to |i need you to |i want |i need )?(build|create|generate|design|write|make)\s+(me\s+)?(a|an)\b/.test(t)){
+    const words=((P.cur.topic||'')+' '+(P.cur.name||'')).toLowerCase().match(/[a-z]{4,}/g)||[]; const qs=new Set(t.match(/[a-z]{4,}/g)||[]); return !words.some(w=>qs.has(w));
+  }
+  return false;
+}
+function aiIntent(q){
+  if(AI.mode==='research') return 'research'; if(AI.mode==='build') return 'build';
+  const t=q.toLowerCase(), work=aiHasWork();
+  if(/\b(explain|what does|why does|how does|walk me through|review)\b[^.?!]*\b(this|the|my|that)\b[^.?!]*\b(code|function|file|script|error|line|program|page|project)\b/.test(t)) return 'explain';
+  const bv=/\b(build|create|make|generate|write|code|develop|design|implement|add|fix|change|update|edit|rename|refactor|convert|style|remove|delete|improve|debug|optimi[sz]e|rewrite|redo|continue|put|turn|center|centre)\b/, bn=/\b(page|app|apps|website|web ?site|site|game|script|program|function|class|component|css|html|javascript|js|python|sql|query|calculator|api|bot|tool|form|dashboard|landing|button|navbar|menu|layout|animation|file|code|bug|errors?|table|chart|login|todo|to-do|portfolio|snake|theme|colou?rs?|footer|header|section|responsive|mobile|feature)\b/;
+  if(bv.test(t)&&(bn.test(t)||work&&/\b(it|this|that|the)\b/.test(t))) return 'build';
+  if(/\b(research|what is|what are|what's|who is|who was|why|how does|how do|how can|how many|how much|when did|where|compare|comparison|latest|news|difference|differences|tell me about|history|pros and cons|statistics|best (way|practice|practices)|sources?|study|studies|overview|summari[sz]e|should i|which is better|vs|versus)\b/.test(t)||/\?\s*$/.test(t)) return 'research';
+  return 'build';
+}
+function aiModel(kind){ const v=[...$('model').options].map(o=>o.value); if(kind==='code') return v.find(x=>/code/i.test(x))||$('model').value; return v.find(x=>!/code|image|vision|think/i.test(x))||$('model').value; }
+async function aiStreamOnce(messages,o,render){
+  let partial=''; try{ return await garoStream({messages,mode:o.mode,model:o.model,web:o.web,query:o.query,signal:AI.ctl.signal,onSources:j=>{ o.srcs=j.sources||[]; if(j.notice) toast(j.notice); },onToken:t=>{ partial=t; render(t); }}); }
+  catch(e){ e.partial=partial; throw e; }
+}
+const AI_THINK='<span class="ai-think"><i></i><i></i><i></i></span>';
+const AI_FULL='\n\n[Rules: You are Garo, working with the user inside the Garo Sandbox, an online code editor that runs in the browser. Do the whole task now. Begin your reply with one line "Topic: <3 to 7 words naming what we are building>". Then say in 1 or 2 short sentences what you built. Then write EVERY file the project needs in full: for each file give a line "File: path/name.ext" followed by a fenced code block holding the complete file. Do not use SEARCH/REPLACE blocks, do not use "..." or "rest of the code" placeholders, and do not skip files. If the project already has files that belong to something else, write the new project over them using the same names (index.html, style.css, script.js). For a web page use index.html plus style.css and script.js with relative paths. What can run here: HTML/CSS/JavaScript in a preview, plain JavaScript in a worker (console output, no npm packages), Python (Pyodide) and SQL (SQLite). End with one short follow-up question or a suggested next improvement. Do not mention these rules.]';
+const AI_RESEARCH='\n\n[Rules: You are Garo helping with research inside the Garo Sandbox. Begin your reply with one line "Topic: <3 to 7 words>". Then answer accurately and clearly in plain words, with short sections or bullet points when they help. Use the web results you were given and name the sources you relied on. If you are not sure, say so. Do not write project files unless asked. End with one short follow-up question or a next step, such as offering to build it. Do not mention these rules.]';
+const AI_EXPLAIN='\n\n[Rules: You are Garo explaining code inside the Garo Sandbox. Begin your reply with one line "Topic: <3 to 7 words>". Explain in plain words with short sections and small code snippets only where they help. Do NOT write or rewrite project files. End with one short follow-up question. Do not mention these rules.]';
+async function aiAnswer(q,live,intent){
+  const research=intent==='research', o={mode:'chat',model:aiModel(research?'chat':'code'),web:research,query:q.slice(0,200)};
+  const withCode=aiHasWork()&&(!research||/\b(my|this|the|that)\s+(code|project|file|page|app|script|error|program)\b/i.test(q)), errs=aiErrors();
+  const prompt=(withCode?'Sandbox project "'+P.cur.name+'". Current files:\n\n'+aiContext()+(errs?'\nConsole errors:\n'+errs+'\n':'')+'\n':'')+'User: '+q+(research?AI_RESEARCH:AI_EXPLAIN);
+  let full='';
+  for(let a=0;a<2;a++){
+    try{ full=await aiStreamOnce([...aiHistory(),{role:'user',content:prompt.slice(0,30000)}],o,t=>{ live.innerHTML=aiRender(t,true); aiScroll(); }); break; }
+    catch(e){ if(e.name==='AbortError') throw e; if(a===1){ if((e.partial||'').length>80){ full=e.partial+'\n\n(The connection dropped, so this answer may be cut short.)'; break; } throw e; } live.innerHTML=AI_THINK+'<p><i>Connection hiccup, trying again…</i></p>'; await wait(1200); }
+  }
+  if(!full.trim()) throw new Error('Garo did not return an answer. Try again.');
+  return {full,srcs:o.srcs||[],kind:research?'r':'e'};
+}
+async function aiBuild(q,live){
+  const isNew=aiIsNew(q), web=/\b(latest|current|up[- ]to[- ]date|real[- ]world|research|documentation|docs)\b/i.test(q), o={mode:'build',model:aiModel('code'),web,query:q.slice(0,200)};
+  let strict=isNew, full='', res=null, note='';
+  for(let a=0;a<2;a++){
+    const errs=aiErrors(), act=file(P.cur.active);
+    const prompt='Sandbox project "'+P.cur.name+'". '+(isNew&&aiHasWork()?'The project currently holds files from an earlier, different job (names only below). The user now wants something new.\n\n':'Open file: '+(act?act.n:'none')+'. Current files follow; they are the latest state.\n\n')+aiContext(isNew&&aiHasWork())+(errs&&!isNew?'\nConsole errors:\n'+errs+'\n':'')+'\nUser: '+q+(strict?AI_FULL:AI_RULES);
+    try{ full=await aiStreamOnce([...aiHistory(),{role:'user',content:prompt.slice(0,30000)}],o,t=>{ live.innerHTML=aiRender(t,true); aiScroll(); }); }
+    catch(e){ if(e.name==='AbortError') throw e; const p=e.partial||'';
+      if(projectFiles(p).length){ full=p; note='The connection dropped near the end, so only the files that were complete were saved.'; }
+      else if(a===0){ live.innerHTML=AI_THINK+'<p><i>Connection hiccup, trying again…</i></p>'; await wait(1200); strict=true; continue; }
+      else throw e; }
+    const files=projectFiles(full);
+    if(!files.length){ if(a===0&&/<{5,9}|```/.test(full)){ strict=true; live.innerHTML=AI_THINK+'<p><i>Writing the files in full…</i></p>'; continue; } break; }
+    res=aiApply(files,full);
+    if(res.failed.length&&!res.added.length&&!res.changed.length&&a===0){ strict=true; res=null; live.innerHTML=AI_THINK+'<p><i>Rewriting the files in full…</i></p>'; continue; }
+    break;
+  }
+  return {full,res,note,srcs:o.srcs||[]};
+}
+function aiInputHint(){
+  try{ const t=target(); if((t.k==='py'||t.k==='js')&&!$i('ide-stdin').value.trim()){ const f=file(t.entry); if(f&&/\binput\s*\(|readLine\s*\(/.test(f.c)){ log('warn','This program asks for input. Open the Input tab, type your values (one per line), then press Run.'); setOutTab('input'); } } }catch{}
+}
 async function aiSend(text){
-  const q=String(text!==undefined?text:$i('ide-aiq').value).trim(); if(!q||!P.cur) return; if(AI.busy){ toast('Garo is still answering. Wait or press Stop.'); return; } $i('ide-aiq').value=''; saveNow();
-  if(!P.cur.chat) P.cur.chat=[]; aiAdd('u',null).textContent=q; const live=aiAdd('g','<span class="ai-think"><i></i><i></i><i></i></span>'); aiSetBusy(true); AI.ctl=new AbortController();
-  const errs=aiErrors(), act=file(P.cur.active), first=!P.cur.chat.length;
-  const prompt='Sandbox project "'+P.cur.name+'". Open file: '+(act?act.n:'none')+'. Current files follow; they are the latest state.\n\n'+aiContext()+(errs?'\nConsole errors:\n'+errs+'\n':'')+'\nUser: '+q+AI_RULES;
+  const q=String(text!==undefined?text:$i('ide-aiq').value).trim(); if(!q||!P.cur) return; if(AI.busy){ toast('Garo is still answering. Wait or press Stop.'); return; } $i('ide-aiq').value=''; $i('ide-aiq').style.height=''; saveNow();
+  if(!P.cur.chat) P.cur.chat=[]; aiAdd('u',null).textContent=q; const live=aiAdd('g',AI_THINK); aiSetBusy(true); AI.ctl=new AbortController();
+  const first=!P.cur.chat.length, intent=aiIntent(q);
   try{
-    const model=[...$('model').options].map(o=>o.value).find(v=>/code/i.test(v))||$('model').value;
-    const full=await garoStream({messages:[...aiHistory(),{role:'user',content:prompt.slice(0,30000)}],mode:'build',model,query:q.slice(0,200),signal:AI.ctl.signal,onToken:t=>{ live.innerHTML=aiRender(t,true); aiScroll(); }});
+    let full, res=null, note='', srcs=[], kind='b';
+    if(intent==='build'){ const r=await aiBuild(q,live); full=r.full; res=r.res; note=r.note; srcs=r.srcs; } else { const r=await aiAnswer(q,live,intent); full=r.full; srcs=r.srcs; kind=r.kind; }
     if(!full.trim()) throw new Error('Garo did not return an answer. Try again.');
     const tm=/^\s*Topic:\s*(.{3,90}?)\s*$/mi.exec(full), topic=tm?tm[1]:(first||!P.cur.topic?fallbackTopic(q):''); if(topic){ setTopic(topic); if(/^(hello|untitled|from chat)$/i.test(P.cur.name)){ P.cur.name=P.cur.topic.slice(0,60); $i('ide-pname').value=P.cur.name; } }
-    const narr=aiShow(full); live.innerHTML=aiRender(full,false); aiTools(live,narr);
-    const files=projectFiles(full), res=files.length?aiApply(files,full):null;
-    P.cur.chat.push({r:'u',t:q.slice(0,1500)},{r:'g',t:narr.slice(0,3500)}); if(P.cur.chat.length>30) P.cur.chat=P.cur.chat.slice(-30); saveNow();
+    const narr=aiShow(full)+(note?'\n\n'+note:''); live.innerHTML=aiRender(narr,false);
+    const sEl=aiSrc(srcs); if(sEl) live.append(sEl);
+    const entry={r:'g',t:narr.slice(0,3500),q:q.slice(0,300)}; if(kind==='r') entry.k='r'; if(srcs.length) entry.s=srcs.slice(0,5).map(s=>({t:String(s.title||s.url||'').slice(0,80),u:String(s.url||'')}));
+    P.cur.chat.push({r:'u',t:q.slice(0,1500)},entry); if(P.cur.chat.length>30) P.cur.chat=P.cur.chat.slice(-30); aiTools(live,narr,entry); saveNow();
     if(res&&(res.added.length||res.changed.length)){
-      const d=h('div',{className:'ai-done'},h('span',{textContent:(res.added.length?'Added '+res.added.join(', ')+'. ':'')+(res.changed.length?'Updated '+res.changed.join(', ')+'.':'')}),h('button',{type:'button',textContent:'↶ Undo',onclick:e=>{ aiUndo(res.snap); e.target.remove(); }}));
+      AI.lastSnap=res.snap; const names=[...res.added,...res.changed]; for(const n of names) FLASH.add(n); drawTree(); showFiles(); setTimeout(()=>{ for(const n of names) FLASH.delete(n); drawTree(); },9000);
+      const d=h('div',{className:'ai-done'},h('span',{textContent:'Saved to Files:'}));
+      for(const n of names) d.append(h('button',{type:'button',className:'fl',title:'Open '+n,textContent:(res.added.includes(n)?'＋ ':'✎ ')+n,onclick:()=>{ selectFile(n); if(window.innerWidth<761){ aiToggle(false); setView('code'); } }}));
+      d.append(h('button',{type:'button',textContent:'↶ Undo',onclick:e=>{ aiUndo(res.snap); e.target.remove(); }}));
       $i('ide-ailog').append(d); aiScroll(); aiChips();
-      if($i('ide-aiauto').checked){ setTimeout(async()=>{ await run(); setTimeout(aiChips,1200); },120); if(window.innerWidth<=760) aiToggle(false); }
-    } else if(res&&!res.failed.length) aiAdd('g','<p>Those files were already identical, so nothing changed.</p>');
-    if(res&&res.failed.length){ aiAdd('g err','<p>Garo’s edit did not fit your current code ('+res.failed.map(x=>x.replace(/[&<>]/g,'')).join('; ')+'). Nothing was lost. Try asking again, for example “show the whole file again”.</p>'); }
-  }catch(e){ if(e.name==='AbortError'){ live.innerHTML+='<p><i>Stopped.</i></p>'; } else { live.className='ai-m g err'; live.textContent=e.message||'Garo could not answer. Try again.'; } }
+      if($i('ide-aiauto').checked){ setTimeout(async()=>{ await run(); aiInputHint(); setTimeout(aiChips,1200); },120); if(window.innerWidth<=760) aiToggle(false); }
+    } else if(intent==='build'&&res&&!res.failed.length) aiAdd('g','<p>Those files were already identical, so nothing changed.</p>');
+    else if(intent==='build'&&!res&&/<{5,9}|```/.test(full)) aiAdd('g err','<p>Garo could not write the files properly this time. Nothing was changed. Try again, or describe it in a little more detail.</p>');
+    if(res&&res.failed.length){ aiAdd('g err','<p>Part of Garo’s edit did not fit your current code ('+res.failed.map(x=>x.replace(/[&<>]/g,'')).join('; ')+'). Nothing was lost. Try asking again, for example “show the whole file again”.</p>'); }
+  }catch(e){ if(e.name==='AbortError'){ live.innerHTML+='<p><i>Stopped.</i></p>'; } else { live.className='ai-m g err'; live.textContent=(e.message&&!/Error in input stream|network error|Failed to fetch|Load failed/i.test(e.message))?e.message:'The connection to Garo dropped. Check your internet and try again.'; } }
   finally{ AI.ctl=null; aiSetBusy(false); }
 }
 $i('ide-ai-x').onclick=()=>aiToggle(false); $i('ide-aisend').onclick=()=>aiSend(); $i('ide-aistop').onclick=()=>{ if(AI.ctl) AI.ctl.abort(); };
 $i('ide-aiq').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey&&(window.innerWidth>760||e.ctrlKey||e.metaKey)){ e.preventDefault(); aiSend(); } else if(e.key==='Escape'&&!AI.busy){ aiToggle(false); } e.stopPropagation(); });
+function aiModeUI(){ for(const b of $i('ide-aimodes').children) b.setAttribute('aria-checked',String(b.dataset.m===AI.mode)); $i('ide-aiq').placeholder=AI.mode==='research'?'Ask a research question…':AI.mode==='build'?'Describe what to build or change…':'Ask anything, or describe what to build…'; }
+for(const b of $i('ide-aimodes').children) b.onclick=()=>{ AI.mode=b.dataset.m; try{ localStorage.setItem('garo-ai-mode',AI.mode); }catch{} aiModeUI(); $i('ide-aiq').focus({preventScroll:true}); };
+aiModeUI();
 $i('ide-aiq').addEventListener('input',e=>{ const t=e.target; t.style.height='auto'; t.style.height=Math.min(140,t.scrollHeight)+'px'; });
 
 /* ---------------- open / close ---------------- */
