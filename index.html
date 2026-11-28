@@ -109,6 +109,8 @@ input[type=email],input[type=password],input[type=text]{width:100%;padding:11px 
 .tb{background:none;border:0;cursor:pointer;font-size:1.15rem;padding:6px;border-radius:8px;color:var(--muted)}.tb:hover{background:var(--panel)}.tb[aria-pressed=true]{background:var(--gold);color:#fff}.tb:disabled{opacity:.35;cursor:not-allowed}
 .box textarea{min-width:0}
 .atts{max-width:760px;margin:0 auto 8px;display:flex;gap:8px;flex-wrap:wrap}.att{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 8px;font-size:.82rem}.att img{width:34px;height:34px;object-fit:cover;border-radius:6px}.att button{background:none;border:0;cursor:pointer;color:var(--muted)}
+.att.pic{position:relative;flex-direction:column;align-items:stretch;gap:4px;padding:6px;width:150px}.att.pic img{width:100%;height:110px;object-fit:contain;background:#1b1d22;border-radius:8px}.att.pic span{font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}.att.pic button{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:.8rem;line-height:1}
+#p-dobin{background:#c4c8ce;color:#000;border:1px solid #9aa0a8;border-radius:10px;padding:10px 12px;color-scheme:light;font:inherit}#p-dobin::-webkit-datetime-edit,#p-dobin::-webkit-datetime-edit-fields-wrapper,#p-dobin::-webkit-datetime-edit-text,#p-dobin::-webkit-datetime-edit-month-field,#p-dobin::-webkit-datetime-edit-day-field,#p-dobin::-webkit-datetime-edit-year-field{color:#000}
 .chip{display:inline-block;background:var(--panel);border-radius:6px;padding:1px 8px;font-size:.8rem;margin:0 6px 6px 0}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 22px}.acts button{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer;font-size:.85rem}
 .sec{border-top:1px solid var(--line);margin-top:18px;padding-top:6px}.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1;min-width:140px}
@@ -865,6 +867,8 @@ html.in-call body{overflow:hidden}
 .gc-cap[data-who=you]{font-style:italic;opacity:.8}
 .gc-int{position:absolute;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translateX(-50%);border:0;border-radius:22px;padding:10px 22px;background:rgba(255,255,255,.2);color:#fff;font:inherit;font-weight:600;cursor:pointer;z-index:6}
 .gc-int[hidden]{display:none}
+.gc-tap{background:#fff;color:#111;bottom:calc(200px + env(safe-area-inset-bottom))}
+#gcall.hearing .gc-orb{box-shadow:0 0 0 12px rgba(255,255,255,.18)}
 .gcallscr .c-bar{display:flex}
 @media (prefers-reduced-motion:reduce){.gc-orb::before,.gc-orb::after,.gcallscr .c-av{animation:none!important}}
 
@@ -1383,7 +1387,7 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
     <button role="menuitemcheckbox" aria-checked="false" id="m-web" type="button"><i>🌐</i><span><b>Web search</b><small>Read full web pages for deeper, current answers with sources</small></span></button>
     <hr>
     <button role="menuitem" id="m-gen" type="button"><i>🎨</i><span><b>Generate Image</b><small>Create a picture from a description</small></span></button>
-    <button role="menuitem" id="m-und" type="button"><i>👁</i><span><b>Understand Image</b><small>Pick a photo and ask Garo about it</small></span></button>
+    <button role="menuitem" id="m-und" type="button"><i>👁</i><span><b>Add a picture</b><small>Attach a photo, then ask Garo about it</small></span></button>
     <hr>
     <button role="menuitem" id="m-lib" type="button"><i>📚</i><span><b>Research library</b><small id="libcount">Your sources</small></span></button>
     <button role="menuitem" id="m-aud" type="button"><i>🎧</i><span><b>Transcribe an audio file</b><small>Speech to text, on your device</small></span></button>
@@ -1452,6 +1456,7 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
  <div class="c-hero"><div class="gc-orb"><span class="c-av" id="gc-av"></span></div><h2>Garo</h2><p id="gc-status" aria-live="polite"></p><p id="gc-time" style="opacity:.7;font-variant-numeric:tabular-nums">00:00</p>
   <div class="gc-cap" id="gc-cap" aria-live="polite"></div></div>
  <button class="gc-int" id="gc-int" type="button" hidden>Tap to interrupt</button>
+ <button class="gc-int gc-tap" id="gc-tap" type="button" hidden>Tap to talk</button>
  <div class="c-bar">
   <button class="cb" id="gc-spk" type="button"><i></i><span>Voice</span></button>
   <button class="cb" id="gc-mute" type="button"><i></i><span>Mute</span></button>
@@ -1850,7 +1855,7 @@ async function attachOne(f){
   }catch(err){ toast(err.message||('Could not read '+f.name)); }
 }
 function renderAtts(){ const w=$('atts'); w.innerHTML=''; w.hidden=!pending.length;
-  pending.forEach((a,i)=>{ const d=el('div',{className:'att'},a.kind==='image'?el('img',{src:a.dataUrl,alt:'',style:'width:28px;height:28px;object-fit:cover;border-radius:6px'}):'📄'), x=el('button',{type:'button',textContent:'✕'}); x.setAttribute('aria-label','Remove '+a.name); x.onclick=()=>{ pending.splice(i,1); renderAtts(); }; d.append(el('span',{textContent:a.name}),x); w.append(d); }); }
+  pending.forEach((a,i)=>{ const d=el('div',{className:'att'+(a.kind==='image'?' pic':'')},a.kind==='image'?el('img',{src:a.dataUrl,alt:'Preview of '+a.name}):'📄'), x=el('button',{type:'button',textContent:'✕'}); x.setAttribute('aria-label','Remove '+a.name); x.onclick=()=>{ pending.splice(i,1); renderAtts(); }; d.append(el('span',{textContent:a.name}),x); w.append(d); }); }
 
 /* ---------- Deep Research: library, search and citations ---------- */
 const STOP=new Set('the and for with are was were been this that from not but then than its into about over under which who whom what when where how can will would should could may might have has had does did their there these those they them you your our we he she his her'.split(' '));
@@ -2416,21 +2421,10 @@ async function downscale(file,max){ const url=URL.createObjectURL(file);
     const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height); return c.toDataURL('image/jpeg',0.85);
   } finally{ URL.revokeObjectURL(url); } }
 window.openUnderstand=function(){
-  if(!user) return needAccount('Understand Image');
+  if(!user) return needAccount('Garo Vision');
   const inp=document.createElement('input'); inp.type='file'; inp.accept='image/jpeg,image/png,image/webp'; inp.hidden=true; document.body.append(inp);
-  inp.onchange=async()=>{ const f=inp.files[0]; inp.remove(); if(!f) return; if(!IMG_OK.test(f.type)||f.type==='image/gif'){ toast('Choose a JPG, PNG or WebP image.'); return; } if(f.size>12*1048576){ toast('That image is too large (12 MB max).'); return; }
-    let data; try{ data=await downscale(f,1024); }catch(e){ toast(e.message); return; }   // preview only: nothing is sent anywhere yet
-    openSheet('Understand Image',b=>{
-      const pv=el('img',{className:'undpv',src:data,alt:'Selected image'}); const q=el('input',{type:'text',maxLength:500,placeholder:'What would you like to know? (optional)',value:''}); q.setAttribute('aria-label','Question about the image');
-      const note=el('p',{className:'hint',textContent:'Garo only looks at this image when you press Ask Garo. The picture is sent to GARO AI\'s own server to be read.'});
-      const ask=el('button',{type:'button',className:'btn',textContent:'Ask Garo'}), no=el('button',{type:'button',className:'btn ghost',textContent:'Cancel'}); no.onclick=()=>{ $('sheet').hidden=true; };
-      ask.onclick=async()=>{ if(busy) return; ask.disabled=true; ask.textContent='Looking…'; const question=q.value.trim()||'Describe this image.';
-        cur.messages.push({role:'user',content:question,att:[{kind:'image',name:f.name}]}); if(cur.title==='New Chat') cur.title=makeTitle(question);
-        const a={role:'assistant',content:'',status:'👁 Looking at your image…'}; cur.messages.push(a); $('sheet').hidden=true; render(); setBusy(true);
-        try{ a.content=await visionAsk(data,question,t=>{ a.status=''; a.content=t; paintLast(); }); }catch(e){ a.error=true; a.content='⚠ '+e.message; }
-        finally{ a.status=''; setBusy(false); render(); await save(); renderList(); } };
-      q.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); ask.click(); } };
-      b.append(pv,q,note,el('div',{className:'undrow'},ask,no)); setTimeout(()=>q.focus(),50); }); };
+  inp.onchange=async()=>{ const f=inp.files[0]; inp.remove(); if(!f) return; if(!IMG_OK.test(f.type)||f.type==='image/gif'){ toast('Choose a JPG, PNG or WebP image.'); return; }
+    await attachOne(f); renderAtts(); const i=$('in'); i.placeholder='Ask about this picture…'; i.focus(); };
   inp.click();
 };
 /* Image attached in a normal chat: pressing Send with a picture attached IS the explicit request, so it is answered by Garo Vision (Gemma).
@@ -4190,6 +4184,7 @@ async function savePriv(patch){
 
 /* ---------- notification centre ---------- */
 const N={list:[],ann:[],filter:'all',ch:null,poll:null,seen:new Set()};
+const nicon=n=>n.type==='call'?((n.ref&&n.ref.live)?'📞':'📵'):(NICON[n.type]||'🔔');
 const NICON={message:'💬',mention:'＠',mention_all:'📣',reply:'↩️',group_event:'👥',admin_message:'🛡',birthday:'🎂',announcement:'📢',system:'ℹ️',invite:'✉️',ticket:'🎫',dm:'✉️',call:'📵'};
 const annRead=()=>{ try{ return new Set(JSON.parse(lsGet('dv-ann-read-'+(user&&user.id))||'[]')); }catch{ return new Set(); } };
 function allNotifs(){
@@ -4209,7 +4204,7 @@ function paintNotifs(){
   const f=N.filter, rows=allNotifs().filter(n=>f==='all'||(f==='unread'&&!n.read_at)||(f==='mentions'&&['mention','mention_all','reply'].includes(n.type))||(f==='groups'&&['message','group_event','mention','mention_all','reply','invite'].includes(n.type)||f==='groups'&&n.type==='call'&&n.group_id)||(f==='admin'&&['admin_message','announcement','system','ticket'].includes(n.type)));
   if(!rows.length){ box.append(el('p',{className:'hint',style:'padding:18px;text-align:center',textContent:f==='unread'?'You are all caught up.':'No notifications here yet.'})); return; }
   for(const n of rows.slice(0,80)){
-    const b=el('button',{type:'button',className:'nitem'+(n.read_at?'':' unread')},el('i',{textContent:NICON[n.type]||'🔔'}),
+    const b=el('button',{type:'button',className:'nitem'+(n.read_at?'':' unread')},el('i',{textContent:nicon(n)}),
       el('span',{},el('b',{textContent:n.title+(n.count>1&&n.type==='message'?' ('+n.count+')':'')}),el('small',{textContent:n.body||''}),el('em',{textContent:relTime(n.created_at)})));
     b.onclick=()=>openNotif(n); box.append(b);
   }
@@ -4244,7 +4239,7 @@ $('n-all').onclick=()=>markRead(allNotifs().filter(n=>!n.read_at).map(n=>n.id));
 $('n-mute').onchange=async e=>{ if(!(await savePriv({mute_all:e.target.checked}))) e.target.checked=!e.target.checked; else toast(e.target.checked?'Group message alerts paused. Mentions and admin messages still arrive.':'Group message alerts are back on.'); };
 document.querySelectorAll('#notif .nf').forEach(b=>b.onclick=()=>{ N.filter=b.dataset.f; document.querySelectorAll('#notif .nf').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); paintNotifs(); });
 function npopup(n){
-  if(['message'].includes(n.type)) return; const d=el('button',{type:'button',className:'npop'},el('i',{textContent:NICON[n.type]||'🔔'}),el('span',{},el('b',{textContent:n.title}),el('small',{textContent:n.body||''})));
+  if(['message'].includes(n.type)) return; const d=el('button',{type:'button',className:'npop'},el('i',{textContent:nicon(n)}),el('span',{},el('b',{textContent:n.title}),el('small',{textContent:n.body||''})));
   d.onclick=()=>{ d.remove(); openNotif(n); }; document.body.append(d); setTimeout(()=>d.remove(),8000);
 }
 function startNotifs(){
@@ -5665,8 +5660,8 @@ const CALLS=(()=>{
     for(const f of freqs){ const o=a.createOscillator(); o.type='sine'; o.frequency.value=f; o.connect(g); o.start(t); o.stop(t+ms/1000+0.05); } }
   function tone(kind){
     stopTone(); if(!kind) return;
-    const one=()=>{ if(kind==='ring'){ beep([440,480],1000,0.12); try{ navigator.vibrate&&navigator.vibrate([500,250,500]); }catch{} } else beep([425],1000,0.05); };
-    one(); S.tone=setInterval(one,kind==='ring'?3000:3500);
+    const one=()=>{ if(kind==='ring'){ beep([440,480],900,0.06); try{ navigator.vibrate&&navigator.vibrate([500,250,500]); }catch{} } else beep([425],700,0.02); };
+    one(); S.tone=setInterval(one,kind==='ring'?3500:5000);
   }
   function stopTone(){ clearInterval(S.tone); S.tone=null; try{ navigator.vibrate&&navigator.vibrate(0); }catch{} }
   function blip(up){ beep(up?[660]:[330],160,0.08); }
@@ -5689,7 +5684,7 @@ const CALLS=(()=>{
     S.ice=cfg; S.iceAt=Date.now(); return cfg;
   }
   async function getMedia(wantVideo){
-    const audio={echoCancellation:true,noiseSuppression:true,autoGainControl:true};
+    const audio={echoCancellation:{ideal:true},noiseSuppression:{ideal:true},autoGainControl:{ideal:true},channelCount:{ideal:1},voiceIsolation:{ideal:true},googEchoCancellation:true,googNoiseSuppression:true,googHighpassFilter:true};
     try{ return await navigator.mediaDevices.getUserMedia({audio,video:wantVideo?{facingMode:S.facing,width:{ideal:640},height:{ideal:480},frameRate:{ideal:24,max:30}}:false}); }
     catch(e){ throw friendly(e,wantVideo); }
   }
@@ -5701,7 +5696,7 @@ const CALLS=(()=>{
 
   /* ---------- screen ---------- */
   function setState(st,status){
-    S.st=st; const root=$c('call'); root.dataset.state=st; root.dataset.media=S.media; root.dataset.kind=S.kind||'dm';
+    S.st=st; if(st!=='calling'&&st!=='incoming') stopTone(); const root=$c('call'); root.dataset.state=st; root.dataset.media=S.media; root.dataset.kind=S.kind||'dm';
     if(status!==undefined) $c('call-status').textContent=status;
     $c('call-name').textContent=S.title; paintAv($c('call-av'),S.title,S.avatar);
     const show=st!=='idle'&&!S.minimized; root.hidden=!show; $c('call-pill').hidden=!(st!=='idle'&&S.minimized&&st!=='incoming');
@@ -5974,18 +5969,18 @@ const CALLS=(()=>{
 
 /* =====================================================================
    Call Garo: a live voice conversation with the AI
-   You speak, the browser turns your voice into text, Garo answers, and the browser reads the answer aloud. Then it listens again.
-   Takes turns (like a phone call): the microphone is off while Garo talks, which avoids echo. Tap "Tap to interrupt" to cut in.
+   You speak, the browser turns your voice into text (you never see it sent), Garo answers, and the browser reads the answer aloud. Then it listens again.
+   The microphone is paused while Garo talks (no echo). Tap "Tap to interrupt" to cut in, or "Tap to talk" if the microphone ever needs a nudge.
    ===================================================================== */
 const GCALL=(()=>{
   const $g=id=>document.getElementById(id);
   const GREET=[
     n=>'Hi'+n+', I\'m Garo. What\'s on your mind today?',
-    n=>'Hello'+n+'! Garo here. How can I help you today?',
+    n=>'Hello'+n+'! I\'m Garo. How can I help you today?',
     n=>'Hey'+n+', it\'s Garo. What can I do for you?',
     n=>'Hi'+n+', this is Garo. Ask me anything, or tell me what you\'d like to build.'
   ];
-  const S={on:false,st:'idle',rec:null,hist:[],ctl:null,tok:0,muted:false,voice:null,q:[],busy:false,t0:0,timer:null,quiet:0,wake:null,restart:null,fails:0,final:'',lastSay:'',done:false,noSR:false};
+  const S={on:false,st:'idle',rec:null,recOn:false,recAt:0,hear:false,hist:[],ctl:null,tok:0,muted:false,voice:null,q:[],busy:false,t0:0,timer:null,wake:null,restart:null,fails:0,final:'',interim:'',endT:null,promptT:null,prompts:0,stuck:0,watch:null,fin:true,drain:null,listenAt:0};
   const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;
   const ok=()=>!!SRc&&'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
   const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
@@ -6002,16 +5997,18 @@ const GCALL=(()=>{
   try{ speechSynthesis.addEventListener('voiceschanged',()=>{ if(!S.voice) S.voice=pickVoice(); }); }catch{}
 
   /* ----- screen ----- */
-  function ui(st,status){
-    S.st=st; const r=$g('gcall'); r.dataset.state=st; if(status!==undefined) $g('gc-status').textContent=status;
-    $g('gc-int').hidden=!(st==='speaking'||st==='thinking'); $g('gc-int').textContent=st==='thinking'?'Tap to cancel':'Tap to interrupt';
-    const mb=$g('gc-mute'); mb.classList.toggle('alt',S.muted); mb.querySelector('span').textContent=S.muted?'Unmute':'Mute'; mb.querySelector('i').innerHTML=S.muted?MIC_OFF:MIC;
-  }
   const MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg>';
   const MIC_OFF='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 11h-1.7c0 .74-.16 1.43-.43 2.05l1.23 1.23A6.9 6.9 0 0 0 19 11zM15 11.2V5a3 3 0 0 0-5.9-.8L15 10.1zM4.3 3 3 4.3l6 6V11a3 3 0 0 0 4.4 2.7l1.7 1.7a5 5 0 0 1-8.1-3.4H5a7 7 0 0 0 6 6.9V21h2v-3.1a7 7 0 0 0 2.5-.9l4.2 4.2 1.3-1.3z"/></svg>';
   const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></svg>';
   const END='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.99.99 0 0 1-.29-.7c0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.3 11.3 0 0 0-2.67-1.85.99.99 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg>';
   const PHONE='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+  function ui(st,status){
+    S.st=st; const r=$g('gcall'); r.dataset.state=st; if(status!==undefined) $g('gc-status').textContent=status;
+    $g('gc-int').hidden=!(st==='speaking'||st==='thinking'); $g('gc-int').textContent=st==='thinking'?'Tap to cancel':'Tap to interrupt';
+    const mb=$g('gc-mute'); mb.classList.toggle('alt',S.muted); mb.querySelector('span').textContent=S.muted?'Unmute':'Mute'; mb.querySelector('i').innerHTML=S.muted?MIC_OFF:MIC;
+    showTap();
+  }
+  function showTap(){ const t=$g('gc-tap'); if(t) t.hidden=!(S.on&&S.st==='listening'&&!S.muted&&(S.stuck>=2||!S.recOn&&Date.now()-S.listenAt>3500)); }
   function caption(who,text){ const c=$g('gc-cap'); c.textContent=text||''; c.dataset.who=who||''; }
   function tick(){ const s=Math.round((Date.now()-S.t0)/1000); $g('gc-time').textContent=fmt(s); }
 
@@ -6026,79 +6023,103 @@ const GCALL=(()=>{
     try{ const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}); st.getTracks().forEach(t=>t.stop()); }
     catch(e){ return toast(e&&e.name==='NotFoundError'?'No microphone was found on this device.':'Garo needs permission to use your microphone. Allow it in the browser settings for this site, then try again.'); }
     try{ ttsStop(); }catch{}
-    Object.assign(S,{on:true,hist:[],muted:false,done:false,quiet:0,fails:0,q:[],busy:false,voice:pickVoice(),t0:Date.now(),tok:S.tok+1});
-    $g('gcall').hidden=false; document.documentElement.classList.add('in-call'); $g('gc-time').textContent='00:00'; clearInterval(S.timer); S.timer=setInterval(tick,1000);
+    Object.assign(S,{on:true,hist:[],muted:false,fails:0,q:[],busy:false,voice:pickVoice(),t0:Date.now(),tok:S.tok+1,final:'',interim:'',prompts:0,stuck:0,hear:false,fin:true,drain:null});
+    $g('gcall').hidden=false; document.documentElement.classList.add('in-call'); $g('gc-time').textContent='00:00'; clearInterval(S.timer); S.timer=setInterval(tick,1000); clearInterval(S.watch); S.watch=setInterval(watchdog,1000);
     caption('',''); ui('connecting','Calling Garo…'); ring();
     try{ if('wakeLock' in navigator) navigator.wakeLock.request('screen').then(w=>{ S.wake=w; }).catch(()=>{}); }catch{}
-    const tok=S.tok; setTimeout(()=>{ if(!S.on||S.tok!==tok) return; const n=(typeof callme==='function'&&callme())||''; const first=String(n).trim().split(/\s+/)[0]; const g=GREET[Math.floor(Math.random()*GREET.length)](first?' '+first:''); S.hist.push({role:'assistant',content:g}); speak([g],tok,()=>listen()); },1400);
+    const tok=S.tok; setTimeout(()=>{ if(!S.on||S.tok!==tok) return;
+      const full=(typeof meta==='function'&&meta().full_name)||''; const name=String(full||callme()||'').trim();   // the exact name on the account
+      const g=GREET[Math.floor(Math.random()*GREET.length)](name?' '+name:''); S.hist.push({role:'assistant',content:g}); speak([g],tok,()=>listen()); },1300);
   }
-  let rg=null; function ring(){ try{ const A=window.AudioContext||window.webkitAudioContext; rg=rg||new A(); if(rg.state==='suspended') rg.resume(); const t=rg.currentTime, g=rg.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.06,t+.03); g.gain.setValueAtTime(.06,t+.9); g.gain.linearRampToValueAtTime(0,t+1); g.connect(rg.destination); const o=rg.createOscillator(); o.frequency.value=425; o.connect(g); o.start(t); o.stop(t+1.05); const o2=rg.createOscillator(); o2.frequency.value=440; o2.connect(g); o2.start(t); o2.stop(t+1.05); }catch{} }
+  let rg=null; function ring(){ try{ const A=window.AudioContext||window.webkitAudioContext; rg=rg||new A(); if(rg.state==='suspended') rg.resume(); const t=rg.currentTime, g=rg.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.03,t+.05); g.gain.setValueAtTime(.03,t+.55); g.gain.linearRampToValueAtTime(0,t+.65); g.connect(rg.destination); const o=rg.createOscillator(); o.frequency.value=440; o.connect(g); o.start(t); o.stop(t+.7); }catch{} }
   function end(msg){
-    if(!S.on) return; S.on=false; S.tok++; clearInterval(S.timer); clearTimeout(S.restart); stopRec(); try{ speechSynthesis.cancel(); }catch{} if(S.ctl){ try{ S.ctl.abort(); }catch{} S.ctl=null; }
+    if(!S.on) return; S.on=false; S.tok++; clearInterval(S.timer); clearInterval(S.watch); clearTimeout(S.restart); clearTimeout(S.endT); clearTimeout(S.promptT); S.hear=false; stopRec(); try{ speechSynthesis.cancel(); }catch{} if(S.ctl){ try{ S.ctl.abort(); }catch{} S.ctl=null; }
     try{ S.wake&&S.wake.release&&S.wake.release(); }catch{} S.wake=null; S.q=[];
     ui('ended',msg||'Call ended'); setTimeout(()=>{ if(!S.on){ $g('gcall').hidden=true; document.documentElement.classList.remove('in-call'); ui('idle',''); caption('',''); } },700);
   }
 
-  /* ----- listening ----- */
-  function stopRec(){ const r=S.rec; S.rec=null; if(r){ r.onend=r.onresult=r.onerror=null; try{ r.abort(); }catch{} } }
+  /* ----- listening: one recognizer that stays on while it is Garo's turn to listen ----- */
+  function stopRec(){ const r=S.rec; S.rec=null; S.recOn=false; if(r){ r.onstart=r.onend=r.onresult=r.onerror=r.onspeechstart=r.onspeechend=null; try{ r.abort(); }catch{} } $g('gcall').classList.remove('hearing'); }
   function listen(){
-    if(!S.on||S.muted||S.busy) return; clearTimeout(S.restart); stopRec(); S.final='';
-    const r=new SRc(); S.rec=r; r.lang=navigator.language||'en-US'; r.continuous=false; r.interimResults=true; r.maxAlternatives=1;
-    const tok=S.tok; let got=false;
-    r.onstart=()=>{ if(S.on&&S.tok===tok&&S.rec===r){ ui('listening','Listening…'); S.fails=0; } };
-    r.onresult=e=>{ got=true; S.quiet=0; let fin='',int=''; for(let i=e.resultIndex;i<e.results.length;i++){ const t=e.results[i][0].transcript; if(e.results[i].isFinal) fin+=t; else int+=t; } if(fin) S.final+=(S.final?' ':'')+fin.trim(); caption('you',(S.final+' '+int).trim()); };
+    if(!S.on||S.muted||S.busy) return; clearTimeout(S.restart); clearTimeout(S.endT); S.hear=true; S.final=''; S.interim=''; S.listenAt=Date.now(); S.recAt=Date.now(); caption('','');
+    ui('listening',S.recOn?'Listening…':'Starting microphone…'); startRec(); armPrompt();
+  }
+  function armPrompt(){   // if the person says nothing for a while, check in, then hang up politely
+    clearTimeout(S.promptT); S.promptT=setTimeout(()=>{ if(!S.on||!S.hear||S.final||S.interim) return; S.prompts++;
+      if(S.prompts>=3) return speak(['I\'ll hang up for now. Call me any time.'],S.tok,()=>end('Call ended'));
+      speak([S.prompts===1?'Are you still there?':'I\'m still here whenever you\'re ready.'],S.tok,()=>listen()); },22000);
+  }
+  function startRec(){
+    if(S.rec||!S.on) return;
+    const r=new SRc(); S.rec=r; S.recOn=false; S.recAt=Date.now(); r.lang=navigator.language||'en-US'; r.continuous=true; r.interimResults=true; r.maxAlternatives=1;
+    r.onstart=()=>{ if(S.rec!==r) return; S.recOn=true; S.fails=0; S.stuck=0; if(S.hear&&!S.busy) ui('listening','Listening…'); };
+    r.onspeechstart=()=>{ if(S.rec===r&&S.hear) $g('gcall').classList.add('hearing'); }; r.onspeechend=()=>{ $g('gcall').classList.remove('hearing'); };
+    r.onresult=e=>{
+      if(S.rec!==r||!S.hear) return; let fin='',int=''; for(let i=0;i<e.results.length;i++){ const t=e.results[i][0].transcript; if(e.results[i].isFinal) fin+=t+' '; else int+=t; }
+      S.final=fin.trim(); S.interim=int.trim(); const said=(S.final+' '+S.interim).trim(); if(!said) return; clearTimeout(S.promptT); S.prompts=0; caption('you',said);
+      clearTimeout(S.endT); S.endT=setTimeout(submit,S.interim?1300:450);   // a finished sentence is sent after a very short pause
+    };
     r.onerror=e=>{ const c=e&&e.error;
       if(c==='not-allowed'||c==='service-not-allowed'){ toast('Garo cannot use your microphone. Check the permission and try again.'); end('Microphone blocked'); return; }
       if(c==='audio-capture'){ toast('No microphone was found.'); end('No microphone'); return; }
-      if(c==='network'){ S.fails++; if(S.fails>=3){ toast('Voice recognition needs an internet connection that can reach your browser\'s speech service.'); end('Connection problem'); } return; }
-      if(c==='aborted') return; };
-    r.onend=()=>{
-      if(S.rec!==r||!S.on||S.tok!==tok) return; S.rec=null; const said=S.final.trim();
-      if(said.length>1){ send(said); return; }
-      if(!got){ S.quiet++; }
-      if(S.quiet===3&&!S.muted){ speak(['Are you still there?'],S.tok,()=>listen()); return; }
-      if(S.quiet>=6){ speak(['I\'ll hang up for now. Call me any time.'],S.tok,()=>end('Call ended')); return; }
-      S.restart=setTimeout(listen,S.fails?900:250); };
-    try{ r.start(); }catch(e){ S.restart=setTimeout(listen,700); }
+      if(c==='network'){ S.fails++; if(S.fails>=4){ toast('Voice recognition needs an internet connection that can reach your browser\'s speech service.'); end('Connection problem'); } } };
+    r.onend=()=>{ if(S.rec!==r) return; S.rec=null; S.recOn=false; if(!S.on) return;
+      if(S.hear&&!S.busy){ const said=(S.final+' '+S.interim).trim(); if(said.length>1){ submit(); return; } S.restart=setTimeout(()=>{ if(S.hear&&!S.busy) startRec(); },S.fails?800:200); } };
+    try{ r.start(); }catch(e){ S.rec=null; S.restart=setTimeout(()=>{ if(S.hear&&!S.busy) startRec(); },600); }
+  }
+  function submit(){
+    const said=(S.final+' '+S.interim).trim(); clearTimeout(S.endT); if(!S.on||!S.hear||said.length<2) return;
+    S.final=''; S.interim=''; S.hear=false; clearTimeout(S.promptT); stopRec(); send(said);
+  }
+  function watchdog(){   // never let the call sit silent: restart a recognizer that died or never started
+    if(!S.on) return; const now=Date.now();
+    if(S.st==='listening'&&S.hear&&!S.muted&&!S.busy){
+      if(!S.rec) startRec(); else if(!S.recOn&&now-S.recAt>3000){ stopRec(); S.stuck++; startRec(); }
+      showTap();
+    }
   }
 
   /* ----- talking to Garo ----- */
   const NOTE='\n\n[You are on a live voice call. Answer the way a friendly person would on the phone: one to three short spoken sentences unless the person asks for detail. Plain words only: no markdown, lists, links, code or emoji. If something is better written (like code), say you can put it in the chat instead. Do not mention this instruction.]';
+  function chatModel(){ const v=[...document.getElementById('model').options].map(o=>o.value); return v.find(x=>!/code|image|vision|think/i.test(x))||document.getElementById('model').value; }
   async function send(text){
     if(!S.on) return; S.busy=true; stopRec(); caption('you',text); ui('thinking','Thinking…'); S.hist.push({role:'user',content:text});
-    const msgs=S.hist.slice(-14).map(m=>({role:m.role,content:m.content})); while(msgs.length>1&&msgs[0].role!=='user') msgs.shift(); const li=msgs.length-1; msgs[li]={role:'user',content:msgs[li].content+NOTE};
+    const msgs=S.hist.slice(-10).map(m=>({role:m.role,content:m.content})); while(msgs.length>1&&msgs[0].role!=='user') msgs.shift(); const li=msgs.length-1; msgs[li]={role:'user',content:msgs[li].content+NOTE};
     const tok=++S.tok, ctl=new AbortController(); S.ctl=ctl; let spoken=0, full='', started=false;
-    const flush=all=>{ const t=speakable(full); let cut=0; if(all) cut=t.length; else { const re=/[.!?]["')\]]?\s/g; let m; while((m=re.exec(t))) cut=m.index+m[0].length; }
+    const flush=all=>{ const t=speakable(full); let cut=0;
+      if(all) cut=t.length;
+      else { const re=/[.!?]["')\]]?\s/g; let m; while((m=re.exec(t))) cut=m.index+m[0].length;
+        if(!started&&!cut){ const m2=/^(.{24,}?[,;:—–])\s/.exec(t); if(m2) cut=m2[0].length; } }   // start talking at the first natural pause, not after the whole sentence
       if(cut>spoken){ const part=t.slice(spoken,cut).trim(); spoken=cut; if(part){ const ch=ttsChunks(part); if(!started){ started=true; speak(ch,tok,null,true); } else { S.q.push(...ch); if(S.drain) S.drain(); } } } };
     try{
-      full=await garoStream({messages:msgs,mode:'chat',model:(document.getElementById('model')||{}).value,signal:ctl.signal,onToken:t=>{ if(S.tok!==tok||!S.on) return; full=t; flush(false); }});
+      full=await garoStream({messages:msgs,mode:'chat',model:chatModel(),signal:ctl.signal,onToken:t=>{ if(S.tok!==tok||!S.on) return; full=t; flush(false); }});
       if(S.tok!==tok||!S.on) return; flush(true);
-      S.hist.push({role:'assistant',content:full}); if(S.hist.length>30) S.hist.splice(0,S.hist.length-30);
+      S.hist.push({role:'assistant',content:full}); if(S.hist.length>24) S.hist.splice(0,S.hist.length-24);
       if(!started){ S.busy=false; speak(['Sorry, I did not catch that. Could you say it again?'],tok,()=>listen()); return; }
-      S.fin=true; if(S.drain) S.drain();   // finished streaming: let the speech loop know nothing more is coming
+      S.fin=true; if(S.drain) S.drain();
     }catch(e){
       if(S.tok!==tok||!S.on) return; if(e&&e.name==='AbortError') return; S.busy=false;
       const m=String(e&&e.message||''); const line=/expired|sign in/i.test(m)?'Your session has expired. Please sign in again.':/too quickly/i.test(m)?'You are sending messages a little fast. Give me a moment, then try again.':'Sorry, I could not reach my brain just now. Please try again.';
-      toast(m||line); speak([line],tok,()=>{ if(/expired|sign in/i.test(m)) end('Signed out'); else listen(); });
+      speak([line],tok,()=>{ if(/expired|sign in/i.test(m)) end('Signed out'); else listen(); });
     }
   }
 
   /* ----- speaking: plays a queue of short pieces, which may still be growing while Garo is thinking ----- */
   function speak(chunks,tok,after,streaming){
-    if(!S.on||S.tok!==tok) return; stopRec(); S.q=chunks.slice(); S.fin=!streaming; S.busy=true; ui('speaking','Speaking…');
-    if(!streaming) caption('garo',chunks.join(' ')); const shown=[];
-    let ended=false;
-    const done=()=>{ if(ended) return; ended=true; S.drain=null; if(S.tok!==tok||!S.on) return; S.busy=false; if(after) after(); else listen(); };
+    if(!S.on||S.tok!==tok) return; stopRec(); S.hear=false; clearTimeout(S.endT); clearTimeout(S.promptT); S.q=chunks.slice(); S.fin=!streaming; S.busy=true; ui('speaking','Speaking…');
+    if(!streaming) caption('garo',chunks.join(' ')); const shown=[]; let ended=false;
+    const done=()=>{ if(ended) return; ended=true; S.drain=null; if(S.tok!==tok||!S.on) return; S.busy=false; setTimeout(()=>{ if(S.tok!==tok||!S.on) return; if(after) after(); else listen(); },250); };
     const next=()=>{
       if(S.tok!==tok||!S.on) return;
       const c=S.q.shift();
       if(c===undefined){ if(S.fin) return done(); S.drain=()=>{ S.drain=null; next(); }; return; }
       shown.push(c); if(streaming) caption('garo',shown.slice(-2).join(' '));
       let u; try{ u=new SpeechSynthesisUtterance(c); }catch{ return done(); }
-      if(S.voice){ u.voice=S.voice; u.lang=S.voice.lang; } else u.lang=navigator.language||'en-US'; u.rate=1.02; u.pitch=1;
-      let fin=false; const go=()=>{ if(fin) return; fin=true; clearTimeout(guard); next(); };
+      if(S.voice){ u.voice=S.voice; u.lang=S.voice.lang; } else u.lang=navigator.language||'en-US'; u.rate=1.05; u.pitch=1;
+      let fin=false, poll=null; const go=()=>{ if(fin) return; fin=true; clearTimeout(guard); clearInterval(poll); next(); };
       u.onend=go; u.onerror=e=>{ if(e&&(e.error==='canceled'||e.error==='interrupted')) return; go(); };
-      const guard=setTimeout(go,Math.max(4000,c.length*120));   // some browsers never fire onend
+      const guard=setTimeout(go,Math.max(5000,c.length*130)), t0=Date.now();   // some browsers never fire onend
+      poll=setInterval(()=>{ try{ if(Date.now()-t0>900&&!speechSynthesis.speaking&&!speechSynthesis.pending) go(); }catch{} },250);
       try{ speechSynthesis.speak(u); }catch{ go(); }
     };
     try{ speechSynthesis.cancel(); }catch{} setTimeout(next,60);
@@ -6108,10 +6129,11 @@ const GCALL=(()=>{
   function interrupt(){
     if(!S.on) return; S.tok++; if(S.ctl){ try{ S.ctl.abort(); }catch{} S.ctl=null; } S.q=[]; S.fin=true; S.drain=null; try{ speechSynthesis.cancel(); }catch{} S.busy=false; caption('',''); listen();
   }
+  function tapTalk(){ if(!S.on) return; stopRec(); S.stuck=0; S.fails=0; S.muted=false; S.busy=false; listen(); }
   function mute(){
     if(!S.on) return; S.muted=!S.muted;
     const busyTxt=S.st==='speaking'?'Speaking…':S.st==='thinking'?'Thinking…':null;
-    if(S.muted){ stopRec(); clearTimeout(S.restart); ui(S.st,busyTxt||'Muted · tap Unmute to talk'); }
+    if(S.muted){ S.hear=false; stopRec(); clearTimeout(S.restart); clearTimeout(S.promptT); ui(S.st,busyTxt||'Muted · tap Unmute to talk'); }
     else { ui(S.st,busyTxt||'Listening…'); if(!S.busy) listen(); }
   }
   function voiceMenu(){
@@ -6124,7 +6146,7 @@ const GCALL=(()=>{
   }
   function wire(){
     const on=(id,fn)=>{ const b=$g(id); if(b) b.onclick=fn; };
-    on('garo-call',open); on('gc-end',()=>end('Call ended')); on('gc-mute',mute); on('gc-spk',voiceMenu); on('gc-int',interrupt);
+    on('garo-call',open); on('gc-end',()=>end('Call ended')); on('gc-mute',mute); on('gc-spk',voiceMenu); on('gc-int',interrupt); on('gc-tap',tapTalk);
     const i=(id,svg)=>{ const b=$g(id); if(b&&b.querySelector('i')) b.querySelector('i').innerHTML=svg; };
     i('gc-spk',SPK); i('gc-mute',MIC); i('gc-end',END); const gb=$g('garo-call'); if(gb) gb.innerHTML=PHONE;
     const av=$g('gc-av'); if(av&&typeof GARO_FULL==='string') av.style.backgroundImage='url("'+GARO_FULL+'")';
