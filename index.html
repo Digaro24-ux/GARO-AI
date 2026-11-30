@@ -929,6 +929,33 @@ html.gs-lock{overflow:hidden}
 @media (max-width:600px){.gs-ov{padding:0}.gs-panel{width:100%;max-height:100dvh;height:100dvh;border-radius:0;border:0}.gs-foot{display:none}.gs-meta{display:none}}
 @media (prefers-reduced-motion:reduce){.gs-flash{animation:none;outline:2px solid var(--sky);outline-offset:3px}}
 </style>
+<style>
+#bparty{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,6,20,.78);backdrop-filter:blur(4px)}
+#bparty[hidden]{display:none}
+#bp-cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:71}
+.bp-card{position:relative;z-index:72;width:100%;max-width:420px;max-height:96vh;overflow:auto;border-radius:24px;padding:28px 24px;text-align:center;color:#fff;background:linear-gradient(#23143b,#150c24);border:1px solid rgba(252,211,77,.28);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.bp-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fde68a;font-size:18px;cursor:pointer}
+.bp-badge{display:inline-block;padding:4px 14px;border-radius:99px;background:rgba(251,191,36,.15);border:1px solid rgba(252,211,77,.3);color:#fde68a;font-size:12px;font-weight:600;margin-bottom:14px}
+.bp-card h2{margin:0;font-size:30px;line-height:1.15;font-weight:800}
+.bp-name{display:block;margin-top:4px;background:linear-gradient(90deg,#fde68a,#fb7185,#fcd34d);-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:anywhere}
+.bp-sub{margin:10px 0 0;font-size:14px;color:rgba(254,243,199,.8)}
+.bp-cake{margin:26px 0 20px;display:flex;flex-direction:column;align-items:center}
+.bp-candles{display:flex;align-items:flex-end;gap:24px;margin-bottom:-4px;z-index:2}
+.bp-c{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.bp-fl{height:28px;width:20px;position:relative}
+.bp-fl i{position:absolute;bottom:0;left:50%;width:14px;height:24px;margin-left:-7px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:linear-gradient(to top,#f97316,#fcd34d,#fff);box-shadow:0 0 15px #fbbf24;animation:bpfl .8s infinite ease-in-out}
+@keyframes bpfl{50%{transform:scale(1.1,.92)}}
+.bp-w{width:10px;height:40px;border-radius:3px 3px 0 0;background:linear-gradient(#fef3c7,#fecdd3)}
+.bp-t{width:176px;height:40px;border-radius:16px 16px 0 0;background:#ffe4e6;display:flex;align-items:center;justify-content:space-around;padding:0 16px}
+.bp-t b{width:10px;height:10px;border-radius:50%;background:#f43f5e}.bp-t b:nth-child(2){background:#fbbf24}
+.bp-b{width:208px;height:56px;border-radius:0 0 16px 16px;background:linear-gradient(90deg,#f43f5e,#ec4899,#f59e0b);display:flex;align-items:center;justify-content:center}
+.bp-b span{font-size:12px;font-weight:700;padding:2px 12px;border-radius:99px;background:rgba(0,0,0,.2)}
+.bp-p{width:240px;height:10px;border-radius:99px;background:rgba(253,230,138,.8);margin-top:2px}
+.bp-go,.bp-msg{width:100%;padding:12px 16px;border-radius:16px;border:0;font:inherit;font-weight:700;font-size:14px;color:#fff;cursor:pointer}
+.bp-go{background:linear-gradient(90deg,#fbbf24,#f43f5e,#db2777)}
+.bp-msg{margin-top:10px;background:rgba(255,255,255,.12)}
+@media (prefers-reduced-motion:reduce){.bp-fl i{animation:none}}
+</style>
 </head>
 <body>
 <!-- Loading skeleton: covers the whole screen with grey shapes while the site starts, signs you in or loads your chats. Pure HTML and CSS, so it shows before any script runs. -->
@@ -1225,6 +1252,15 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
  <button class="btn" id="pick-portal" type="button">Open admin portal</button>
  <button class="btn alt" id="pick-user" type="button">Continue to chat</button>
  <p class="hint">Admin portal: accounts, moderation, models and API keys.</p>
+</div></section>
+<section id="bparty" hidden><canvas id="bp-cv" aria-hidden="true"></canvas><div class="bp-card" role="dialog" aria-label="Birthday celebration">
+ <button class="bp-x" id="bp-x" type="button" aria-label="Close birthday celebration">&#10005;</button>
+ <div class="bp-badge">&#9733; Special Day</div>
+ <h2>Happy Birthday,<span class="bp-name" id="bp-name"></span></h2>
+ <p class="bp-sub" id="bp-sub">Tap the candles to blow them out and make a wish!</p>
+ <div class="bp-cake"><div class="bp-candles" id="bp-candles"></div><div class="bp-t"><b></b><b></b><b></b></div><div class="bp-b"><span>Cheers to You!</span></div><div class="bp-p"></div></div>
+ <button class="bp-go" id="bp-go" type="button">Make a Wish &amp; Blow Candles</button>
+ <button class="bp-msg" id="bp-msg" type="button">See my message from Garo</button>
 </div></section>
 <section id="vgate" class="auth" hidden style="z-index:60"><div class="card" style="text-align:center" role="dialog" aria-label="Verify your email">
  <h1>Verify your email</h1>
@@ -4359,17 +4395,51 @@ function bdayMessage(){
     'Happy Birthday, '+n+'! '+age+' looks great on you. May your year be full of curiosity, good company and finished projects. Thank you for being part of GARO AI. Now go and celebrate!'
   ][new Date().getFullYear()%3];
 }
-const anyModal=()=>['profile','onb','rs','prev','role','adm','sheet'].some(id=>!$(id).hidden);
+const anyModal=()=>['profile','onb','rs','prev','role','adm','sheet','vgate','bparty'].some(id=>!$(id).hidden);
 function confetti(){ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const set=['🎉','🎊','✨','🎈','🎂']; for(let i=0;i<26;i++){ const s=el('span',{className:'confetti',textContent:set[i%set.length]}); s.style.left=Math.random()*100+'vw'; s.style.animationDelay=(Math.random()*1.2)+'s'; document.body.append(s); setTimeout(()=>s.remove(),5200); } }
+/* ---------- birthday celebration card (confetti, melody, candles) ---------- */
+const BPA={ctx:null,on:false,t:null,i:0,
+  N:{G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99},
+  mel(){ const n=this.N; return [[n.G4,280],[n.G4,200],[n.A4,460],[n.G4,460],[n.C5,460],[n.B4,820],[n.G4,280],[n.G4,200],[n.A4,460],[n.G4,460],[n.D5,460],[n.C5,820],[n.G4,280],[n.G4,200],[n.G5,460],[n.E5,460],[n.C5,460],[n.B4,460],[n.A4,820],[n.F5,280],[n.F5,200],[n.E5,460],[n.C5,460],[n.D5,460],[n.C5,950]]; },
+  init(){ if(!this.ctx){ const C=window.AudioContext||window.webkitAudioContext; if(!C) return false; this.ctx=new C(); } if(this.ctx.state==='suspended') this.ctx.resume(); return true; },
+  tone(f,ms,type,vol){ try{ if(!this.init()) return; const c=this.ctx,o=c.createOscillator(),g=c.createGain(),t=c.currentTime; o.type=type||'triangle'; o.frequency.setValueAtTime(f,t); g.gain.setValueAtTime(.001,t); g.gain.exponentialRampToValueAtTime(vol||.14,t+.03); g.gain.exponentialRampToValueAtTime(.001,t+ms/1000); o.connect(g); g.connect(c.destination); o.start(); o.stop(t+ms/1000+.04); }catch{} },
+  chime(){ [523.25,659.25,783.99,1046.5].forEach((f,i)=>setTimeout(()=>this.tone(f,550,'sine',.12),i*75)); },
+  start(){ if(this.on) return; if(!this.init()) return; this.on=true; const m=this.mel(); const next=()=>{ if(!this.on) return; const [f,d]=m[this.i]; this.tone(f,d*.9,'triangle',.14); this.i=(this.i+1)%m.length; this.t=setTimeout(next,this.i===0?1100:d+55); }; next(); },
+  stop(){ this.on=false; clearTimeout(this.t); }
+};
+let bpRaf=0, bpKey=null, bpCandles=[true,true,true], bpDrops=[], bpBurst=[];
+function bpBurstAt(x,y,n){ const col=['#f43f5e','#fbbf24','#a855f7','#34d399','#38bdf8']; for(let i=0;i<n;i++){ const a=Math.random()*Math.PI*2,sp=2.5+Math.random()*7; bpBurst.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-2.5,size:5+Math.random()*5,color:col[i%5],rot:Math.random()*360,vRot:(Math.random()-.5)*10,alpha:1}); } }
+function bpDrawCandles(){ const box=$('bp-candles'); box.textContent='';
+  bpCandles.forEach((lit,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='bp-c'; b.setAttribute('aria-label',lit?'Blow out candle':'Candle out');
+    const fl=document.createElement('div'); fl.className='bp-fl'; if(lit) fl.append(document.createElement('i')); const w=document.createElement('div'); w.className='bp-w'; b.append(fl,w); b.onclick=()=>bpAct(i); box.append(b); });
+  const out=bpCandles.every(c=>!c); $('bp-go').textContent=out?'Relight Candles':'Make a Wish & Blow Candles'; }
+function bpAct(i){ BPA.start();
+  if(i==null&&bpCandles.every(c=>!c)){ bpCandles=[true,true,true]; $('bp-sub').textContent='Tap the candles to blow them out and make a wish!'; bpDrawCandles(); return; }
+  bpCandles=i==null?[false,false,false]:bpCandles.map((l,k)=>k===i?false:l); bpDrawCandles();
+  if(bpCandles.every(c=>!c)){ $('bp-sub').textContent='Your wish has been sent! Have an amazing year ahead \u2728'; BPA.chime(); bpBurstAt(innerWidth/2,innerHeight*.45,110); } }
+function birthdayParty(){
+  if(!$('bparty').hidden) return; const nm=callme()||'friend'; $('bp-name').textContent=nm+'!'; bpCandles=[true,true,true]; bpDrawCandles(); $('bp-sub').textContent='Tap the candles to blow them out and make a wish!'; $('bparty').hidden=false;
+  const cv=$('bp-cv'), cx=cv.getContext('2d'), col=['#f43f5e','#fbbf24','#a855f7','#34d399','#38bdf8','#fde047'], calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rz=()=>{ cv.width=innerWidth; cv.height=innerHeight; }; rz(); addEventListener('resize',rz); bpKey=rz;
+  bpDrops=calm?[]:Array.from({length:55},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vy:1.4+Math.random()*2,ph:Math.random()*6.28,size:6+Math.random()*6,color:col[Math.floor(Math.random()*col.length)],rot:Math.random()*360,vRot:(Math.random()-.5)*5,rib:Math.random()>.5}));
+  bpBurst=[]; if(!calm) bpBurstAt(innerWidth/2,innerHeight*.35,70);
+  const loop=()=>{ cx.clearRect(0,0,cv.width,cv.height);
+    bpDrops.forEach(d=>{ d.ph+=.025; d.y+=d.vy; d.x+=Math.sin(d.ph)*.9; d.rot+=d.vRot; if(d.y>cv.height+20){ d.y=-15; d.x=Math.random()*cv.width; } cx.save(); cx.translate(d.x,d.y); cx.rotate(d.rot*Math.PI/180); cx.fillStyle=d.color; if(d.rib) cx.fillRect(-d.size*.2,-d.size*.8,d.size*.4,d.size*1.6); else cx.fillRect(-d.size/2,-d.size/4,d.size,d.size/2); cx.restore(); });
+    bpBurst=bpBurst.filter(p=>p.alpha>.02); bpBurst.forEach(p=>{ p.vx*=.98; p.vy=p.vy*.98+.15; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vRot; p.alpha-=.012; cx.save(); cx.globalAlpha=Math.max(0,p.alpha); cx.translate(p.x,p.y); cx.rotate(p.rot*Math.PI/180); cx.fillStyle=p.color; cx.fillRect(-p.size/2,-p.size/4,p.size,p.size/2); cx.restore(); });
+    bpRaf=requestAnimationFrame(loop); }; bpRaf=requestAnimationFrame(loop); }
+function closeParty(){ cancelAnimationFrame(bpRaf); BPA.stop(); if(bpKey){ removeEventListener('resize',bpKey); bpKey=null; } $('bparty').hidden=true; }
+$('bp-x').onclick=closeParty; $('bp-go').onclick=()=>bpAct(null);
+$('bp-msg').onclick=()=>{ closeParty(); openProfile(); setTimeout(()=>{ const b=$('p-bday'); if(b&&!b.hidden) b.scrollIntoView({block:'center'}); },50); };
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('bparty').hidden) closeParty(); });
 function showBday(n){
   const nm=callme()||'friend';
   $('bday-t').textContent=['🎉 Happy Birthday, '+nm+'! Garo has a message for you in your profile.','🎂 Still celebrating you today, '+nm+'! Your birthday message is waiting in your profile.','✨ One last birthday wave, '+nm+'. Check your profile for your message from Garo.'][n];
-  $('bday').hidden=false; clearTimeout(bdayHide); bdayHide=setTimeout(()=>{ $('bday').hidden=true; },14000); if(n===0) confetti();
+  $('bday').hidden=false; clearTimeout(bdayHide); bdayHide=setTimeout(()=>{ $('bday').hidden=true; },14000); if(n===0) birthdayParty();
 }
 $('bday-x').onclick=()=>{ $('bday').hidden=true; };
 $('bday-view').onclick=()=>{ $('bday').hidden=true; openProfile(); setTimeout(()=>{ const b=$('p-bday'); if(!b.hidden) b.scrollIntoView({block:'center'}); },50); };
-function stopBday(){ clearInterval(bdayT); bdayT=null; clearTimeout(bdayHide); $('bday').hidden=true; }
+function stopBday(){ closeParty(); clearInterval(bdayT); bdayT=null; clearTimeout(bdayHide); $('bday').hidden=true; }
 function startBday(){
   stopBday(); const i=bdayInfo(); if(!i||!i.today||!user) return;
   const t=new Date(), key='dv-bday-'+user.id+'-'+t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate(), AT=[8,600,1800];
