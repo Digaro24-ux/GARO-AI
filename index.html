@@ -1228,7 +1228,7 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
 </div></section>
 <section id="vgate" class="auth" hidden style="z-index:60"><div class="card" style="text-align:center" role="dialog" aria-label="Verify your email">
  <h1>Verify your email</h1>
- <p class="sub" id="vg-sub">We will email a 6-digit code to confirm this address.</p>
+ <p class="sub" id="vg-sub">We will email a code to confirm this address.</p>
  <input class="sin" id="vg-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Enter the code" style="text-align:center;letter-spacing:.3em;font-size:1.2rem;margin-top:14px">
  <button class="btn" id="vg-ok" type="button">Verify</button>
  <button class="btn alt" id="vg-send" type="button">Send me a code</button>
@@ -1500,7 +1500,7 @@ const CFG = {
   SUPABASE_URL: "https://pqtcwnyeowcycvkmmjow.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_-rhFaqBNexDaBaFQguMRrA_x8_1O-bi",
   API_URL: "https://garoai.duckdns.org",
-  REQUIRE_VERIFY: true,    // true: new accounts get in at once, then must confirm their email with a 6-digit code before using the app. false: they only see a Not now button.
+  REQUIRE_VERIFY: true,    // true: new accounts get in at once, then must confirm their email with an emailed code before using the app. false: they only see a Not now button.
   GOOGLE: false,           // set true after enabling Google in Supabase -> Authentication -> Providers
   ADMIN_URL: "https://garoai-admin.duckdns.org",
   ADMIN_EMAILS: ["digaroinyang@gmail.com"],   // only decides who is offered the admin shortcut; the admin console has its own login
@@ -4303,7 +4303,7 @@ async function verifyGate(autoSend){
   if(!user){ $('vgate').hidden=true; return; }
   try{ const {data}=await sb.auth.getUser(); if(data&&data.user) user=data.user; }catch{}
   if(!needsVerify()){ $('vgate').hidden=true; return; }
-  $('vg-sub').textContent='Your account is ready. To keep using Garo, confirm '+user.email+' with the 6-digit code we email you.';
+  $('vg-sub').textContent='Your account is ready. To keep using Garo, confirm '+user.email+' with the code we email you.';
   $('vg-skip').hidden=CFG.REQUIRE_VERIFY!==false; $('vg-code').value=''; say('vg-msg',''); $('vgate').hidden=false; vgPaint();
   if(autoSend===true) vgSend(); }
 $('vg-send').onclick=vgSend;
