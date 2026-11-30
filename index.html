@@ -1226,6 +1226,17 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
  <button class="btn alt" id="pick-user" type="button">Continue to chat</button>
  <p class="hint">Admin portal: accounts, moderation, models and API keys.</p>
 </div></section>
+<section id="vgate" class="auth" hidden style="z-index:60"><div class="card" style="text-align:center" role="dialog" aria-label="Verify your email">
+ <h1>Verify your email</h1>
+ <p class="sub" id="vg-sub">We will email a 6-digit code to confirm this address.</p>
+ <input class="sin" id="vg-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Enter the code" style="text-align:center;letter-spacing:.3em;font-size:1.2rem;margin-top:14px">
+ <button class="btn" id="vg-ok" type="button">Verify</button>
+ <button class="btn alt" id="vg-send" type="button">Send me a code</button>
+ <p class="hint" id="vg-msg" role="status" aria-live="polite" style="min-height:1.3em;margin-top:12px"></p>
+ <p class="hint">No email after a few minutes? Check Spam or Promotions, then tap the button again.</p>
+ <button class="btn alt" id="vg-skip" type="button" hidden>Not now</button>
+ <button class="btn alt" id="vg-out" type="button">Log out</button>
+</div></section>
 <section id="profile" class="auth" hidden><div class="card pmenu" role="dialog" aria-label="Profile and settings">
  <div class="phead"><button class="pav" id="p-avbtn" type="button" aria-label="Change profile photo" title="Change profile photo"><span class="av big" id="p-av"></span><span class="pcam" aria-hidden="true">📷</span></button><div class="pwho"><b id="p-who"></b><small id="p-email"></small></div><button class="plog" id="p-logout" type="button">Log out</button><button class="rsx" id="p-close" type="button" aria-label="Close profile" title="Close">✕</button></div>
  <div class="pbody">
@@ -1489,6 +1500,7 @@ const CFG = {
   SUPABASE_URL: "https://pqtcwnyeowcycvkmmjow.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_-rhFaqBNexDaBaFQguMRrA_x8_1O-bi",
   API_URL: "https://garoai.duckdns.org",
+  REQUIRE_VERIFY: true,    // true: new accounts get in at once, then must confirm their email with a 6-digit code before using the app. false: they only see a Not now button.
   GOOGLE: false,           // set true after enabling Google in Supabase -> Authentication -> Providers
   ADMIN_URL: "https://garoai-admin.duckdns.org",
   ADMIN_EMAILS: ["digaroinyang@gmail.com"],   // only decides who is offered the admin shortcut; the admin console has its own login
@@ -1512,7 +1524,7 @@ const friendly = e => { const m=String((e&&e.message)||''), c=String((e&&e.code)
   return /invalid login|invalid_credentials/i.test(m+c) ? 'Email or password is incorrect. If you forgot your password, use "Forgot password".'
   : /not confirmed|email_not_confirmed/i.test(m+c) ? 'Your email is not verified yet. Open the link we emailed you (check Spam), or tap "Resend verification email" below.'
   : /banned|suspend/i.test(m) ? 'This account has been suspended for violating the Terms of Use. Contact support if you think this is a mistake.'
-  : /over_email_send_rate_limit|email rate limit|rate limit/i.test(m+c) ? 'Too many emails were requested. Wait about an hour, or ask the Administrator to verify you.'
+  : /over_email_send_rate_limit|email rate limit|rate limit/i.test(m+c) ? 'Our email service is busy right now. Please try again in a few minutes. If it keeps happening, contact support.'
   : /too many|over_request_rate_limit/i.test(m+c) ? 'Too many attempts. Wait a few minutes and try again.'
   : /error sending|smtp|unexpected_failure/i.test(m+c) ? 'We could not send the email right now. Please try again in a few minutes. If it keeps failing, contact the Administrator and they can verify you.'
   : /already registered|user_already_exists/i.test(m+c) ? 'That email already has an account. Sign in, or use "Forgot password".'
@@ -1575,7 +1587,9 @@ $('f-up').onsubmit = async e => { e.preventDefault(); say('msg-up','');
   if(error){ say('msg-up',friendly(error),'err'); if(/error sending|smtp|unexpected_failure/i.test(String(error.message)+String(error.code))) resendBox('msg-up',email,'signup'); return; }
   // Supabase hides whether an email is already registered: an empty identities list means it is.
   if(su&&su.user&&Array.isArray(su.user.identities)&&su.user.identities.length===0) return say('msg-up','That email already has an account. Sign in, or use "Forgot password". No new email was sent.','err');
-  if(su&&su.session){ e.target.reset(); return; }   // email confirmation is switched off: signed in straight away
+  if(su&&su.session){ e.target.reset();   // email confirmation is switched off: signed in straight away, verify afterwards
+    try{ await sb.auth.updateUser({data:{nv:true}}); }catch{}
+    verifyGate(true); return; }
   e.target.reset(); CP_UP.set('NG'); updateMeter(''); say('msg-up','Account created. We emailed a verification link to '+email+'. Open it, then sign in. Nothing in your inbox after a few minutes? Check Spam, then tap Resend.','ok'); resendBox('msg-up',email,'signup'); };
 
 $('f-forgot').onsubmit = async e => { e.preventDefault(); busyBtn(e.target,true);
@@ -1672,12 +1686,13 @@ async function sessionAlive(){ if(!user) return; try{ const {error}=await sb.aut
 setInterval(sessionAlive,120000); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') sessionAlive(); });
 
 /* ---------- app ---------- */
-function leaveApp(){ try{ GCALL.end(); CALLS.stop(); }catch{} welcomeSignOut(); if(window.dmReset) dmReset(); v4Reset(); user=null; chats=[]; cur=null; pending=[]; lib.length=0; mode='chat'; stopBday(); PHONE=null; $('pnudge').hidden=true; stopGroup(); stopPoll(); G.list=[]; G.profiles={}; try{ setTab('chats'); }catch{} renderAtts(); refreshChip(); $('in').placeholder=PLACE.chat; $('onb').hidden=true; $('rs').hidden=true; $('role').hidden=true; $('profile').hidden=true; $('app').hidden=true; $('dot').className='dot'; $('stxt').textContent=''; route(); }
+function leaveApp(){ try{ GCALL.end(); CALLS.stop(); }catch{} welcomeSignOut(); if(window.dmReset) dmReset(); v4Reset(); user=null; chats=[]; cur=null; pending=[]; lib.length=0; mode='chat'; stopBday(); PHONE=null; $('pnudge').hidden=true; stopGroup(); stopPoll(); G.list=[]; G.profiles={}; try{ setTab('chats'); }catch{} renderAtts(); refreshChip(); $('in').placeholder=PLACE.chat; $('onb').hidden=true; $('rs').hidden=true; $('role').hidden=true; $('vgate').hidden=true; $('profile').hidden=true; $('app').hidden=true; $('dot').className='dot'; $('stxt').textContent=''; route(); }
 async function enterApp(session){
   if (user && user.id===session.user.id) return;
   user = session.user; $('site').hidden=true; guestUI(false); setWho(); history.replaceState(null,'',location.pathname+location.search);
   window.MODELS_P=loadModels(); await loadChats(); welcomeNewSignIn(); newChat(); pollStatus(); resumePending(); dmInit();
   afterLogin();
+  if(CFG.REQUIRE_VERIFY!==undefined) verifyGate(false);
 }
 async function token(){ const {data:{session}}=await sb.auth.getSession(); return session && session.access_token; }
 async function loadModels(){
@@ -4274,6 +4289,33 @@ async function obFinish(){
 }
 $('onb-next').onclick=obNext; $('onb-back').onclick=()=>{ if(obStep>0){ obStep--; drawOnb(); } };
 $('onb-skip').onclick=async()=>{ $('onb').hidden=true; await sb.auth.updateUser({data:{onboarded:true}}).then(r=>{ if(r.data&&r.data.user) user=r.data.user; }); const d=obDone; obDone=null; if(d) d(); };
+
+/* ---------- verify email AFTER signing in (6-digit code). Registration itself sends no email, so it can never hit Supabase's email limit. ---------- */
+const needsVerify=()=>{ const m=(user&&user.user_metadata)||{}; return !!(user&&m.nv===true&&m.ev!==true); };
+let vgLeft=0, vgT=null;
+function vgPaint(){ const b=$('vg-send'); b.disabled=vgLeft>0; b.textContent=vgLeft>0?'Send again in '+vgLeft+'s':'Send me a code'; }
+function vgCool(){ vgLeft=60; vgPaint(); clearInterval(vgT); vgT=setInterval(()=>{ vgLeft--; vgPaint(); if(vgLeft<=0) clearInterval(vgT); },1000); }
+async function vgSend(){ if(!user||vgLeft>0) return; $('vg-send').disabled=true; $('vg-send').textContent='Sending…';
+  const {error}=await sb.auth.signInWithOtp({email:user.email,options:{shouldCreateUser:false}});
+  if(error){ say('vg-msg',friendly(error),'err'); vgLeft=0; vgPaint(); if(/rate|too many/i.test(error.message+(error.code||''))) vgCool(); return; }
+  say('vg-msg','Code sent to '+user.email+'. It can take a few minutes.','ok'); vgCool(); }
+async function verifyGate(autoSend){
+  if(!user){ $('vgate').hidden=true; return; }
+  try{ const {data}=await sb.auth.getUser(); if(data&&data.user) user=data.user; }catch{}
+  if(!needsVerify()){ $('vgate').hidden=true; return; }
+  $('vg-sub').textContent='Your account is ready. To keep using Garo, confirm '+user.email+' with the 6-digit code we email you.';
+  $('vg-skip').hidden=CFG.REQUIRE_VERIFY!==false; $('vg-code').value=''; say('vg-msg',''); $('vgate').hidden=false; vgPaint();
+  if(autoSend===true) vgSend(); }
+$('vg-send').onclick=vgSend;
+$('vg-skip').onclick=()=>{ $('vgate').hidden=true; };
+$('vg-out').onclick=()=>{ $('vgate').hidden=true; logoutLog().finally(()=>sb.auth.signOut()); };
+$('vg-ok').onclick=async()=>{ const t=$('vg-code').value.replace(/\s/g,''); if(t.length<6) return say('vg-msg','Enter the code from your email.','err');
+  $('vg-ok').disabled=true; const {error}=await sb.auth.verifyOtp({email:user.email,token:t,type:'email'});
+  if(error){ $('vg-ok').disabled=false; return say('vg-msg',/expired|invalid/i.test(error.message)?'That code is wrong or has expired. Tap "Send me a code" for a new one.':friendly(error),'err'); }
+  try{ await sb.auth.updateUser({data:{ev:true}}); }catch{}
+  try{ const {data}=await sb.auth.getUser(); if(data&&data.user) user=data.user; }catch{}
+  $('vg-ok').disabled=false; $('vgate').hidden=true; toast('Email verified. Welcome to Garo!'); };
+$('vg-code').addEventListener('keydown',e=>{ if(e.key==='Enter') $('vg-ok').click(); });
 
 function afterLogin(){
   if(underAge()) return;
