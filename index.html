@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://pqtcwnyeowcycvkmmjow.supabase.co" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>GARO AI | Your private AI for chat, research and code</title>
 <link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48" type="image/x-icon">
@@ -440,6 +442,9 @@ html{scroll-behavior:auto}}
 #sheet.lsb #sheet-body{flex:1;min-height:0;overflow-y:scroll;padding:0 16px 28px 28px;scrollbar-width:auto;scrollbar-color:var(--sky) var(--panel)}
 #sheet.gi .card{max-height:calc(100dvh - 64px)}
 #sheet.lsb .close{top:14px;right:16px;z-index:2}
+#sheet.cv .card{height:calc(100dvh - 88px);max-height:calc(100dvh - 88px);margin:44px auto}
+#sheet.cv #sheet-body{overflow-y:scroll;scrollbar-gutter:stable;padding-right:12px}
+#sheet.cv #sheet-body::-webkit-scrollbar{width:14px}#sheet.cv #sheet-body::-webkit-scrollbar-track{background:rgba(255,255,255,.06);border-radius:8px}#sheet.cv #sheet-body::-webkit-scrollbar-thumb{background:var(--sky);border-radius:8px;border:3px solid transparent;background-clip:content-box;min-height:48px}
 /* profile: phone number box matches the home page (dark, white Cormorant Garamond) */
 #pp-pn .cp{--cp-bg:#0f172a;--cp-bd:#1e293b;--cp-ink:#fff;--cp-mut:#94a3b8;--cp-hov:#1e293b;--cp-fld:#0f172a}
 #pp-pn .cp-btn,#pp-pn .cp-dd,#pp-pn .cp-dd *{font-family:'Cormorant Garamond',serif;color:#fff}
@@ -804,17 +809,24 @@ html.pwa #pwa-scrim{display:none}
 /* ===== Calls: private chats, groups, and Call Garo ===== */
 .callscr,.gcallscr{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;color:#fff;background:linear-gradient(165deg,#2f7bff 0%,#1747c9 52%,#0c2a86 100%);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow:hidden}
 .callscr[hidden],.gcallscr[hidden],.c-bar[hidden],.c-self[hidden],.ctile[hidden],.c-pill[hidden],.callbar[hidden],.c-in[hidden]{display:none!important}
-.c-min{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:1.3rem;cursor:pointer;z-index:3}
+.c-min{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;height:44px;min-width:44px;padding:0 14px 0 10px;display:flex;align-items:center;gap:6px;border-radius:22px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:.9rem;font-weight:600;cursor:pointer;z-index:8}.c-min b{font-size:1.3rem;line-height:1}
+.c-people{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px auto 0;max-width:min(560px,92vw);max-height:84px;overflow-y:auto}
+.c-people .pp{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border-radius:16px;padding:3px 10px 3px 3px;font-size:.82rem;font-weight:600}
+.c-people .pp i{width:22px;height:22px;border-radius:50%;background:#5b8cff center/cover no-repeat;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:.7rem;font-weight:700}
+.c-people .pp.off span::after{content:' · muted';opacity:.7;font-weight:400}
+#call-pill-n{max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 .c-hero{margin-top:12vh;text-align:center;padding:0 20px;z-index:2;flex:none}
 .c-av{display:flex;align-items:center;justify-content:center;width:132px;height:132px;margin:0 auto 18px;border-radius:50%;background:#5b8cff center/cover no-repeat;font-size:3.2rem;font-weight:700;box-shadow:0 0 0 8px rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.25)}
 .c-hero h2{margin:0;font-size:1.7rem;font-weight:600;overflow-wrap:anywhere}
 .c-hero p{margin:8px 0 0;font-size:1.05rem;opacity:.85;min-height:1.4em}
 .callscr[data-state=calling] #call-status::after,.callscr[data-state=connecting] #call-status::after{content:" • •";animation:cdots 1.2s infinite}
 @keyframes cdots{0%,100%{opacity:.3}50%{opacity:1}}
-.c-stage{position:absolute;inset:0;display:none;grid-template-columns:1fr;gap:6px;padding:76px 6px 150px;z-index:1}
+.c-stage{position:absolute;inset:0;display:none;grid-template-columns:1fr;gap:6px;padding:108px 6px 150px;z-index:1}
 .callscr[data-layout=grid] .c-stage{display:grid}
 .callscr[data-layout=grid] .c-av{display:none}
-.callscr[data-layout=grid] .c-hero{position:absolute;top:calc(14px + env(safe-area-inset-top));left:64px;right:64px;margin:0;z-index:4}
+.callscr[data-layout=grid] .c-hero{position:absolute;top:calc(14px + env(safe-area-inset-top));left:128px;right:128px;margin:0;z-index:4}
+.callscr[data-layout=grid] .c-people{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-height:none;position:fixed;left:8px;right:8px;top:calc(62px + env(safe-area-inset-top));max-width:none;justify-content:flex-start;padding-bottom:2px;z-index:7}
+.callscr[data-layout=grid] .c-people .pp{flex:none}
 .callscr[data-layout=grid] .c-hero h2{font-size:1.05rem}.callscr[data-layout=grid] .c-hero p{margin:2px 0 0;font-size:.85rem}
 .c-stage[data-n="2"],.c-stage[data-n="3"],.c-stage[data-n="4"]{grid-template-columns:1fr 1fr}
 .c-stage[data-n="5"],.c-stage[data-n="6"],.c-stage[data-n="7"],.c-stage[data-n="8"],.c-stage[data-n="9"]{grid-template-columns:1fr 1fr 1fr}
@@ -851,7 +863,6 @@ html.in-call body{overflow:hidden}
 .tb.callb svg{width:20px;height:20px;display:block}
 /* Call Garo */
 .gcallscr{z-index:9050;background:radial-gradient(120% 80% at 50% 0%,#3b86ff 0%,#1747c9 48%,#081c63 100%)}
-.gcallscr .c-hero{margin-top:11vh}
 .gc-orb{position:relative;width:170px;height:170px;margin:0 auto 22px}
 .gc-orb .c-av{position:relative;z-index:2;width:150px;height:150px;margin:10px;background-color:#fff;background-size:cover;box-shadow:0 8px 30px rgba(0,0,0,.3)}
 .gc-orb::before,.gc-orb::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.5);opacity:0}
@@ -867,9 +878,13 @@ html.in-call body{overflow:hidden}
 .gc-cap[data-who=you]{font-style:italic;opacity:.8}
 .gc-int{position:absolute;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translateX(-50%);border:0;border-radius:22px;padding:10px 22px;background:rgba(255,255,255,.2);color:#fff;font:inherit;font-weight:600;cursor:pointer;z-index:6}
 .gc-int[hidden]{display:none}
-.gc-tap{background:#fff;color:#111;bottom:calc(200px + env(safe-area-inset-bottom))}
 #gcall.hearing .gc-orb{box-shadow:0 0 0 12px rgba(255,255,255,.18)}
-.gcallscr .c-bar{display:flex}
+.gcallscr .c-bar{display:flex;position:static;flex:none;width:100%;margin-top:6px;padding:8px 10px 26px}
+/* The caption scrolls inside its own area, so a long sentence can never sit on top of the Tap to interrupt / Tap to talk buttons */
+.gcallscr .c-hero{margin-top:6vh;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;width:100%;overflow:hidden}
+.gcallscr .gc-cap{flex:1 1 auto;min-height:3em;max-height:none;width:100%;margin-top:14px}
+.gcallscr .gc-int{position:static;transform:none;flex:none;margin:10px auto 4px}
+.gcallscr .gc-tap{background:#fff;color:#111}
 @media (prefers-reduced-motion:reduce){.gc-orb::before,.gc-orb::after,.gcallscr .c-av{animation:none!important}}
 
 /* Ask Garo upgrade: menu above the panel, chips that wrap, modes, file highlight */
@@ -883,6 +898,7 @@ html.in-call body{overflow:hidden}
 .ide-f.fresh{animation:idefresh 2.6s ease 1;box-shadow:inset 2px 0 0 var(--ide-acc)}.ide-f .nw{font-size:.62rem;font-weight:700;color:#06231a;background:var(--ide-acc);border-radius:6px;padding:1px 5px}
 @keyframes idefresh{0%,60%{background:color-mix(in srgb,var(--ide-acc) 30%,transparent)}100%{background:none}}
 @media (prefers-reduced-motion:reduce){.ide-f.fresh{animation:none}}
+.gc-typef{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(112px + env(safe-area-inset-bottom));width:min(92vw,420px);display:flex;gap:6px;z-index:6}.gc-typef input{flex:1;min-width:0;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.45);color:#fff;font:inherit;font-size:.9rem}.gc-typef button{width:38px;border-radius:50%;border:0;background:#fff;color:#111;font-weight:700}
 </style>
 <style id="gs-css">
 .sicon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}
@@ -1207,9 +1223,8 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
 <section id="role" class="auth" hidden><div class="card" style="text-align:center">
  <h1>Welcome back</h1><p class="sub">Choose how you want to continue.</p>
  <button class="btn" id="pick-portal" type="button">Open admin portal</button>
- <a class="btn alt" id="pick-admin" target="_blank" rel="noopener" style="display:block;text-decoration:none;text-align:center">Model console (Open WebUI)</a>
  <button class="btn alt" id="pick-user" type="button">Continue to chat</button>
- <p class="hint">Admin portal: accounts and moderation. Model console: models and API keys.</p>
+ <p class="hint">Admin portal: accounts, moderation, models and API keys.</p>
 </div></section>
 <section id="profile" class="auth" hidden><div class="card pmenu" role="dialog" aria-label="Profile and settings">
  <div class="phead"><button class="pav" id="p-avbtn" type="button" aria-label="Change profile photo" title="Change profile photo"><span class="av big" id="p-av"></span><span class="pcam" aria-hidden="true">📷</span></button><div class="pwho"><b id="p-who"></b><small id="p-email"></small></div><button class="plog" id="p-logout" type="button">Log out</button><button class="rsx" id="p-close" type="button" aria-label="Close profile" title="Close">✕</button></div>
@@ -1338,7 +1353,7 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
   <div class="ai-log" id="ide-ailog" role="log" aria-live="polite"></div>
   <div class="ai-modes" id="ide-aimodes" role="radiogroup" aria-label="What should Garo do"><button type="button" role="radio" data-m="auto" aria-checked="true" title="Garo decides: research or build">✨ Auto</button><button type="button" role="radio" data-m="research" aria-checked="false" title="Answer questions with web research">🔎 Research</button><button type="button" role="radio" data-m="build" aria-checked="false" title="Write or change code with Garo Code">🛠 Build</button></div>
   <div class="ai-chips" id="ide-aichips"></div>
-  <div class="ai-in"><textarea id="ide-aiq" rows="2" maxlength="4000" placeholder="Ask anything, or describe what to build…" aria-label="Ask Garo a question or tell it what to build or change"></textarea><button type="button" id="ide-aisend" class="ide-go" aria-label="Send">↑</button><button type="button" id="ide-aistop" class="ide-go stop" hidden aria-label="Stop">■</button></div>
+  <div class="ai-in"><textarea id="ide-aiq" rows="2" maxlength="4000" placeholder="Ask anything, or describe what to build…" aria-label="Ask Garo a question or tell it what to build or change"></textarea><button type="button" id="ide-aipic" class="ide-go" aria-label="Attach a picture" title="Attach a screenshot or picture (Gemma looks at it)" style="background:transparent;color:inherit;border:1px solid rgba(128,128,128,.4)">📎</button><button type="button" id="ide-aisend" class="ide-go" aria-label="Send">↑</button><button type="button" id="ide-aistop" class="ide-go stop" hidden aria-label="Stop">■</button></div>
   <label class="ai-opt"><input type="checkbox" id="ide-aiauto" checked> Run automatically after Garo writes code</label>
  </aside>
  <input type="file" id="ide-file" multiple hidden>
@@ -1438,9 +1453,9 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
 
 
 <div class="callscr" id="call" hidden data-state="idle" data-layout="hero" role="dialog" aria-modal="true" aria-label="Call">
- <button class="c-min" id="call-min" type="button" aria-label="Minimise the call" title="Minimise">⌄</button>
+ <button class="c-min" id="call-min" type="button" aria-label="Minimise the call" title="Minimise the call and keep using Garo"><b aria-hidden="true">⌄</b><span>Minimise</span></button>
  <div class="c-stage" id="call-stage" data-n="0"></div>
- <div class="c-hero"><span class="c-av" id="call-av"></span><h2 id="call-name"></h2><p id="call-status" aria-live="polite"></p></div>
+ <div class="c-hero"><span class="c-av" id="call-av"></span><h2 id="call-name"></h2><p id="call-status" aria-live="polite"></p><div class="c-people" id="call-people" aria-label="People on this call"></div></div>
  <div class="c-self" id="call-self" hidden><video autoplay playsinline muted></video></div>
  <div class="c-in" id="call-in"><button class="cb no" id="ci-decline" type="button"><i></i><span>Decline</span></button><button class="cb yes" id="ci-accept" type="button"><i></i><span>Accept</span></button></div>
  <div class="c-bar" id="call-bar" hidden>
@@ -1451,12 +1466,13 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
   <button class="cb end" id="cb-end" type="button"><i></i><span>End Call</span></button>
  </div>
 </div>
-<button class="c-pill" id="call-pill" type="button" hidden aria-label="Return to the call"><i></i><span id="call-pill-t">00:00</span><span>Tap to return</span></button>
+<button class="c-pill" id="call-pill" type="button" hidden aria-label="Return to the call"><i></i><span id="call-pill-n"></span><span id="call-pill-t">00:00</span><span>Tap to return</span></button>
 <div class="gcallscr" id="gcall" hidden data-state="idle" role="dialog" aria-modal="true" aria-label="Call with Garo">
  <div class="c-hero"><div class="gc-orb"><span class="c-av" id="gc-av"></span></div><h2>Garo</h2><p id="gc-status" aria-live="polite"></p><p id="gc-time" style="opacity:.7;font-variant-numeric:tabular-nums">00:00</p>
   <div class="gc-cap" id="gc-cap" aria-live="polite"></div></div>
  <button class="gc-int" id="gc-int" type="button" hidden>Tap to interrupt</button>
  <button class="gc-int gc-tap" id="gc-tap" type="button" hidden>Tap to talk</button>
+ <form class="gc-typef" id="gc-typef" autocomplete="off"><input id="gc-type" type="text" maxlength="500" placeholder="Or type to Garo…" aria-label="Type a message to Garo"><button type="submit" aria-label="Send">↑</button></form>
  <div class="c-bar">
   <button class="cb" id="gc-spk" type="button"><i></i><span>Voice</span></button>
   <button class="cb" id="gc-mute" type="button"><i></i><span>Mute</span></button>
@@ -1488,19 +1504,37 @@ const applyTheme=t=>{ if(t==='light'||t==='dark') document.documentElement.datas
 applyTheme(localStorage.getItem('dv-theme')||'dark');
 
 /* ---------- auth pages and routing ---------- */
+/* An expired or used email link comes back as #error=...&error_code=otp_expired. Say so in plain words. */
+(function(){ const h=location.hash||''; if(/(^|[#&])error(_code)?=/.test(h)){ try{ const q=new URLSearchParams(h.replace(/^#/,'')); const code=q.get('error_code')||'', d=(q.get('error_description')||'').replace(/\+/g,' ');
+  window.__authHashError=/otp_expired|expired|invalid/i.test(code+' '+d)?'That email link has expired or was already used. Sign in and tap "Resend verification email", or use "Forgot password" for a new link.':(d||'That link did not work. Please try again.'); history.replaceState(null,'',location.pathname+location.search+'#login'); }catch{} } })();
 const redirect = location.origin + location.pathname;
-const friendly = e => /invalid login/i.test(e.message) ? 'Email or password is incorrect.'
-  : /not confirmed/i.test(e.message) ? 'Please verify your email first. Check your inbox.'
-  : /banned|suspend/i.test(e.message) ? 'This account has been suspended for violating the Terms of Use. Contact support if you think this is a mistake.'
-  : /rate limit|too many/i.test(e.message) ? 'Too many attempts. Wait a few minutes and try again.' : e.message;
+const friendly = e => { const m=String((e&&e.message)||''), c=String((e&&e.code)||'');
+  return /invalid login|invalid_credentials/i.test(m+c) ? 'Email or password is incorrect. If you forgot your password, use "Forgot password".'
+  : /not confirmed|email_not_confirmed/i.test(m+c) ? 'Your email is not verified yet. Open the link we emailed you (check Spam), or tap "Resend verification email" below.'
+  : /banned|suspend/i.test(m) ? 'This account has been suspended for violating the Terms of Use. Contact support if you think this is a mistake.'
+  : /over_email_send_rate_limit|email rate limit|rate limit/i.test(m+c) ? 'Too many emails were requested. Wait about an hour, or ask the Administrator to verify you.'
+  : /too many|over_request_rate_limit/i.test(m+c) ? 'Too many attempts. Wait a few minutes and try again.'
+  : /error sending|smtp|unexpected_failure/i.test(m+c) ? 'We could not send the email right now. Please try again in a few minutes. If it keeps failing, contact the Administrator and they can verify you.'
+  : /already registered|user_already_exists/i.test(m+c) ? 'That email already has an account. Sign in, or use "Forgot password".'
+  : /weak_password|password should/i.test(m+c) ? 'That password is too weak. Use 10+ characters with a letter and a number.'
+  : /network|failed to fetch|load failed/i.test(m) ? 'Could not reach the server. Check your internet connection and try again.'
+  : (m||'Something went wrong. Please try again.'); };
 const say=(id,t,kind)=>{ const m=$(id); m.textContent=t||''; m.className='au-msg'+(kind?' '+kind:''); };
 const busyBtn=(f,on)=>{ f.querySelector('button[type=submit]').disabled=on; };
 const strong=p=>p.length>=10&&/[A-Za-z]/.test(p)&&/\d/.test(p);
+/* "Resend verification email" with a 60 second wait, shown under a message */
+function resendBox(msgId,email,type){ const m=$(msgId); let b=m.parentNode.querySelector('.au-resend'); if(b) b.remove(); if(!email) return;
+  b=document.createElement('button'); b.type='button'; b.className='btn alt au-resend'; b.style.cssText='margin-top:8px;width:100%'; m.after(b); let left=0, t=null;
+  const paint=()=>{ b.disabled=left>0; b.textContent=left>0?'Resend in '+left+'s':(type==='signup'?'Resend verification email':'Send the reset link again'); };
+  const cool=()=>{ left=60; paint(); clearInterval(t); t=setInterval(()=>{ left--; paint(); if(left<=0) clearInterval(t); },1000); };
+  b.onclick=async()=>{ b.disabled=true; b.textContent='Sending…'; try{ const {error}=type==='signup'?await sb.auth.resend({type:'signup',email,options:{emailRedirectTo:redirect}}):await sb.auth.resetPasswordForEmail(email,{redirectTo:redirect}); if(error) throw error; say(msgId,'Sent to '+email+'. It can take a few minutes. Check Spam or Promotions too.','ok'); }catch(e){ say(msgId,friendly(e),'err'); } cool(); };
+  paint(); }
 const openAuth=m=>{ location.hash = m==='up'?'#register':m==='reset'?'#reset':'#login'; };
 let curView=null;
 function view(name){
   $('app').hidden=true; $('site').hidden=false;
   for(const v of ['landing','login','register','forgot','reset']) $('v-'+v).hidden=v!==name;
+  if(name==='login'&&window.__authHashError){ say('msg-in',window.__authHashError,'err'); window.__authHashError=null; }
   if(curView!==name){ window.scrollTo(0,0); curView=name; const f={login:'in-email',register:'up-name',forgot:'fg-email',reset:'rs-pass'}[name]; if(f) setTimeout(()=>$(f).focus(),0); }
 }
 function route(){
@@ -1517,12 +1551,13 @@ window.addEventListener('hashchange',route);
 function startPeek(){ $('site').hidden=true; curView=null; guestUI(true); $('model').innerHTML='<option>Sneak Peek model</option>'; newChat(); }
 
 $('f-in').onsubmit = async e => { e.preventDefault(); busyBtn(e.target,true); say('msg-in','');
-  const {error}=await sb.auth.signInWithPassword({email:$('in-email').value.trim(),password:$('in-pass').value});
-  busyBtn(e.target,false); if(error){ say('msg-in',friendly(error),'err'); const i=uaInfo(); sb.rpc('log_failed_login',{p_email:$('in-email').value.trim(),p_ua:i.ua,p_browser:i.browser,p_os:i.os}).then(()=>{},()=>{}); } };
+  const {error}=await sb.auth.signInWithPassword({email:$('in-email').value.trim().toLowerCase(),password:$('in-pass').value});
+  busyBtn(e.target,false); if(error){ say('msg-in',friendly(error),'err'); if(/not confirmed|email_not_confirmed/i.test(String(error.message)+String(error.code))) resendBox('msg-in',$('in-email').value.trim().toLowerCase(),'signup'); else { const b=$('msg-in').parentNode.querySelector('.au-resend'); if(b) b.remove(); } const i=uaInfo(); sb.rpc('log_failed_login',{p_email:$('in-email').value.trim(),p_ua:i.ua,p_browser:i.browser,p_os:i.os}).then(()=>{},()=>{}); } };
 
 $('f-up').onsubmit = async e => { e.preventDefault(); say('msg-up','');
   if(SETTINGS.allow_registration===false) return say('msg-up','New sign-ups are paused for now. Please try again later.','err');
-  const name=$('up-name').value.trim(), email=$('up-email').value.trim(), p=$('up-pass').value, dob=$('up-dob').value;
+  const name=$('up-name').value.trim(), email=$('up-email').value.trim().toLowerCase(), p=$('up-pass').value, dob=$('up-dob').value;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return say('msg-up','That email address does not look right. Check it and try again.','err');
   if(!name) return say('msg-up','Enter your full name.','err');
   if(!email) return say('msg-up','Enter your email.','err');
   if(!dob) return say('msg-up','Enter your date of birth.','err');
@@ -1535,14 +1570,19 @@ $('f-up').onsubmit = async e => { e.preventDefault(); say('msg-up','');
   if(p!==$('up-pass2').value) return say('msg-up','Passwords do not match.','err');
   if(!$('up-terms').checked) return say('msg-up','Please accept the Terms and Privacy Policy.','err');
   busyBtn(e.target,true);
-  const {error}=await sb.auth.signUp({email,password:p,options:{emailRedirectTo:redirect,data:{full_name:name.slice(0,60),country:$('up-country').value,dob,phone:pn.phone}}});
+  const {data:su,error}=await sb.auth.signUp({email,password:p,options:{emailRedirectTo:redirect,data:{full_name:name.slice(0,60),country:$('up-country').value,dob,phone:pn.phone}}});
   busyBtn(e.target,false);
-  if(error) return say('msg-up',friendly(error),'err');
-  e.target.reset(); CP_UP.set('NG'); updateMeter(''); say('msg-up','Check your email for a verification link. You can sign in after you confirm.','ok'); };
+  if(error){ say('msg-up',friendly(error),'err'); if(/error sending|smtp|unexpected_failure/i.test(String(error.message)+String(error.code))) resendBox('msg-up',email,'signup'); return; }
+  // Supabase hides whether an email is already registered: an empty identities list means it is.
+  if(su&&su.user&&Array.isArray(su.user.identities)&&su.user.identities.length===0) return say('msg-up','That email already has an account. Sign in, or use "Forgot password". No new email was sent.','err');
+  if(su&&su.session){ e.target.reset(); return; }   // email confirmation is switched off: signed in straight away
+  e.target.reset(); CP_UP.set('NG'); updateMeter(''); say('msg-up','Account created. We emailed a verification link to '+email+'. Open it, then sign in. Nothing in your inbox after a few minutes? Check Spam, then tap Resend.','ok'); resendBox('msg-up',email,'signup'); };
 
 $('f-forgot').onsubmit = async e => { e.preventDefault(); busyBtn(e.target,true);
-  await sb.auth.resetPasswordForEmail($('fg-email').value.trim(),{redirectTo:redirect});
-  busyBtn(e.target,false); say('msg-fg','If that email has an account, a reset link is on its way.','ok'); };
+  const em=$('fg-email').value.trim().toLowerCase(); if(!em){ busyBtn(e.target,false); return say('msg-fg','Enter your email.','err'); }
+  const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:redirect});
+  busyBtn(e.target,false); if(error) return say('msg-fg',friendly(error),'err');
+  say('msg-fg','If '+em+' has an account, a reset link is on its way. It can take a few minutes. Check Spam too.','ok'); resendBox('msg-fg',em,'reset'); };
 
 $('f-reset').onsubmit = async e => { e.preventDefault(); const p=$('rs-pass').value;
   if(!strong(p)) return say('msg-rs','Password needs 10+ characters with a letter and a number.','err');
@@ -1615,9 +1655,8 @@ $('f-pass').onsubmit=async e=>{ e.preventDefault(); const p=$('p-pass').value;
   const {error}=await sb.auth.updateUser({password:p}); if(error) return pmsg(friendly(error),'err'); $('p-pass').value=''; pmsg('Password changed.'); };
 $('p-export').onclick=()=>{ $('profile').hidden=true; window.openExport&&openExport(); };
 $('p-scan').onclick=()=>{ $('profile').hidden=true; window.openScan&&openScan(); };
-function askMode(){ $('pick-admin').href=CFG.ADMIN_URL; $('role').hidden=false; }
+function askMode(){ $('role').hidden=false; }
 $('pick-user').onclick=()=>{ sessionStorage.setItem('dv-mode','user'); $('role').hidden=true; };
-$('pick-admin').onclick=()=>{ sessionStorage.setItem('dv-mode','admin'); $('role').hidden=true; };
 $('p-mode').onclick=()=>{ $('profile').hidden=true; askMode(); };
 
 sb.auth.onAuthStateChange((ev, session) => {
@@ -1627,6 +1666,10 @@ sb.auth.onAuthStateChange((ev, session) => {
     if (session) { const fresh=!user; if(fresh&&window.skelShow) skelShow('app'); Promise.race([enterApp(session),new Promise(r=>setTimeout(r,2500))]).finally(()=>{ if(fresh&&window.skelDone) skelDone(); }); } else leaveApp();
   }, 0);
 });
+
+/* If the Administrator signs someone out everywhere, their open page notices within a couple of minutes instead of staying signed in. */
+async function sessionAlive(){ if(!user) return; try{ const {error}=await sb.auth.getUser(); if(error&&(error.status===401||error.status===403||/session|jwt|user from sub/i.test(error.message||''))){ toast('You were signed out. Please sign in again.'); await sb.auth.signOut({scope:'local'}); } }catch{} }
+setInterval(sessionAlive,120000); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') sessionAlive(); });
 
 /* ---------- app ---------- */
 function leaveApp(){ try{ GCALL.end(); CALLS.stop(); }catch{} welcomeSignOut(); if(window.dmReset) dmReset(); v4Reset(); user=null; chats=[]; cur=null; pending=[]; lib.length=0; mode='chat'; stopBday(); PHONE=null; $('pnudge').hidden=true; stopGroup(); stopPoll(); G.list=[]; G.profiles={}; try{ setTab('chats'); }catch{} renderAtts(); refreshChip(); $('in').placeholder=PLACE.chat; $('onb').hidden=true; $('rs').hidden=true; $('role').hidden=true; $('profile').hidden=true; $('app').hidden=true; $('dot').className='dot'; $('stxt').textContent=''; route(); }
@@ -1843,7 +1886,7 @@ async function attachOne(f){
   if(f.type.startsWith('image/')||/\.(png|jpe?g|webp|gif|bmp|heic)$/i.test(f.name)){
     if(!/^image\/(jpeg|png|webp)$/.test(f.type)) return toast('Pictures must be JPG, PNG or WebP.');
     if(pending.some(a=>a.kind==='image')) return toast('One picture per message. Remove the first one to use another.');
-    try{ const dataUrl=await downscaleImage(f,1024); pending.push({kind:'image',name:f.name,dataUrl}); toast('Picture added. Type your question and press send. Garo only looks at it when you send.'); }catch(err){ toast(err.message||'Could not read that picture.'); }
+    try{ const dataUrl=await downscaleImage(f,1024); pending.push({kind:'image',name:f.name,dataUrl}); toast('Picture added. Ask a question, or type "extract text" to copy the text, then press send. Garo only looks at it when you send.'); }catch(err){ toast(err.message||'Could not read that picture.'); }
     return; }
   try{
     if(f.type.startsWith('audio/')) return transcribe(f);
@@ -2407,10 +2450,68 @@ window.generateImage=async function(text){
 };
 
 
+/* ----- vision modes (ocr_only / extract_and_answer / general_vision); same file as garo-vision/vision-modes.js ----- */
+'use strict';
+/* GARO AI vision modes. Works in Node (gateway) and in the browser.
+   classifyVisionMode(prompt, explicitMode?) -> 'ocr_only' | 'extract_and_answer' | 'general_vision'
+   buildVisionRequest({prompt, images, mode?, history?}) -> { mode, messages, options }   (an Ollama /api/chat body, minus model)
+   cleanVisionOutput(text, mode) -> text without persona / cut-off / sign-off boilerplate (ocr_only and extract_and_answer)  */
+(function (root) {
+  const MODES = ['ocr_only', 'extract_and_answer', 'general_vision'];
+  const EXTRACT = /\b(extract(ing|ed)?|transcrib(e|ing|ed)|transcription|ocr|read\s+(out\s+)?(all\s+)?(the\s+)?text|copy\s+(out\s+)?(all\s+)?(the\s+)?text|(all|the)\s+text\s+(in|from|on|inside)|what\s+(does|do)\s+(it|the\s+text|this)\s+say|type\s+out|write\s+out\s+the\s+text|get\s+the\s+text|text\s+only|only\s+the\s+text)\b/i;
+  const ANSWER = /\b(answer(s|ing)?|solv(e|ing|ed)|solution|explain|explanation|analy[sz]e|analysis|work(ing)?\s+(it\s+)?out|show\s+(your\s+|the\s+)?(working|steps|work)|step[- ]by[- ]step|calculate|summari[sz]e|and\s+then|then\s+(answer|solve|explain)|respond\s+to|reply\s+to|find\s+the|what\s+is\s+the\s+(answer|result|value))\b/i;
+  function classifyVisionMode(prompt, explicitMode) {
+    if (explicitMode && MODES.includes(explicitMode)) return explicitMode;
+    const p = String(prompt || '').trim();
+    if (!p) return 'general_vision';
+    const ex = EXTRACT.test(p), an = ANSWER.test(p);
+    if (ex && an) return 'extract_and_answer';
+    if (ex) return 'ocr_only';
+    return 'general_vision';
+  }
+  const RULES = {
+    ocr_only: 'You are an OCR engine. Output ONLY the text that is visible in the image, exactly as written: keep the original wording, spelling, numbers, symbols, punctuation and line breaks. Do NOT solve, answer, explain, summarize, translate, correct, add worked examples, or add any text that is not in the image. Do not add a greeting, a title, a closing line or notes. If part of the text is unreadable write [unclear] in its place. If the image has no text, output exactly: No text found.',
+    extract_and_answer: 'Do two things in order. First, under the heading "Extracted text", write the text visible in the image cleanly, keeping the original wording, numbers and symbols. Second, under the heading "Answer", answer, solve or explain ONLY what the user asked for, based on that text. Follow any format or "show working" instruction the user gave. Do not invent text that is not in the image. Do not add greetings, self-introductions, sign-offs or knowledge-cutoff remarks.',
+    general_vision: 'Answer exactly what the user asked about the image, the way a thoughtful person would. If they ask you to describe it: start with one plain sentence saying what the image is, then cover what actually matters that you can see: the people or objects and what they are doing, the setting, colours, any readable text, and the mood or style. Write short natural paragraphs; use a short bullet list only when there are many separate items. If they ask for something specific (identify an object, read something, count, compare, critique, caption, explain, recreate) do that and skip the general description. Never add headings such as Summary, Step-by-Step, Worked Example, Edge Cases or Next Steps, and never turn the answer into a tutorial unless they asked for one. Do not open with "Okay" or "Sure" and do not repeat the user\'s name. Describe people neutrally by what is visible; do not guess their identity, age, ethnicity or other personal traits. If something is unclear, blurry or cut off, say so briefly instead of guessing. Keep it as short as the question allows and go longer only if they ask for detail.'
+  };
+  function buildVisionRequest(o) {
+    const mode = classifyVisionMode(o.prompt, o.mode);
+    const images = (o.images || []).map(s => String(s).replace(/^data:[^,]*,/, ''));
+    const q = String(o.prompt || '').trim() || (mode === 'ocr_only' ? 'Extract all the text in this image.' : 'Describe this image.');
+    const messages = [{ role: 'system', content: RULES[mode] }]
+      .concat((o.history || []).filter(m => m && (m.role === 'user' || m.role === 'assistant') && !m.images).slice(-6).map(m => ({ role: m.role, content: String(m.content || '') })))
+      .concat([{ role: 'user', content: q, images }]);
+    const options = mode === 'ocr_only' ? { temperature: 0.0, top_p: 0.1, num_predict: 2048 }
+      : mode === 'extract_and_answer' ? { temperature: 0.1, top_p: 0.5, num_predict: 2048 }
+      : { temperature: 0.4, top_p: 0.9, num_predict: 1024 };
+    return { mode, messages, options };
+  }
+  const BOILER = [
+    /(^|\n)\s*(hi|hello|hey)[^\n]{0,60}\bi['’]?m garo\b[^\n]*(\n|$)/gi,
+    /(^|\n)\s*i['’]?m garo[^\n]*(\n|$)/gi,
+    /(^|\n)[^\n]*garo[\s-]*labs[^\n]*(\n|$)/gi,
+    /(^|\n)[^\n]*\b(my\s+)?knowledge\s+cut-?off\b[^\n]*(\n|$)/gi,
+    /(^|\n)[^\n]*\bas of my (last )?(training|update|knowledge)\b[^\n]*(\n|$)/gi
+  ];
+  function cleanVisionOutput(text, mode) {
+    let t = String(text || '');
+    if (mode === 'general_vision') return t;
+    for (const re of BOILER) t = t.replace(re, '\n');
+    t = t.replace(/\n{3,}/g, '\n\n').trim();
+    if (mode === 'ocr_only') t = t.replace(/^```[a-z]*\n([\s\S]*?)\n```$/i, '$1').trim();
+    return t;
+  }
+  const api = { MODES, classifyVisionMode, buildVisionRequest, cleanVisionOutput, RULES };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GaroVision = api;
+})(typeof self !== 'undefined' ? self : this);
+
 /* Garo Vision: Gemma 3 on GARO AI's own server. Pictures go to the same /v1/chat as text; the gateway sends them to garo-vision. */
 async function visionAsk(dataUrl,question,onToken){
   const b64=String(dataUrl).replace(/^data:[^,]*,/,'');
-  try{ return await garoStream({messages:[{role:'user',content:question||'Describe this image.',images:[b64]}],mode:'chat',model:'garo-vision',images:[b64],signal:AbortSignal.timeout(180000),onToken}); }
+  const V=window.GaroVision, vr=V.buildVisionRequest({prompt:question,images:[b64]}), mode=vr.mode;
+  /* The task rules travel inside the user message too, so a server-side persona prompt cannot override them. */
+  const content=V.RULES[mode]+'\n\nUser request: '+vr.messages.at(-1).content;
+  try{ const out=await garoStream({messages:[{role:'user',content,images:[b64]}],mode:'chat',model:'garo-vision',images:[b64],raw:true,signal:AbortSignal.timeout(180000),extra:{vision_mode:mode,options:vr.options,temperature:vr.options.temperature,persona:false},onToken:t=>{ if(onToken) onToken(V.cleanVisionOutput(t,mode)); }}); return V.cleanVisionOutput(out,mode); }
   catch(e){ const m=String(e&&e.message||''); if(/not found|404/i.test(m)) e.message='Garo Vision is not switched on on the server yet. Everything else keeps working.'; else if(e&&e.name==='TimeoutError') e.message='Looking at the picture took too long. Try a smaller picture or try again.'; throw e; }
 }
 window.visionAsk=visionAsk;
@@ -2492,11 +2593,26 @@ window.openMemberCard=async function(uid,gid){
     else { const m=el('button',{type:'button',className:'btn',textContent:'💬 Message'}); m.onclick=async()=>{ m.disabled=true; try{ const t=await rpc('start_dm',{p_other:uid}); closeSheet(); await openDm(t); }catch(e){ toast(e.message); m.disabled=false; } }; row.append(m);
       const bl=el('button',{type:'button',className:'btn alt',textContent:c.blocked?'Unblock':'Block'}); bl.onclick=async()=>{ if(!c.blocked&&!confirm('Block '+(c.display_name||'this person')+'? They will not be able to message you privately. You both stay in the group.')) return; try{ await rpc('block_user',{p_user:uid,p_block:!c.blocked}); toast(c.blocked?'Unblocked':'Blocked'); openMemberCard(uid,gid); }catch(e){ toast(e.message); } }; row.append(bl); }
     w.append(row); b.append(w); }); };
-/* bio field in the profile settings */
+/* bio and blocked people in the profile settings */
+function blockedSheet(){
+  openSheet('Blocked people',async b=>{ b.innerHTML='<p class="hint ldg">Loading</p>'; let rows; try{ rows=await rpc('my_blocked'); }catch(e){ b.innerHTML=''; b.append(el('p',{className:'hint',textContent:/does not exist|schema cache/i.test(e.message)?'Run GARO-SETUP-ALL.sql in Supabase to turn this on.':e.message})); return; }
+    const draw=()=>{ b.innerHTML=''; b.append(el('p',{className:'hint',textContent:'People you blocked cannot message or call you. They are not told.'})); if(!rows.length) b.append(el('p',{className:'hint',textContent:'You have not blocked anyone.'}));
+      for(const u of rows){ const av=el('span',{className:'gav'}); paintAv(av,u,u.user_id); const un=el('button',{type:'button',className:'btn alt',textContent:'Unblock',style:'margin:0;width:auto;flex:none'});
+        un.onclick=async()=>{ un.disabled=true; try{ await rpc('block_user',{p_user:u.user_id,p_block:false}); rows=rows.filter(x=>x!==u); toast('Unblocked '+u.display_name); draw(); try{ loadDms(); }catch{} }catch(e){ toast(e.message); un.disabled=false; } };
+        b.append(el('div',{className:'dmrow',style:'display:flex;align-items:center;gap:10px;padding:8px 0'},av,el('span',{className:'gm',style:'flex:1;min-width:0'},el('b',{textContent:u.display_name}),el('small',{textContent:'@'+(u.username||'')})),un)); } };
+    draw(); }); }
 const _op=window.openProfile; window.openProfile=function(){ _op.apply(this,arguments);
-  if(!$('p-bio')){ const f=el('input',{id:'p-bio',type:'text',maxLength:140,placeholder:'Short bio (shown on your profile card)',className:$('p-name').className}); f.setAttribute('aria-label','Short bio'); $('p-name').after(f);
-    f.onchange=async()=>{ try{ await rpc('set_my_bio',{p_bio:f.value}); toast('Bio saved'); }catch(e){ toast(e.message); } }; }
-  sb.from('profiles').select('bio').eq('id',user.id).maybeSingle().then(r=>{ if($('p-bio')&&r.data) $('p-bio').value=r.data.bio||''; }); };
+  if(!$('p-bio')){
+    const wrap=el('div',{id:'p-biowrap',style:'margin:10px 0'}); const lab=el('label',{htmlFor:'p-bio',textContent:'About you (bio)'}); const f=el('textarea',{id:'p-bio',rows:3,maxLength:140,placeholder:'Tell people a little about yourself. Shown on your profile card.',className:$('p-name').className,style:'width:100%;resize:vertical'});
+    const cnt=el('small',{className:'hint',textContent:'0 / 140'}); const sv=el('button',{type:'button',className:'btn alt',textContent:'Save bio',style:'margin:6px 8px 0 0;width:auto'}); const bl=el('button',{type:'button',className:'btn alt',textContent:'Blocked people',style:'margin:6px 0 0;width:auto'});
+    f.oninput=()=>{ cnt.textContent=f.value.length+' / 140'; };
+    sv.onclick=async()=>{ sv.disabled=true; try{ await rpc('set_my_bio',{p_bio:f.value}); toast('Bio saved'); }catch(e){ toast(/does not exist|schema cache/i.test(e.message)?'Run GARO-SETUP-ALL.sql in Supabase first.':e.message); } sv.disabled=false; };
+    bl.onclick=blockedSheet; wrap.append(lab,f,cnt,el('div',{},sv,bl));
+    const pan=el('div',{className:'ppanel',id:'pp-bio',hidden:true}); pan.append(wrap);
+    const btn=el('button',{type:'button',className:'pr'}); btn.dataset.p='bio'; btn.setAttribute('aria-expanded','false'); btn.innerHTML='<i>🪪</i><span>About me &amp; blocked people</span><em>›</em>';
+    btn.onclick=()=>collapseProfile(btn.getAttribute('aria-expanded')==='true'?null:'bio');
+    const first=document.querySelector('#profile .pbody .pr'); first.before(btn); first.before(pan); }
+  sb.from('profiles').select('bio').eq('id',user.id).maybeSingle().then(r=>{ if($('p-bio')&&r.data){ $('p-bio').value=r.data.bio||''; $('p-bio').dispatchEvent(new Event('input')); } }); };
 
 /* ----- view once ----- */
 function queueOpened(kind,id){ oq.push([kind,id]); clearTimeout(ot); ot=setTimeout(async()=>{ const q=oq; oq=[]; for(const kd of ['group','dm']){ const ids=q.filter(x=>x[0]===kd).map(x=>x[1]); if(!ids.length) continue; try{ const r=await sb.rpc('my_opened',{p_kind:kd,p_ids:ids}); for(const id of (r.data||[])) OPENED.add(okey(kd,id)); }catch{} for(const id of ids){ const n=WATCH.get(okey(kd,id)); if(n&&n.isConnected) n._paint(); } } },120); }
@@ -2578,9 +2694,25 @@ const dmAuto=()=>{ const t=$('dm-in'); t.style.height='auto'; t.style.height=Mat
 $('dm-in').addEventListener('input',dmAuto); $('dm-in').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){ e.preventDefault(); dmSend(); } });
 $('dm-send').onclick=()=>dmSend(); $('dm-att').onclick=()=>photoSheet('Send a picture',(f,c,o)=>dmSend(f,c,o)); $('dm-q-x').onclick=()=>{ D.quote=null; paintQuote(); };
 $('dm-back').onclick=()=>{ $('side').classList.add('open'); setTab('dms'); };
-$('dm-more').onclick=()=>{ const t=D.cur; if(!t) return; openSheet(t.other_name,b=>{ b.innerHTML=''; const w=el('div',{className:'mrowb',style:'display:flex;flex-direction:column;gap:8px'});
-  const bl=el('button',{type:'button',className:'btn alt',textContent:t.blocked?'Unblock '+t.other_name:'Block '+t.other_name}); bl.onclick=async()=>{ if(!t.blocked&&!confirm('Block '+t.other_name+'? They will not be able to message you privately.')) return; try{ await rpc('block_user',{p_user:t.other_id,p_block:!t.blocked}); closeSheet(); await loadDms(); await openDm(t.id); }catch(e){ toast(e.message); } };
-  w.append(bl); b.append(w); }); };
+/* Contact info, like WhatsApp: picture, name, @username, bio, calls, block / unblock */
+async function dmContact(t){
+  openSheet(t.other_name,async b=>{ b.innerHTML='<p class="hint ldg">Loading</p>'; let c; try{ c=await rpc('dm_contact',{p_thread:t.id}); }catch(e){ b.innerHTML=''; b.append(el('p',{className:'hint',textContent:/does not exist|schema cache/i.test(e.message)?'Run GARO-SETUP-ALL.sql in Supabase to turn on contact info.':e.message})); return; }
+    b.innerHTML=''; const w=el('div',{className:'mcard'}), av=el('span',{className:'gav huge'}); paintAv(av,c,c.id);
+    if(c.avatar_url&&String(c.avatar_url).startsWith(CFG.SUPABASE_URL+'/storage/')){ av.setAttribute('role','button'); av.setAttribute('aria-label','View picture'); av.onclick=()=>lbx(c.avatar_url,c.display_name); } else av.style.cursor='default';
+    w.append(av,el('h3',{textContent:c.display_name}),el('small',{className:'hint',textContent:'@'+(c.username||'')}));
+    w.append(el('p',{className:'bio',textContent:c.bio||'No bio yet.',style:c.bio?'':'opacity:.65'}));
+    const bits=['Chatting since '+new Date(c.chat_since).toLocaleDateString()]; if(c.groups_in_common) bits.push(c.groups_in_common+' group'+(c.groups_in_common==1?'':'s')+' in common'+(c.common_groups&&c.common_groups.length?': '+c.common_groups.join(', '):''));
+    w.append(el('small',{className:'hint',textContent:bits.join(' · ')}));
+    const row=el('div',{className:'mrowb'});
+    if(!c.i_blocked){
+      const va=el('button',{type:'button',className:'btn alt',textContent:'📞 Voice call'}); va.onclick=()=>{ closeSheet(); $('dm-call-a').click(); };
+      const vv=el('button',{type:'button',className:'btn alt',textContent:'🎥 Video call'}); vv.onclick=()=>{ closeSheet(); $('dm-call-v').click(); }; row.append(va,vv); }
+    const bl=el('button',{type:'button',className:'btn alt',textContent:c.i_blocked?'Unblock '+c.display_name:'Block '+c.display_name,style:c.i_blocked?'':'color:var(--bad);border-color:var(--bad)'});
+    bl.onclick=async()=>{ if(!c.i_blocked&&!confirm('Block '+c.display_name+'? They will not be able to message or call you. They are not told. You can unblock them any time here or in your profile settings.')) return;
+      bl.disabled=true; try{ await rpc('block_user',{p_user:c.id,p_block:!c.i_blocked}); toast(c.i_blocked?'Unblocked '+c.display_name:'Blocked '+c.display_name); closeSheet(); await loadDms(); await openDm(t.id); }catch(e){ toast(e.message||'Could not change that.'); bl.disabled=false; } };
+    row.append(bl); w.append(row); b.append(w); }); }
+$('dm-more').onclick=()=>{ if(D.cur) dmContact(D.cur); };
+for(const id of ['dm-av','dm-name']){ const n=$(id); n.style.cursor='pointer'; n.setAttribute('role','button'); n.setAttribute('tabindex','0'); n.setAttribute('aria-label','View contact info'); n.onclick=()=>{ if(D.cur) dmContact(D.cur); }; n.onkeydown=e=>{ if(e.key==='Enter'&&D.cur) dmContact(D.cur); }; }
 
 /* private reply from a group message */
 window.replyPrivately=async function(m){ try{ const tid=await rpc('start_dm',{p_other:m.user_id}); await openDm(tid,{quote:{from:pname(m.user_id),text:(window.snippet?snippet(m):m.content||'').slice(0,140),group:G.cur?G.cur.name:''}}); }catch(e){ toast(e.message); } };
@@ -2875,11 +3007,24 @@ function openUser(id){ openSheet('User',async b=>{ b.innerHTML='<p class="hint l
   b.append(pane('Edit profile',el('label',{className:'au-l',textContent:'Display name'}),n1,el('label',{className:'au-l',textContent:'Username'}),n2,abtn('Save profile',async()=>{ try{ await rpc('site_admin_update_profile',{p_user:id,p_name:n1.value,p_username:n2.value}); toast('Profile saved'); refresh(); }catch(e){ toast(e.message); } },{main:true})));
   // account actions
   const acts=el('div');
-  acts.append(abtn('Message this user',async()=>{ const t=prompt('Write your message to '+nm+':'); if(!t||!t.trim()) return; try{ const tid=await rpc('site_admin_start_thread',{p_user:id,p_subject:'Message from the Administrator',p_message:t.trim()}); toast('Message sent'); closeSheet(); $('adm').hidden=true; openAdminThread(tid); }catch(e){ toast(e.message); } },{main:true}));
-  acts.append(abtn('Send password reset link',async()=>{ if(!d.email) return; if(!confirmIn('Email a password reset link to '+d.email+'?')) return; const {error}=await sb.auth.resetPasswordForEmail(d.email,{redirectTo:location.origin+location.pathname}); if(error) return toast(error.message); notePost('user.password_recovery','user',id); toast('Reset link sent to '+d.email); }));
-  acts.append(abtn('Sign out everywhere',async()=>{ if(!confirmIn('Sign '+nm+' out of every device? They can log in again.')) return; try{ await rpc('site_admin_revoke_sessions',{p_user:id}); toast('Sessions revoked'); refresh(); }catch(e){ toast(e.message); } }));
+  const smtpHelp=m=>/rate limit|too many|over_email_send_rate_limit/i.test(m)?'Supabase is limiting emails right now (its built-in email sender allows only a few per hour). Use "Set temporary password" below, or set up your own email sender (see SUPABASE-EMAIL-SETUP.md).':/error sending|smtp|unexpected_failure|535|550|recipient/i.test(m)?'Supabase could not send that email. Its built-in sender only works for your own team addresses. Set up an SMTP sender (see SUPABASE-EMAIL-SETUP.md), or use "Set temporary password" below.':m;
+  // 1) message
+  const mt=el('textarea',{rows:3,maxLength:2000,placeholder:'Write a message to '+nm+' (they get it in the app and in their notifications)',style:'width:100%','aria-label':'Message'});
+  acts.append(mt,abtn('Send message',async()=>{ const t=mt.value.trim(); if(!t) return toast('Write a message first'); try{ const tid=await rpc('site_admin_start_thread',{p_user:id,p_subject:'Message from the Administrator',p_message:t}); toast('Message sent to '+nm); mt.value=''; closeSheet(); $('adm').hidden=true; openAdminThread(tid); }catch(e){ toast(need9(e)); } },{main:true}));
+  // 2) verification and password rescue that need no email at all
+  const rescue=el('div',{style:'margin-top:12px;padding-top:10px;border-top:1px solid var(--line)'},el('b',{textContent:'When emails do not arrive'}),el('p',{className:'hint',textContent:'These work without any email being sent.'}));
+  if(!d.email_verified) rescue.append(abtn('Mark email as verified',async()=>{ if(!confirmIn('Mark '+d.email+' as verified? Only do this if you trust that this is the real owner of the address.')) return; try{ await rpc('site_admin_confirm_email',{p_user:id}); toast('Email marked as verified. They can sign in now.'); refresh(); }catch(e){ toast(need9(e)); } },{main:true}));
+  const pw=el('input',{type:'text',value:'',maxLength:64,placeholder:'Temporary password (10+ characters, a letter and a number)','aria-label':'Temporary password',style:'width:100%;margin-top:6px',autocomplete:'off'});
+  const gen=()=>{ const w='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789'; const r=crypto.getRandomValues(new Uint32Array(12)); let o=''; for(const n of r) o+=w[n%w.length]; return o.slice(0,10)+'7'+'k'; };
+  const res=el('p',{className:'hint',role:'status',style:'user-select:all;word-break:break-all'});
+  rescue.append(pw,el('div',{},abtn('Make one for me',()=>{ pw.value=gen(); }),abtn('Set temporary password',async()=>{ const v=pw.value.trim(); if(v.length<10||!/[A-Za-z]/.test(v)||!/\d/.test(v)) return toast('The password needs 10+ characters with a letter and a number.'); if(!confirmIn('Set this temporary password for '+nm+'? They are signed out everywhere and can sign in with it.')) return;
+    try{ await rpc('site_admin_set_temp_password',{p_user:id,p_password:v}); res.textContent='Done. Send them: email '+d.email+' · temporary password '+v+' . Ask them to change it in their profile straight away.'; res.style.color='var(--ok)'; try{ await navigator.clipboard.writeText('Email: '+d.email+'\nTemporary password: '+v); toast('Copied. Send it to them privately.'); }catch{ toast('Password set'); } pw.value=''; }catch(e){ res.textContent=need9(e); res.style.color='var(--bad)'; } },{main:true})),res);
+  acts.append(rescue);
+  // 3) email link and sign-out
+  acts.append(abtn('Send password reset link',async()=>{ if(!d.email) return; if(!confirmIn('Email a password reset link to '+d.email+'?')) return; const {error}=await sb.auth.resetPasswordForEmail(d.email,{redirectTo:location.origin+location.pathname}); if(error){ res.textContent=smtpHelp(error.message||''); res.style.color='var(--bad)'; return toast('The reset email could not be sent. See the note below.'); } notePost('user.password_recovery','user',id); toast('Reset link requested for '+d.email+'. If it never arrives, use a temporary password.'); }));
+  acts.append(abtn('Sign out everywhere',async()=>{ if(!confirmIn('Sign '+nm+' out of every device? They can log in again.')) return; try{ const n=await rpc('site_admin_revoke_sessions',{p_user:id}); toast(nm+' is signed out ('+(n||0)+' session'+(n===1?'':'s')+' ended). Open pages sign out within a few minutes.'); refresh(); }catch(e){ toast(need9(e)); } }));
   if(!d.is_admin) acts.append(abtn(d.suspended?'Reactivate account':'Suspend account',async()=>{ const why=d.suspended?'':prompt('Reason for suspending '+nm+' (kept in the audit log):'); if(!d.suspended&&why===null) return; if(!confirmIn((d.suspended?'Reactivate ':'Suspend ')+nm+'?')) return; try{ await rpc('site_admin_set_suspended',{p_user:id,p_suspend:!d.suspended,p_reason:why||null}); toast(d.suspended?'Account reactivated':'Account suspended'); refresh(); }catch(e){ toast(e.message); } },{danger:!d.suspended}));
-  b.append(pane('Account actions',acts,el('p',{className:'hint',textContent:'Nobody can read a user’s password. To set a new password directly, use the Admin Console on your server; otherwise send the reset link.'})));
+  b.append(pane('Account actions',acts,el('p',{className:'hint',textContent:'Nobody can read a user’s password. If emails do not reach people, mark the email as verified or set a temporary password above.'})));
   // notes
   const nt=el('textarea',{rows:2,maxLength:4000,placeholder:'Internal note (only administrators see this)',style:'width:100%'}); const nl=el('div'); (notes||[]).forEach(n=>nl.append(row(el('div',{textContent:n.note,style:'white-space:pre-wrap'}),el('div',{className:'hint',textContent:n.author_email+' · '+dtm(n.created_at)}))));
   b.append(pane('Administrator notes',nt,abtn('Add note',async()=>{ if(!nt.value.trim()) return; try{ await rpc('site_admin_add_note',{p_user:id,p_note:nt.value}); toast('Note added'); refresh(); }catch(e){ toast(e.message); } },{main:true}),nl));
@@ -2945,9 +3090,20 @@ async function loadUsage(){ const box=mkBox('adm-usage'); box.append(ahead('Usag
 async function loadAnn(){ const box=mkBox('adm-ann'); box.append(ahead('Announcements & notifications','Appears in every user’s Notifications. Use it for maintenance notices, new models, feature updates or account notices.'));
   const t=el('input',{type:'text',maxLength:140,placeholder:'Title',style:'width:100%','aria-label':'Title'}), m=el('textarea',{rows:3,maxLength:2000,placeholder:'Message',style:'width:100%','aria-label':'Message'}); const picked=new Map(); let aud='all';
   const audS=sel([['all','Everyone'],['selected','Selected users']],'all',v=>{ aud=v; pk.hidden=v!=='selected'; },'Audience'); const pk=el('div',{hidden:true}); const chips=el('div',{style:'margin:6px 0'}); const res=el('div'); const {i,bar}=pbar('Find users to notify',async()=>{ res.innerHTML=''; try{ const rs=(await rpc('site_admin_users2',{p_q:i.value||null,p_limit:8,p_offset:0}))||[]; rs.forEach(u=>res.append(el('div',{},abtn('Add',()=>{ picked.set(u.user_id,u.display_name||u.email); paint(); }),(u.display_name||u.email)+' · '+(u.email||'')))); if(!rs.length) res.append(el('p',{className:'hint',textContent:'No match.'})); }catch(e){ amsg(e.message); } }); const paint=()=>{ chips.innerHTML=''; picked.forEach((n,id)=>chips.append(el('span',{className:'pill',textContent:n+' ✕',style:'cursor:pointer',onclick:()=>{ picked.delete(id); paint(); }}))); if(!picked.size) chips.append(el('span',{className:'hint',textContent:'Nobody selected yet.'})); }; paint(); pk.append(bar,res,chips);
-  box.append(el('div',{className:'dpane'},t,m,el('div',{style:'margin-top:6px'},audS),pk,abtn('Send announcement',async()=>{ if(!t.value.trim()) return toast('Add a title'); if(aud==='selected'&&!picked.size) return toast('Choose at least one person'); if(!confirm('Send this to '+(aud==='all'?'EVERY user':picked.size+' user(s)')+'?')) return; try{ const r=await rpc('site_admin_announce',{p_title:t.value,p_body:m.value,p_users:aud==='all'?null:[...picked.keys()]}); toast('Sent to '+r.recipients+' user'+(r.recipients===1?'':'s')); loadAnn(); }catch(e){ amsg(e.message); } },{main:true})));
-  const hist=el('div'); box.append(el('h3',{textContent:'Sent announcements',style:'margin:12px 0 4px'}),hist); loading(hist);
-  try{ const rows=(await rpc('site_admin_announcements',{p_limit:20}))||[]; hist.innerHTML=''; if(!rows.length) hist.append(el('p',{className:'hint',textContent:'Nothing sent yet.'})); rows.forEach(a=>hist.append(row(el('b',{textContent:a.title||'(selected users)'}),pill(a.audience==='all'?'Everyone':'Selected','mute'),el('div',{className:'hint',textContent:dtm(a.sent_at)+' · delivered to '+fnum(a.recipients)+' · opened by '+fnum(a.opened)}),a.body?el('div',{textContent:a.body,style:'white-space:pre-wrap;font-size:.9rem'}):el('span')))); }catch(e){ hist.innerHTML=''; amsg(need9(e)); } }
+  const stat=el('p',{className:'hint',role:'status',style:'min-height:1.2em;margin:8px 0 0'}); const say=(txt,bad)=>{ stat.textContent=txt||''; stat.style.color=bad?'var(--bad)':'var(--ok,#4ade80)'; };
+  let armed=false, armT=null; const send=abtn('Send announcement',async()=>{
+    const title=t.value.trim(); if(title.length<2) return say('Add a title of at least 2 characters.',true);
+    if(aud==='selected'&&!picked.size) return say('Choose at least one person, or switch the audience to Everyone.',true);
+    if(!armed){ armed=true; send.textContent='Tap again to send to '+(aud==='all'?'EVERYONE':picked.size+' user(s)'); say('Check the title and message, then tap again to confirm.'); clearTimeout(armT); armT=setTimeout(()=>{ armed=false; send.textContent='Send announcement'; },6000); return; }
+    clearTimeout(armT); armed=false; send.disabled=true; send.textContent='Sending…'; say('');
+    try{ const r=await rpc('site_admin_announce',{p_title:title,p_body:m.value.trim(),p_users:aud==='all'?null:[...picked.keys()]}); const n=(r&&r.recipients)||0; t.value=''; m.value=''; say('Sent to '+n+' user'+(n===1?'':'s')+'.'); toast('Announcement sent to '+n+' user'+(n===1?'':'s')); await histLoad(); }
+    catch(e){ say(need9(e)||e.message||'Could not send.',true); }
+    finally{ send.disabled=false; send.textContent='Send announcement'; } },{main:true});
+  box.append(el('div',{className:'dpane'},t,m,el('div',{style:'margin-top:6px'},audS),pk,send,stat));
+  const hist=el('div'); box.append(el('h3',{textContent:'Sent announcements',style:'margin:12px 0 4px'}),hist);
+  const histLoad=async()=>{ hist.innerHTML=''; loading(hist);
+    try{ const rows=(await rpc('site_admin_announcements',{p_limit:20}))||[]; hist.innerHTML=''; if(!rows.length) hist.append(el('p',{className:'hint',textContent:'Nothing sent yet.'})); rows.forEach(a=>hist.append(row(el('b',{textContent:a.title||'(selected users)'}),pill(a.audience==='all'?'Everyone':'Selected','mute'),el('div',{className:'hint',textContent:dtm(a.sent_at)+' · delivered to '+fnum(a.recipients)+' · opened by '+fnum(a.opened)}),a.body?el('div',{textContent:a.body,style:'white-space:pre-wrap;font-size:.9rem'}):el('span')))); }catch(e){ hist.innerHTML=''; hist.append(el('p',{className:'hint',style:'color:var(--bad)',textContent:need9(e)||e.message})); } };
+  await histLoad(); }
 
 /* ---------- Feedback & reports ---------- */
 const FB={page:0,status:'all',kind:'all'};
@@ -3052,12 +3208,14 @@ async function loadCf(){
 Object.assign(PANES,{22:'adm-fbm',23:'adm-fba',24:'adm-chats'});
 const kv=o=>Object.entries(o||{}).map(([k,v])=>k.replace(/_/g,' ')+': '+(v&&typeof v==='object'?JSON.stringify(v):String(v))).join(' · ');
 const FBOLD=window.admTab;
-window.admTab=function(n){ FBOLD(n); if(n===22) loadFbm(); if(n===23) loadFba(0); if(n===24) loadCv(); };
+let _adT=0,_adN=-1;
+window.admTab=function(n){ const now=Date.now(); if(n===_adN&&now-_adT<400) return; _adN=n; _adT=now; FBOLD(n); if(n===22) loadFbm(); if(n===23) loadFba(0); if(n===24) loadCv(); };
 for(const k of [22,23,24]){ const t=$('adm-t'+k); if(t) t.onclick=()=>admTab(k); }
 async function loadFbm(){
   const b=mkBox('adm-fbm'); amsg(''); const l=loading(b);
   try{
     const [ov,ms,ev,st,jb]=await Promise.all([rpc('fb_admin_overview'),sb.from('fb_models').select('*').order('key'),sb.from('fb_model_evals').select('*').order('model'),sb.from('fb_status').select('value,updated_at').eq('key','engine').maybeSingle(),sb.from('fb_jobs').select('*').order('started_at',{ascending:false}).limit(10)]);
+    if(!l.isConnected) return;   /* a newer load took over this page: do not draw a second copy */
     l.remove(); const o=ov||{}, S=(st.data&&st.data.value)||null;
     b.append(ahead('Football models and jobs','Betalytica runs on your Oracle server. Everything here is measured by the engine, never estimated by this page.'),
       el('div',{className:'dgrid'},card('Analyses',o.analyses_total??0,(o.analyses_today??0)+' today'),card('People',o.analysts??0,'have run one'),card('Insufficient',o.insufficient??0,'honest "not enough data"'),card('Failed',o.failed??0,''),card('Models on',o.models_enabled??0,(o.models_ready??0)+' trained'),card('Accepted notice',o.accepted_notice??0,'18+ confirmations')));
@@ -3079,7 +3237,7 @@ async function loadFbm(){
         el('div',{className:'hint',textContent:'Providers: '+(kv(S.providers)||'none checked yet')}),el('div',{className:'hint',textContent:'Libraries installed: '+kv(S.libraries)}),
         el('div',{className:'hint',textContent:'SearXNG: '+(S.searxng?'set':'not set')+' · YaCy: '+(S.yacy?'set':'not set')+' · Review model: '+(S.qwen_model||'?')}),
         el('div',{className:'hint',textContent:'Server: load '+(s.load_1m??'?')+' on '+(s.cpus??'?')+' CPUs · RAM '+(s.ram_used_mb??'?')+'/'+(s.ram_total_mb??'?')+' MB · disk '+(s.disk_used_gb??'?')+'/'+(s.disk_total_gb??'?')+' GB'})); }
-    b.append(sp,abtn('Refresh',loadFbm,{main:true}));
+    b.append(sp,abtn('Refresh',()=>{ _rc.clear(); loadFbm(); },{main:true}));
   }catch(e){ l.remove(); amsg(need9(e)); }
 }
 /* ---------- Football: every analysis, with its trace ---------- */
@@ -3087,7 +3245,7 @@ const FBA={q:''};
 async function loadFba(off){
   const b=mkBox('adm-fba'); amsg(''); const l=loading(b);
   try{
-    const rows=await rpc('fb_admin_analyses',{p_q:FBA.q||null,p_limit:30,p_offset:off}); l.remove();
+    const rows=await rpc('fb_admin_analyses',{p_q:FBA.q||null,p_limit:30,p_offset:off}); if(!l.isConnected) return; l.remove();
     const q=el('input',{type:'search',placeholder:'Search team or user',value:FBA.q,maxLength:80,style:'max-width:320px'}); q.onkeydown=e=>{ if(e.key==='Enter'){ FBA.q=q.value.trim(); loadFba(0); } };
     b.append(ahead('Football analyses','Every analysis users ran. Opening one is recorded in the audit log.'),q);
     if(!(rows||[]).length) b.append(el('p',{className:'hint',textContent:'Nothing found.'}));
@@ -3133,7 +3291,7 @@ async function cvChats(u,out,back){
 async function cvRead(id){
   try{ const c=await rpc('site_admin_chat_read',{p_chat:id});
     openSheet((c.title||'Conversation'),body=>{ body.append(el('p',{className:'hint',textContent:(c.user_name||'User')+' · '+(c.user_email||'')+' · updated '+dtm(c.updated_at)+' · this view was logged'}));
-      for(const m of c.messages||[]){ const t=typeof m.content==='string'?m.content:JSON.stringify(m.content); body.append(el('div',{className:'cvmsg '+(m.role==='user'?'u':'a')},el('small',{textContent:m.role==='user'?'User':'AI'}),el('div',{textContent:t,style:'white-space:pre-wrap;overflow-wrap:anywhere'}))); } });
+      for(const m of c.messages||[]){ const t=typeof m.content==='string'?m.content:JSON.stringify(m.content); body.append(el('div',{className:'cvmsg '+(m.role==='user'?'u':'a')},el('small',{textContent:m.role==='user'?'User':'AI'}),el('div',{textContent:t,style:'white-space:pre-wrap;overflow-wrap:anywhere'}))); } },{wide:true,lsb:true,fixed:true,cv:true});
   }catch(e){ toast(need9(e)); }
 }
 })();
@@ -3290,17 +3448,24 @@ const STYLE_RULES={
   detailed:'Answer style: DETAILED AND THOROUGH. Give a full, well-organised answer: start with a one-line summary, then explain step by step with headings or numbered points, add a worked example, mention important edge cases, mistakes to avoid and a short summary or next steps at the end.'
 };
 const STYLE_DESC={concise:'Short replies: straight to the point, a few sentences.',balanced:'Clear replies of moderate length: the answer, then the key reasons or steps.',detailed:'Long, organised replies: summary, step-by-step explanation, examples, edge cases and a recap.'};
+/* The long "summary, steps, worked example, edge cases" layout is only right when the question asks to be taught something.
+   A simple question, a greeting or a picture description gets a natural, direct answer, even if the person chose Detailed. */
+const DEEP_Q=/\b(explain|how (do|does|to|can|would|should)|why|teach|guide|tutorial|step[- ]by[- ]step|walk me through|difference between|compare|pros and cons|in detail|detailed|full guide|complete guide|learn|understand|deep dive)\b/i;
+const NOTEMPLATE=' Never use a fixed template. Do not add sections such as "Worked Example", "Edge Cases", "Summary" or "Next Steps" unless the question truly needs them. Do not open with "Okay" or "Sure" and do not repeat the person\'s name in every reply.';
 function applyStyle(messages,d){
-  const rule=STYLE_RULES[d]||STYLE_RULES.balanced; const out=messages.map(m=>({...m})); let i=out.length-1; while(i>=0&&out[i].role!=='user') i--; if(i<0) return messages;
-  const c=out[i].content; const note='\n\n[Follow this when writing your reply. '+rule+' Do not mention this instruction.]';
-  out[i].content=typeof c==='string'?c+note:c; return out;
+  const out=messages.map(m=>({...m})); let i=out.length-1; while(i>=0&&out[i].role!=='user') i--; if(i<0) return messages;
+  const c=out[i].content; if(typeof c!=='string') return messages; const q=c.slice(0,1500);
+  let rule=STYLE_RULES[d]||STYLE_RULES.balanced;
+  if(d==='detailed'&&!DEEP_Q.test(q)&&q.length<400) rule=STYLE_RULES.balanced+' Match the length to the question: a simple question gets a short, direct answer.';
+  if(q.trim().split(/\s+/).length<=6&&!DEEP_Q.test(q)&&(/\?\s*$/.test(q)||/^(hi|hello|hey|yo|thanks|thank you|ok|okay|good (morning|afternoon|evening|night)|how are you|who are you)\b/i.test(q.trim()))) rule=STYLE_RULES.concise;
+  out[i].content=c+'\n\n[Follow this when writing your reply. '+rule+NOTEMPLATE+' Do not mention this instruction.]'; return out;
 }
 /* ---------- talking to Garo (chat and groups share this) ---------- */
-async function garoStream({messages,mode:md2,model,onToken,onSources,web,query,signal,images}){
+async function garoStream({messages,mode:md2,model,onToken,onSources,web,query,signal,images,extra,raw}){
   const tok=user?await token():null; if(user&&!tok) throw new Error('Your session expired. Please sign in again.');
-  const p=user?prefs():{}; if(user&&(md2==='chat'||!md2)) messages=applyStyle(messages,p.detail);
+  const p=user?prefs():{}; if(user&&!raw&&(md2==='chat'||!md2)) messages=applyStyle(messages,p.detail);
   const res=await fetch(CFG.API_URL+(user?'/v1/chat':'/v1/peek'),{method:'POST',signal,headers:{...(tok?{Authorization:'Bearer '+tok}:{}),'Content-Type':'application/json'},
-    body:JSON.stringify(user?{model:model||$('model').value,messages,mode:md2,style:p.cite,detail:p.detail,name:callme(),...(web?{web:true,query}:{}),...(images&&images.length?{images}:{})}:{messages})});
+    body:JSON.stringify(user?{model:model||$('model').value,messages,mode:md2,...(raw?{}:{style:p.cite,detail:p.detail,name:callme()}),...(web?{web:true,query}:{}),...(images&&images.length?{images}:{}),...(extra||{})}:{messages})});
   const left=res.headers.get('X-Peek-Remaining'); if(!user&&left!==null) setPeekLeft(+left);
   if(!res.ok){ let d=''; try{ d=(await res.json()).detail; }catch{}
     throw new Error(res.status===429?(user?'You are sending messages too quickly. Wait a moment.':'You have used your free Sneak Peek messages for now. Create a free account to keep chatting.'):res.status===401?'Your session expired. Please sign in again.':(d||'Server error '+res.status)); }
@@ -3388,7 +3553,14 @@ function samplePeek(){
 
 /* ---------- groups, Developers mode and shared chats ---------- */
 const G={list:[],cur:null,members:[],msgs:[],reacts:{},files:[],profiles:{},me:null,reply:null,pend:[],ch:null,poll:null,garoLive:null};
-const rpc=async(n,a)=>{ const {data,error}=await sb.rpc(n,a||{}); if(error) throw new Error(error.message); return data; };
+/* Admin read-only lists are remembered for 30 s, so flipping between tabs on a slow connection is instant.
+   Any write (a name that is not in READ_RPC) clears the memory, so nothing stale is ever shown after a change. */
+const READ_RPC=/^(site_admin_(users2|chat_users|chats|activity|usage|storage|files2|announcements|feedback|health|directory|groups|admins)|fb_admin_(overview|analyses))$/;
+const _rc=new Map();
+const rpc=async(n,a)=>{ const k=n+'|'+JSON.stringify(a||{}), rd=READ_RPC.test(n), hit=rd&&_rc.get(k);
+  if(hit&&Date.now()-hit.t<30000) return hit.d;
+  if(!rd&&_rc.size) _rc.clear();
+  const {data,error}=await sb.rpc(n,a||{}); if(error) throw new Error(error.message); if(rd) _rc.set(k,{t:Date.now(),d:data}); return data; };
 const REQ_EMOJI='🌚 ☠️ 😊 😁 😒 ⭐ 💥 👾 👽 🙊 🙈 🤩 🥳 🥺 🥴 🤕 😫 🌝 🤡 🙀 😿 😾 😻 💪 🙌 🤞 ✌️ 🤏 👏 🙆‍♂️ 🙋 🙇 🤦 🤷 🧘 🏆 🎂 💰 🗑️ ❌ ❔ ✅'.split(' ');
 const QUICK=['👍','❤️','😂','😮','😢','🙏'];
 const FACES='😀 😃 😄 😅 😆 😉 😍 😘 😎 🤔 🙂 🙃 😴 😭 😤 😡 🤗 🤭 😬 🙄 😇 🥰 😋 😜 🤪 🤯 😱 😳 🥹 😌'.split(' ');
@@ -3583,8 +3755,19 @@ async function gSend(){
 }
 
 /* @Garo in a group: recent messages, project files and attached text go to Garo; the answer is posted for everyone */
+/* A picture Garo can look at in a group: one attached to this message, the one being replied to, or a recent one when the question points at "this picture". View-once pictures are never read. */
+async function groupImageFor(trigger,files,q){
+  try{
+    const f=(files||[]).find(x=>x&&/^image\/(jpeg|png|webp)$/.test(x.type||'')); if(f) return await downscaleImage(f,1024);
+    const cand=[]; const rp=trigger.reply_to&&G.msgs.find(m=>m.id===trigger.reply_to); if(rp) cand.push(rp);
+    if(!rp&&/\b(image|picture|photo|pic|screenshot|this|that|it|see|look|describe|read|text)\b/i.test(q)) for(const m of [...G.msgs].reverse().filter(m=>m.id!==trigger.id).slice(0,12)) cand.push(m);
+    for(const m of cand){ const fl=(m.payload&&m.payload.files)||[]; const im=fl.find(x=>!x.once&&/\.(jpe?g|png|webp)$/i.test(x.name||x.path||'')); if(!im) continue;
+      const {data,error}=await sb.storage.from('group-files').download(im.path); if(error||!data) continue; return await downscaleImage(new File([data],im.name||'picture.jpg',{type:data.type||'image/jpeg'}),1024); }
+  }catch{}
+  return null;
+}
 async function askGaroInGroup(trigger,files){
-  const gid=G.cur.id, firstToday=!greetedToday(gid), pre=firstToday?greetPlain(pname(user.id))+' Happy to help with that.\n\n':'', q=trigger.content.replace(/@garo\b/ig,'').trim()||'Please help.', proj=G.cur.kind==='project';
+  const gid=G.cur.id, firstToday=!greetedToday(gid), pre=firstToday?greetPlain(pname(user.id))+'\n\n':'', q=trigger.content.replace(/@garo\b/ig,'').trim()||'Please help.', proj=G.cur.kind==='project';
   const build=/^\s*build\b/i.test(q)||(proj&&/^\s*(create|make|add|implement|fix|update|change|improve)\b/i.test(q));
   const recent=G.msgs.filter(m=>m.kind!=='system'&&m.id!==trigger.id).slice(-10).map(m=>(m.kind==='garo'?'Garo':pname(m.user_id))+': '+(m.content||'').slice(0,1200));
   let ctx='Recent group conversation:\n'+(recent.join('\n')||'(none)')+'\n\n';
@@ -3596,7 +3779,9 @@ async function askGaroInGroup(trigger,files){
   try{
     const model=[...$('model').options].map(o=>o.value).find(v=>build?/code/i.test(v):/chat|think/i.test(v))||$('model').value;
     const web=!build&&/\b(search|verify|fact.?check|latest|news|current|today)\b/i.test(q); let srcs=[];
-    let full=await garoStream({messages:[{role:'user',content:ctx.slice(0,28000)}],mode:build?'build':'chat',model,web,query:q.slice(0,200),onSources:j=>{ srcs=j.sources||[]; },signal:ctlr.signal,onToken:t=>{ body.innerHTML=msgHtml({content:pre+t,build},true); $('gmsgs').scrollTop=$('gmsgs').scrollHeight; }});
+    const pic=build?null:await groupImageFor(trigger,files,q); let full;
+    if(pic){ body.textContent='Garo is looking at the picture…'; full=await visionAsk(pic,q,t=>{ body.innerHTML=msgHtml({content:pre+t},true); $('gmsgs').scrollTop=$('gmsgs').scrollHeight; }); }
+    else full=await garoStream({messages:[{role:'user',content:ctx.slice(0,28000)}],mode:build?'build':'chat',model,web,query:q.slice(0,200),onSources:j=>{ srcs=j.sources||[]; },signal:ctlr.signal,onToken:t=>{ body.innerHTML=msgHtml({content:pre+t,build},true); $('gmsgs').scrollTop=$('gmsgs').scrollHeight; }});
     if(web&&srcs.length&&full.trim()) full+=sourcesText(srcs); if(full.trim()) full=pre+full;
     G.garoLive=null; if(!full.trim()) throw new Error('Garo did not return an answer. Try again.');
     const {data,error}=await sb.from('group_messages').insert({group_id:gid,user_id:user.id,kind:'garo',content:full,reply_to:trigger.id,payload:{build,for:pname(user.id),greeted:firstToday}}).select().single();
@@ -3627,7 +3812,7 @@ function openProjectFiles(){
 }
 
 /* sheet (dialog) helpers */
-function openSheet(title,build,o){ o=o||{}; const b=$('sheet-body'); b.innerHTML=''; $('sheet').className='auth'+(o.lsb?' lsb':'')+(o.fixed?' fixed':'')+(o.gi?' gi':''); $('sheet-title').textContent=title; build(b); $('sheet').hidden=false; }
+function openSheet(title,build,o){ o=o||{}; const b=$('sheet-body'); b.innerHTML=''; $('sheet').className='auth'+(o.lsb?' lsb':'')+(o.fixed?' fixed':'')+(o.gi?' gi':'')+(o.cv?' cv':''); $('sheet-title').textContent=title; build(b); $('sheet').hidden=false; }
 let GI_DRAFT=null;
 function closeSheet(){ $('sheet').hidden=true; GI_DRAFT=null; }
 $('sheet-close').onclick=closeSheet; $('sheet').addEventListener('mousedown',e=>{ if(e.target===$('sheet')&&!$('sheet').classList.contains('fixed')) closeSheet(); });
@@ -3981,8 +4166,27 @@ function makeCp(host,hidden,onPick){
 /* registration: every country in the Country list, kept in step with the code picker */
 const upCountry=$('up-country');
 WORLD.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(c=>upCountry.add(new Option(c.name,c.name,c.iso==='NG',c.iso==='NG')));
-const CP_UP=makeCp($('up-cp'),$('up-dial'),c=>{ upCountry.value=c.name; });
-upCountry.onchange=()=>{ const c=byName(upCountry.value); if(c) CP_UP.set(c.iso); };
+/* searchable country list: type to filter, or scroll. The real <select> stays underneath so its value is always what gets saved. */
+const SEL=(()=>{ const sel=upCountry, wrap=document.createElement('div'); wrap.className='cp'; wrap.style.width='100%';
+  wrap.innerHTML='<button type="button" class="cp-btn" style="width:100%;min-height:44px;justify-content:space-between" aria-haspopup="listbox" aria-expanded="false" aria-label="Country"><span class="sl-t"></span><span class="cp-ar">▾</span></button><div class="cp-dd" hidden><input class="cp-s" type="text" placeholder="Search your country" aria-label="Search countries" autocomplete="off"><ul class="cp-l" role="listbox"></ul></div>';
+  sel.style.display='none'; sel.after(wrap);
+  const btn=wrap.querySelector('.cp-btn'), dd=wrap.querySelector('.cp-dd'), q=wrap.querySelector('.cp-s'), ul=wrap.querySelector('.cp-l'), tx=wrap.querySelector('.sl-t'); let shown=[];
+  const label=()=>{ const c=byName(sel.value); tx.textContent=c?c.flag+'  '+c.name:'Choose your country'; };
+  const pick=c=>{ sel.value=c.name; label(); close(); btn.focus(); sel.dispatchEvent(new Event('change')); };
+  function render(){ const t=q.value.trim().toLowerCase(); const all=[...sel.options].map(o=>byName(o.value)).filter(Boolean); shown=all.filter(c=>!t||c.name.toLowerCase().includes(t)||c.iso.toLowerCase()===t); shown.sort((x,y)=>(x.name.toLowerCase().startsWith(t)?0:1)-(y.name.toLowerCase().startsWith(t)?0:1)||x.name.localeCompare(y.name)); ul.innerHTML='';
+    if(!shown.length){ const li=document.createElement('li'); li.className='none'; li.textContent='No countries found'; ul.append(li); return; }
+    shown.forEach(c=>{ const li=document.createElement('li'); li.setAttribute('role','option'); if(c.name===sel.value) li.classList.add('on'); const a=document.createElement('span'); a.textContent=c.flag+'  '+c.name; li.append(a); li.onclick=()=>pick(c); ul.append(li); }); }
+  function place(){ const r=btn.getBoundingClientRect(), vh=(window.visualViewport?visualViewport.height:innerHeight), w=Math.min(Math.max(r.width,260),innerWidth-16); dd.style.width=w+'px'; dd.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';
+    const below=vh-r.bottom-12, above=r.top-12, h=Math.min(320,Math.max(below,above)); dd.style.maxHeight=h+'px'; if(below>=Math.min(220,above)||below>=320){ dd.style.top=(r.bottom+4)+'px'; dd.style.bottom='auto'; } else { dd.style.bottom=(innerHeight-r.top+4)+'px'; dd.style.top='auto'; } }
+  function open(){ q.value=''; render(); dd.hidden=false; btn.setAttribute('aria-expanded','true'); place(); const on=ul.querySelector('.on'); if(on) on.scrollIntoView({block:'center'}); setTimeout(()=>q.focus({preventScroll:true}),0); }
+  function close(){ if(dd.hidden) return; dd.hidden=true; btn.setAttribute('aria-expanded','false'); }
+  btn.onclick=e=>{ e.stopPropagation(); dd.hidden?open():close(); }; q.oninput=render;
+  q.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); if(shown[0]) pick(shown[0]); } else if(e.key==='Escape'){ e.stopPropagation(); close(); btn.focus(); } };
+  document.addEventListener('pointerdown',e=>{ if(!dd.hidden&&!wrap.contains(e.target)) close(); });
+  addEventListener('resize',()=>{ if(!dd.hidden&&document.activeElement!==q) close(); }); addEventListener('scroll',e=>{ if(!dd.hidden&&!dd.contains(e.target)) close(); },true);
+  label(); return {refresh:label}; })();
+const CP_UP=makeCp($('up-cp'),$('up-dial'),c=>{ upCountry.value=c.name; SEL.refresh(); });
+upCountry.onchange=()=>{ const c=byName(upCountry.value); if(c) CP_UP.set(c.iso); SEL.refresh(); };
 const CP_PN=makeCp($('pn-cp'),$('pn-dial'));
 $('up-phone').addEventListener('input',e=>{ e.target.value=e.target.value.replace(/[^\d\s+\-().]/g,''); });
 $('pn-input').addEventListener('input',e=>{ e.target.value=e.target.value.replace(/[^\d\s+\-().]/g,''); });
@@ -4749,6 +4953,7 @@ function betForm(col){
     try{ const j=await betApi('/v1/football/analyse',{home:(BET.sel.home&&BET.sel.home.name)||hn,away:(BET.sel.away&&BET.sel.away.name)||an,date:date.value||null,comp:comp.value||null}); betWatch(j.id); }
     catch(e){ go.disabled=false; go.textContent='ANALYSE MATCH';
       if(e.code===409&&e.data&&e.data.candidates){ msg.append(el('p',{className:'hint',textContent:'That name matches more than one team. Please choose the '+e.data.role+' team:'})); const ch=el('div',{className:'bchips'}); for(const t of e.data.candidates){ const b=el('button',{type:'button',textContent:t.name+' · '+t.competition}); b.onclick=()=>{ (e.data.role==='home'?H:A).set(t); msg.innerHTML=''; }; ch.append(b); } msg.append(ch); }
+      else if(e.code===401){ msg.append(el('p',{className:'hint',style:'color:var(--bad)',textContent:isAdmin()?'The analysis engine could not confirm your login'+((e.data&&e.data.reason)?' ('+e.data.reason+')':'')+'. Open https://garoai.duckdns.org/v1/football/diag to see what to fix on the server.':'Your session could not be confirmed. Please sign out and sign in again, then retry.'})); }
       else { msg.append(el('p',{className:'hint',style:'color:var(--bad)',textContent:(e.code===0||e.code===404||e.code===502||e.code===503||e.code===504)?'Betalytica\'s analysis engine is not connected yet. The Administrator needs to finish the server setup, then this will work. Nothing was analysed.':e.message})); if(e.code===403&&/notice/i.test(e.message)){ BET.ack=false; } } } };
 }
 /* ---------- watching a running analysis: live updates, with polling as a safety net ---------- */
@@ -4952,8 +5157,15 @@ function betSample(){
   const fit=()=>{ const h=vv?vv.height:innerHeight; root.style.setProperty('--vvh',Math.round(h)+'px'); const n=scroller(), grew=lastH-h; if(n&&grew>60&&near(n,grew+140)) requestAnimationFrame(()=>{ n.scrollTop=n.scrollHeight; }); lastH=h; if(document.scrollingElement) document.scrollingElement.scrollTop=0; };
   if(vv){ vv.addEventListener('resize',fit); vv.addEventListener('scroll',()=>{ if(document.scrollingElement) document.scrollingElement.scrollTop=0; }); } addEventListener('resize',fit); fit();
   document.addEventListener('focusin',e=>{ if(!e.target.matches||!e.target.matches('textarea,input')) return; if(isOpen()) close(); setTimeout(()=>{ const n=scroller(); if(n&&near(n,260)) n.scrollTop=n.scrollHeight; },320); });
-  addEventListener('offline',()=>{ try{ toast('You are offline. Messages will not send until you reconnect.'); }catch{} });
-  addEventListener('online',()=>{ try{ toast('Back online'); }catch{} });
+})();
+(function(){
+  /* connection notice: a small pill, not a big toast. Offline stays 30 s, back online stays 15 s. */
+  const st=document.createElement('style'); st.textContent='#netbar{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%) translateY(-140%);z-index:9500;display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:94vw;padding:3px 11px 3px 9px;border-radius:999px;font:600 .74rem/1.25 system-ui,sans-serif;white-space:nowrap;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35);transition:transform .25s ease,opacity .25s ease;opacity:0;pointer-events:none}#netbar.show{transform:translateX(-50%) translateY(0);opacity:1}#netbar.off{background:#b42318}#netbar.on{background:#067647}#netbar i{width:7px;height:7px;border-radius:50%;background:#fff;display:inline-block;flex:none}@media (prefers-reduced-motion:reduce){#netbar{transition:none}}'; document.head.append(st);
+  const nb=document.createElement('div'); nb.id='netbar'; nb.setAttribute('role','status'); nb.setAttribute('aria-live','polite'); nb.innerHTML='<i></i><span></span>'; document.body.append(nb);
+  let nt=null; const netShow=(kind,text,ms)=>{ clearTimeout(nt); nb.className=kind; nb.querySelector('span').textContent=text; void nb.offsetWidth; nb.classList.add('show'); nt=setTimeout(()=>nb.classList.remove('show'),ms); };
+  addEventListener('offline',()=>netShow('off','You\u2019re offline',30000));
+  addEventListener('online',()=>netShow('on','Back online',15000));
+  if(navigator.onLine===false) netShow('off','You\u2019re offline',30000);
 })();
 
 /* installable app: a tiny service worker (no account data is ever cached) */
@@ -5536,11 +5748,14 @@ function aiInputHint(){
   try{ const t=target(); if((t.k==='py'||t.k==='js')&&!$i('ide-stdin').value.trim()){ const f=file(t.entry); if(f&&/\binput\s*\(|readLine\s*\(/.test(f.c)){ log('warn','This program asks for input. Open the Input tab, type your values (one per line), then press Run.'); setOutTab('input'); } } }catch{}
 }
 async function aiSend(text){
-  const q=String(text!==undefined?text:$i('ide-aiq').value).trim(); if(!q||!P.cur) return; if(AI.busy){ toast('Garo is still answering. Wait or press Stop.'); return; } $i('ide-aiq').value=''; $i('ide-aiq').style.height=''; saveNow();
+  let q=String(text!==undefined?text:$i("ide-aiq").value).trim(); if(!q||!P.cur) return; if(AI.busy){ toast('Garo is still answering. Wait or press Stop.'); return; } $i('ide-aiq').value=''; $i('ide-aiq').style.height=''; saveNow();
   if(!P.cur.chat) P.cur.chat=[]; aiAdd('u',null).textContent=q; const live=aiAdd('g',AI_THINK); aiSetBusy(true); AI.ctl=new AbortController();
-  const first=!P.cur.chat.length, intent=aiIntent(q);
+  const first=!P.cur.chat.length; let intent=aiIntent(q);
   try{
     let full, res=null, note='', srcs=[], kind='b';
+    if(AI.pic){ const pic=AI.pic; AI.pic=null; aiPicUI(); live.innerHTML='<p><i>Garo is looking at your picture…</i></p>';
+      let desc=''; try{ desc=await window.visionAsk(pic,'This picture was shared in a coding workspace. Describe exactly what is visible so a developer can act on it: layout, colours, text, components, any error message or code. Be precise and brief. User request: '+q); }catch(e){ throw new Error(e.message||'Could not read the picture.'); }
+      q=q+'\n\n[Picture description from Garo Vision]\n'+String(desc).slice(0,3500); if(AI.mode==='auto'&&intent!=='build'&&/\b(build|recreate|make|clone|copy|replicate|code|implement)\b/i.test(q.split('\n')[0])) intent='build'; live.innerHTML=AI_THINK; }
     if(intent==='build'){ const r=await aiBuild(q,live); full=r.full; res=r.res; note=r.note; srcs=r.srcs; } else { const r=await aiAnswer(q,live,intent); full=r.full; srcs=r.srcs; kind=r.kind; }
     if(!full.trim()) throw new Error('Garo did not return an answer. Try again.');
     const tm=/^\s*Topic:\s*(.{3,90}?)\s*$/mi.exec(full), topic=tm?tm[1]:(first||!P.cur.topic?fallbackTopic(q):''); if(topic){ setTopic(topic); if(/^(hello|untitled|from chat)$/i.test(P.cur.name)){ P.cur.name=P.cur.topic.slice(0,60); $i('ide-pname').value=P.cur.name; } }
@@ -5561,6 +5776,9 @@ async function aiSend(text){
   }catch(e){ if(e.name==='AbortError'){ live.innerHTML+='<p><i>Stopped.</i></p>'; } else { live.className='ai-m g err'; live.textContent=(e.message&&!/Error in input stream|network error|Failed to fetch|Load failed/i.test(e.message))?e.message:'The connection to Garo dropped. Check your internet and try again.'; } }
   finally{ AI.ctl=null; aiSetBusy(false); }
 }
+function aiPicUI(){ const b=$i('ide-aipic'); b.textContent=AI.pic?'🖼✓':'📎'; b.title=AI.pic?'Picture attached (tap to remove)':'Attach a screenshot or picture (Gemma looks at it)'; }
+$i('ide-aipic').onclick=()=>{ if(AI.pic){ AI.pic=null; aiPicUI(); return; } const inp=document.createElement('input'); inp.type='file'; inp.accept='image/jpeg,image/png,image/webp'; inp.hidden=true; document.body.append(inp);
+  inp.onchange=async()=>{ const fl=inp.files[0]; inp.remove(); if(!fl) return; try{ const bm=await createImageBitmap(fl), k=Math.min(1,1280/Math.max(bm.width,bm.height)), c=document.createElement('canvas'); c.width=Math.round(bm.width*k); c.height=Math.round(bm.height*k); const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(bm,0,0,c.width,c.height); AI.pic=c.toDataURL('image/jpeg',.85); aiPicUI(); if(!$i('ide-aiq').value.trim()) $i('ide-aiq').value='Build this: '; $i('ide-aiq').focus(); }catch{ toast('Could not read that image.'); } }; inp.click(); };
 $i('ide-ai-x').onclick=()=>aiToggle(false); $i('ide-aisend').onclick=()=>aiSend(); $i('ide-aistop').onclick=()=>{ if(AI.ctl) AI.ctl.abort(); };
 $i('ide-aiq').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey&&(window.innerWidth>760||e.ctrlKey||e.metaKey)){ e.preventDefault(); aiSend(); } else if(e.key==='Escape'&&!AI.busy){ aiToggle(false); } e.stopPropagation(); });
 function aiModeUI(){ for(const b of $i('ide-aimodes').children) b.setAttribute('aria-checked',String(b.dataset.m===AI.mode)); $i('ide-aiq').placeholder=AI.mode==='research'?'Ask a research question…':AI.mode==='build'?'Describe what to build or change…':'Ask anything, or describe what to build…'; }
@@ -5671,12 +5889,14 @@ const CALLS=(()=>{
   function paintAv(node,name,url){ node.textContent=''; node.style.backgroundImage=''; if(url&&/^https:\/\//.test(url)){ node.style.backgroundImage='url("'+url.replace(/"/g,'%22')+'")'; } else node.textContent=(String(name||'?').trim().charAt(0)||'?').toUpperCase(); }
   const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
   async function nameOf(uid){
-    if(S.names.has(uid)) return S.names.get(uid);
-    let n={name:'Someone',avatar:null};
-    try{ const g=(typeof G!=='undefined'&&G.profiles&&G.profiles[uid]); if(g) n={name:g.display_name||g.username||'Someone',avatar:g.avatar_url||null};
-      else { const {data}=await sb.from('profiles').select('id,display_name,username,avatar_url').eq('id',uid).maybeSingle(); if(data) n={name:data.display_name||data.username||'Someone',avatar:data.avatar_url||null}; } }catch{}
+    if(S.names.has(uid)&&S.names.get(uid).username!==undefined) return S.names.get(uid);
+    let n={name:'Someone',avatar:null,username:''};
+    try{ const g=(typeof G!=='undefined'&&G.profiles&&G.profiles[uid]); if(g&&g.username) n={name:g.display_name||g.username||'Someone',avatar:g.avatar_url||null,username:g.username};
+      else { const {data}=await sb.from('profiles').select('id,display_name,username,avatar_url').eq('id',uid).maybeSingle(); if(data) n={name:data.display_name||data.username||'Someone',avatar:data.avatar_url||null,username:data.username||''}; } }catch{}
     S.names.set(uid,n); return n;
   }
+  const myName=()=>String((meta().full_name||(user&&user.email)||'You')).trim();
+  const myAv=()=>{ const a=meta().avatar_url; return a&&/^https:\/\//.test(a)?a:null; };   // the picture on your profile
   async function iceServers(){
     if(S.ice&&Date.now()-S.iceAt<10*60*1000) return S.ice;
     let cfg={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}],turn:false};
@@ -5685,8 +5905,8 @@ const CALLS=(()=>{
   }
   async function getMedia(wantVideo){
     const audio={echoCancellation:{ideal:true},noiseSuppression:{ideal:true},autoGainControl:{ideal:true},channelCount:{ideal:1},voiceIsolation:{ideal:true},googEchoCancellation:true,googNoiseSuppression:true,googHighpassFilter:true};
-    try{ return await navigator.mediaDevices.getUserMedia({audio,video:wantVideo?{facingMode:S.facing,width:{ideal:640},height:{ideal:480},frameRate:{ideal:24,max:30}}:false}); }
-    catch(e){ throw friendly(e,wantVideo); }
+    try{ return await navigator.mediaDevices.getUserMedia({audio,video:wantVideo?{facingMode:{ideal:S.facing||'user'},width:{ideal:640},height:{ideal:480},frameRate:{ideal:24,max:30}}:false}); }
+    catch(e){ if(wantVideo&&e&&(e.name==='OverconstrainedError'||e.name==='NotFoundError'||e.name==='NotReadableError')){ try{ return await navigator.mediaDevices.getUserMedia({audio,video:true}); }catch(e2){ e=e2; } } throw friendly(e,wantVideo); }
   }
   function friendly(e,video){
     const n=e&&e.name; const m=n==='NotAllowedError'||n==='SecurityError'?'Garo needs permission to use your '+(video?'camera and microphone':'microphone')+'. Allow it in the browser settings for this site, then try again.'
@@ -5710,7 +5930,15 @@ const CALLS=(()=>{
     $c('cb-flip').hidden=!(S.cam&&S.multiCam);
     $c('call-bar').hidden=!live;
   }
-  function layout(){
+  function paintPeople(){
+    const box=$c('call-people'); if(!box) return; box.innerHTML='';
+    const add=(name,av,off)=>{ const c=el('span',{className:'pp'+(off?' off':'')}); const i=el('i'); paintAv(i,name,av); c.append(i,el('span',{textContent:name})); box.append(c); };
+    if(S.st==='idle'||S.st==='incoming') return;
+    if(!S.names.has(me())||S.names.get(me()).username===undefined) nameOf(me()).then(()=>{ if(S.st!=='idle') paintPeople(); });
+    const un=meta().username||(S.names.get(me())||{}).username||''; add('You'+(un?' (@'+un+')':''),myAv(),!S.mic);
+    for(const p of S.peers.values()) add(p.username?'@'+p.username:p.name,p.avatar,p.mic===false);
+  }
+  function layout(){ paintPeople();
     const peers=[...S.peers.values()], anyVid=peers.some(p=>p.hasVideo)||S.cam, grid=S.kind==='group'||peers.some(p=>p.hasVideo);
     const root=$c('call'); root.dataset.layout=grid?'grid':'hero'; root.classList.toggle('vid',anyVid);
     const st=$c('call-stage'); st.dataset.n=String(Math.min(peers.length+(S.kind==='group'?1:0),9));
@@ -5719,10 +5947,10 @@ const CALLS=(()=>{
     const selfTile=S.selfTile; if(selfTile){ selfTile.el.hidden=S.kind!=='group'; selfTile.el.classList.toggle('hasvid',S.cam); const v=selfTile.video; if(S.cam&&v.srcObject!==S.local) v.srcObject=S.local; selfTile.el.classList.toggle('off',!S.mic); }
     for(const p of peers){ p.el.classList.toggle('hasvid',!!p.hasVideo); p.el.classList.toggle('off',p.mic===false); p.el.classList.toggle('weak',p.state==='disconnected'||p.state==='failed'); p.el.hidden=false; }
   }
-  function makeTile(uid,name,avatar,self){
+  function makeTile(uid,name,avatar,self,uname){
     const t=el('div',{className:'ctile'+(self?' self':'')}); const av=el('span',{className:'cav'}); paintAv(av,name,avatar);
     const v=el('video',{autoplay:true,playsInline:true,muted:!!self}); v.setAttribute('playsinline',''); if(self) v.muted=true;
-    const nm=el('div',{className:'cname'},el('i',{className:'cmic',innerHTML:ICO.micOff}),el('span',{textContent:self?'You':name}));
+    const nm=el('div',{className:'cname'},el('i',{className:'cmic',innerHTML:ICO.micOff}),el('span',{textContent:self?'You':(uname?'@'+uname:name)}));
     t.append(v,av,nm); $c('call-stage').append(t); return {el:t,video:v};
   }
 
@@ -5736,8 +5964,8 @@ const CALLS=(()=>{
     clearTimeout(S.aloneT);
     const meta=info&&info.name?info:await nameOf(uid); const cfg=await iceServers();
     const pc=new RTCPeerConnection({iceServers:cfg.iceServers,bundlePolicy:'max-bundle',iceCandidatePoolSize:2});
-    const tl=makeTile(uid,meta.name,meta.avatar,false);
-    const peer={uid,pc,name:meta.name,avatar:meta.avatar,polite:String(me())>String(uid),making:false,ignore:false,el:tl.el,video:tl.video,hasVideo:false,mic:true,state:'new',restarts:0,q:Promise.resolve(),chain:Promise.resolve(),pendingIce:[]};
+    const un=meta.username||(await nameOf(uid)).username||''; const tl=makeTile(uid,meta.name,meta.avatar,false,un);
+    const peer={uid,pc,name:meta.name,username:un,avatar:meta.avatar,polite:String(me())>String(uid),making:false,ignore:false,el:tl.el,video:tl.video,hasVideo:false,mic:true,state:'new',restarts:0,q:Promise.resolve(),chain:Promise.resolve(),pendingIce:[]};
     S.peers.set(uid,peer);
     pc.onicecandidate=e=>{ if(e.candidate) sendSig(uid,'ice',{c:e.candidate.toJSON()}); };
     pc.onnegotiationneeded=async()=>{ try{ peer.making=true; await pc.setLocalDescription(); sendSig(uid,'offer',{sdp:pc.localDescription.toJSON?pc.localDescription.toJSON():{type:pc.localDescription.type,sdp:pc.localDescription.sdp}}); }catch(e){ console.warn('negotiation',e); } finally{ peer.making=false; } };
@@ -5762,7 +5990,7 @@ const CALLS=(()=>{
     clearInterval(S.timer); S.timer=setInterval(tickTimer,1000);
   }
   function tickTimer(){ const s=Math.max(0,Math.round((Date.now()-S.t0)/1000)); const t=fmt(s); const peers=S.peers.size;
-    $c('call-status').textContent=S.kind==='group'?(peers+1)+' in call · '+t:t; $c('call-pill-t').textContent=t; }
+    $c('call-status').textContent=S.kind==='group'?(peers+1)+' in call · '+t:t; $c('call-pill-t').textContent=t; const pn=$c('call-pill-n'); if(pn) pn.textContent=S.title||''; }
   function dropPeer(uid,why){
     const p=S.peers.get(uid); if(!p) return; S.peers.delete(uid); try{ p.pc.close(); }catch{} p.el.remove(); if(p.lvl) p.lvl.stop&&p.lvl.stop();
     if(S.kind==='dm'||S.peers.size===0){ if(S.st==='live'||S.st==='connecting'||S.st==='calling') { if(S.kind==='group'&&S.st==='live'){ layout(); $c('call-status').textContent='Everyone else left'; clearTimeout(S.aloneT); S.aloneT=setTimeout(()=>{ if(!S.peers.size&&S.st==='live') finish('Call ended',true); },10000); return; } finish(why==='lost'?'Connection lost':'Call ended',true); } }
@@ -5819,7 +6047,7 @@ const CALLS=(()=>{
       S.local=stream; S.media=media; S.kind=kind; S.target=target; S.title=title; S.avatar=avatar||null; S.cam=media==='video'; S.mic=true; S.peers=new Map(); S.ended=false; S.t0=0; S.lastSig=0; S.seen=new Set(); S.pre=Promise.resolve(); S.minimized=false;
       let id; try{ id=await rpc('start_call',{p_kind:kind,p_target:target,p_media:media}); }
       catch(e){ stopLocal(); const m=String(e.message||''); throw new Error(/busy/i.test(m)?title+' is on another call right now.':m||'Could not start the call.'); }
-      S.id=id; ensureDom(); await findCams(); S.selfTile=makeTile(me(),'You',null,true); S.selfTile.el.hidden=true;
+      S.id=id; ensureDom(); await findCams(); S.selfTile=makeTile(me(),myName(),myAv(),true); S.selfTile.el.hidden=true;
       // an open call already existed (group call, or they were calling me): join it
       const info=await rpc('active_call',{p_kind:kind,p_target:target}).catch(()=>null);
       if(info&&info.id===id&&(info.joined>1||info.started_by!==me())){ S.busy=false; return await joinExisting(id,info.media||media,false); }
@@ -5838,7 +6066,7 @@ const CALLS=(()=>{
       Object.assign(S,{id,kind:r.kind,media:r.media,mic:true,peers:new Map(),ended:false,lastSig:S.lastSig||0,pre:Promise.resolve(),minimized:false}); S.seen=S.seen||new Set(); S.t0=r.answered_at?Date.parse(r.answered_at):0;
       if(r.kind==='dm'){ const o=(r.peers||[])[0]; if(o){ S.title=o.name; S.avatar=o.avatar; } } else if(!S.title){ S.title=(S.incoming&&S.incoming.group_name)||(typeof G!=='undefined'&&G.cur&&G.cur.name)||'Group call'; }
       S.incoming=null; stopTone(); flashTitle(false);
-      if(!S.selfTile){ S.selfTile=makeTile(me(),'You',null,true); } S.selfTile.el.hidden=r.kind!=='group';
+      if(!S.selfTile){ S.selfTile=makeTile(me(),myName(),myAv(),true); } S.selfTile.el.hidden=r.kind!=='group';
       setState('connecting','Connecting…'); armConnect(); watchStart();
       for(const p of r.peers||[]){ S.names.set(p.id,{name:p.name,avatar:p.avatar}); await addPeer(p.id,{name:p.name,avatar:p.avatar}); }
       if(!(r.peers||[]).length){ setState('live','Waiting for others…'); S.t0=S.t0||Date.now(); clearInterval(S.timer); S.timer=setInterval(()=>{ if(!S.peers.size) return; tickTimer(); },1000); }
@@ -5880,7 +6108,7 @@ const CALLS=(()=>{
   async function toggleVideo(){
     if(!S.local) return;
     if(S.cam){ for(const t of S.local.getVideoTracks()){ for(const p of S.peers.values()){ const s=p.pc.getSenders().find(x=>x.track===t); if(s){ try{ await s.replaceTrack(null); }catch{} } } t.stop(); S.local.removeTrack(t); } S.cam=false; paintBar(); layout(); sendState(); return; }
-    try{ const v=await navigator.mediaDevices.getUserMedia({video:{facingMode:S.facing,width:{ideal:640},height:{ideal:480},frameRate:{ideal:24,max:30}}}); const t=v.getVideoTracks()[0]; S.local.addTrack(t);
+    try{ const v=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:S.facing||'user'},width:{ideal:640},height:{ideal:480},frameRate:{ideal:24,max:30}}}); const t=v.getVideoTracks()[0]; S.local.addTrack(t);
       for(const p of S.peers.values()){ const s=p.pc.getSenders().find(x=>!x.track&&x.dtmf===undefined&&p.pc.getTransceivers().find(tr=>tr.sender===x&&tr.receiver.track&&tr.receiver.track.kind==='video')); if(s){ await s.replaceTrack(t); } else p.pc.addTrack(t,S.local); }
       S.cam=true; await findCams(); limitBitrate(); paintBar(); layout(); sendState(); }
     catch(e){ toast(friendly(e,true).message); }
@@ -5888,7 +6116,7 @@ const CALLS=(()=>{
   function limitBitrate(){ const n=S.peers.size; const max=n>=4?250000:n>=2?450000:900000; for(const p of S.peers.values()) for(const s of p.pc.getSenders()){ if(s.track&&s.track.kind==='video'){ try{ const pr=s.getParameters(); pr.encodings=pr.encodings&&pr.encodings.length?pr.encodings:[{}]; pr.encodings[0].maxBitrate=max; s.setParameters(pr).catch(()=>{}); }catch{} } } }
   async function flip(){
     if(!S.cam) return; S.facing=S.facing==='user'?'environment':'user';
-    try{ for(const o of S.local.getVideoTracks()){ o.stop(); S.local.removeTrack(o); } const v=await navigator.mediaDevices.getUserMedia({video:{facingMode:S.facing,width:{ideal:640},height:{ideal:480}}}); const t=v.getVideoTracks()[0]; S.local.addTrack(t);
+    try{ for(const o of S.local.getVideoTracks()){ o.stop(); S.local.removeTrack(o); } const v=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:S.facing||'user'},width:{ideal:640},height:{ideal:480}}}); const t=v.getVideoTracks()[0]; S.local.addTrack(t);
       for(const p of S.peers.values()){ const s=p.pc.getSenders().find(x=>!x.track||x.track.kind==='video'); if(s) await s.replaceTrack(t); } layout(); const sv=$c('call-self').querySelector('video'); sv.srcObject=null; sv.srcObject=S.local; }
     catch(e){ S.facing=S.facing==='user'?'environment':'user'; toast('Could not switch the camera.'); }
   }
@@ -5981,7 +6209,7 @@ const GCALL=(()=>{
     n=>'Hi'+n+', this is Garo. Ask me anything, or tell me what you\'d like to build.'
   ];
   const S={on:false,st:'idle',rec:null,recOn:false,recAt:0,hear:false,hist:[],ctl:null,tok:0,muted:false,voice:null,q:[],busy:false,t0:0,timer:null,wake:null,restart:null,fails:0,final:'',interim:'',endT:null,promptT:null,prompts:0,stuck:0,watch:null,fin:true,drain:null,listenAt:0};
-  const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const SRc=window.SpeechRecognition||window.webkitSpeechRecognition; const MOB=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||'');
   const ok=()=>!!SRc&&'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
   const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 
@@ -6035,6 +6263,7 @@ const GCALL=(()=>{
   function end(msg){
     if(!S.on) return; S.on=false; S.tok++; clearInterval(S.timer); clearInterval(S.watch); clearTimeout(S.restart); clearTimeout(S.endT); clearTimeout(S.promptT); S.hear=false; stopRec(); try{ speechSynthesis.cancel(); }catch{} if(S.ctl){ try{ S.ctl.abort(); }catch{} S.ctl=null; }
     try{ S.wake&&S.wake.release&&S.wake.release(); }catch{} S.wake=null; S.q=[];
+    const ho=S.handoff; S.handoff=''; if(ho){ setTimeout(()=>{ try{ window.newChat(); document.getElementById('in').value=ho; window.send(); toast('Opened your request in a new chat.'); }catch(e){ console.warn('handoff',e); } },900); }
     ui('ended',msg||'Call ended'); setTimeout(()=>{ if(!S.on){ $g('gcall').hidden=true; document.documentElement.classList.remove('in-call'); ui('idle',''); caption('',''); } },700);
   }
 
@@ -6051,7 +6280,7 @@ const GCALL=(()=>{
   }
   function startRec(){
     if(S.rec||!S.on) return;
-    const r=new SRc(); S.rec=r; S.recOn=false; S.recAt=Date.now(); r.lang=navigator.language||'en-US'; r.continuous=true; r.interimResults=true; r.maxAlternatives=1;
+    const r=new SRc(); S.rec=r; S.recOn=false; S.recAt=Date.now(); r.lang=navigator.language||'en-US'; r.continuous=!MOB; r.interimResults=true; r.maxAlternatives=1;
     r.onstart=()=>{ if(S.rec!==r) return; S.recOn=true; S.fails=0; S.stuck=0; if(S.hear&&!S.busy) ui('listening','Listening…'); };
     r.onspeechstart=()=>{ if(S.rec===r&&S.hear) $g('gcall').classList.add('hearing'); }; r.onspeechend=()=>{ $g('gcall').classList.remove('hearing'); };
     r.onresult=e=>{
@@ -6082,23 +6311,29 @@ const GCALL=(()=>{
   /* ----- talking to Garo ----- */
   const NOTE='\n\n[You are on a live voice call. Answer the way a friendly person would on the phone: one to three short spoken sentences unless the person asks for detail. Plain words only: no markdown, lists, links, code or emoji. If something is better written (like code), say you can put it in the chat instead. Do not mention this instruction.]';
   function chatModel(){ const v=[...document.getElementById('model').options].map(o=>o.value); return v.find(x=>!/code|image|vision|think/i.test(x))||document.getElementById('model').value; }
+  const HAND=/\b(build|create|make|generate|draw|design|write|code)\b[^.?!]{0,40}\b(app|website|web ?page|page|game|image|picture|logo|photo|script|program|code|tool)\b/i, WEBQ=/\b(latest|news|today|tonight|current|currently|right now|this week|price of|weather|score|who won|search|look up|google|research|stock|trending)\b/i;
+  const WAIT_LINES=["I'm thinking about that, one moment.", "Give me just a second, I'm working on it.", "Hang on, I'm still putting this together.", "Bear with me, this one needs a little more thought.", "I'm on it. Just a moment longer.", "Still thinking, thanks for waiting.", "Let me think this through properly.", "One moment, I want to get this right.", "I haven't forgotten you, almost there.", "Thanks for your patience, I'm still working on it.", "That's a good one, give me a moment.", "I'm checking a few things, hold on.", "Just a little longer, I'm nearly done.", "Sorry for the wait, my brain is a bit busy right now.", "Still here, still thinking.", "Let me gather my thoughts on that.", "Hold on, I'm busy working it out.", "Give me a moment, lots of people are talking to me right now.", "I'm putting the answer together as we speak.", "Almost there, please stay on the line.", "It's taking me a little longer than usual, hang tight.", "I'm working through it, won't be long.", "Thanks for hanging in there, I'm still on it.", "Just thinking this over, one more moment.", "I want to give you a proper answer, so bear with me.", "Let me take another second on this one.", "I'm still here. The answer's coming.", "Busy brain moment, I'll be right with you.", "Hmm, let me think a little more.", "Please hold on, I'm working on your answer.", "I'm digging into that now, back in a moment.", "Don't go anywhere, I'm nearly ready.", "One sec, I'm lining up the best answer for you.", "I'm still thinking, I'll get back to you in a minute.", "This needs a bit more thinking, I'll be right back with you.", "Sorry, it's a little slow on my side. I'm still on it.", "Thanks for waiting. I'm almost finished thinking.", "Let me make sure I get this right for you.", "I'm working on it, and I'll come back to you shortly.", "Hold tight, the answer is on its way.", "Still processing, thank you for your patience.", "I'm thinking hard about this one, just a bit longer.", "Give me a moment, I'm sorting it out.", "Hang in there with me, I'm nearly done.", "I know it's taking a while, I'm still working on it.", "Let me think about that for a bit, I'll get back to you in a minute.", "Thanks for being patient, I'm close.", "I'm still on your question, just a few more seconds.", "A little more time please, I'll have it for you soon.", "Okay, I'm still working on this. Thanks for staying with me."];
+  let lastWait=-1; function waitLine(){ let i; do{ i=Math.floor(Math.random()*WAIT_LINES.length); }while(i===lastWait&&WAIT_LINES.length>1); lastWait=i; return WAIT_LINES[i]; }
+  function fillerSay(t){ try{ const u=new SpeechSynthesisUtterance(t); if(S.voice){ u.voice=S.voice; u.lang=S.voice.lang; } u.rate=1.02; speechSynthesis.speak(u); }catch{} }
   async function send(text){
     if(!S.on) return; S.busy=true; stopRec(); caption('you',text); ui('thinking','Thinking…'); S.hist.push({role:'user',content:text});
     const msgs=S.hist.slice(-10).map(m=>({role:m.role,content:m.content})); while(msgs.length>1&&msgs[0].role!=='user') msgs.shift(); const li=msgs.length-1; msgs[li]={role:'user',content:msgs[li].content+NOTE};
-    const tok=++S.tok, ctl=new AbortController(); S.ctl=ctl; let spoken=0, full='', started=false;
+    if(HAND.test(text)){ S.handoff=text; const tk=++S.tok; S.hist.push({role:'assistant',content:'I\'ll set that up in a chat.'}); speak(['That is best done in the chat, so I\'ll open it for you when we finish. Anything else for now?'],tk,()=>listen()); return; }
+    const webOn=WEBQ.test(text), tok=++S.tok, ctl=new AbortController(); S.ctl=ctl; let spoken=0, full='', started=false;
+    let waits=0, waitT=null; const stopWait=()=>{ clearTimeout(waitT); waitT=null; }; const armWait=ms=>{ waitT=setTimeout(()=>{ if(S.tok!==tok||!S.on||started||waits>=5) return; waits++; const l=waitLine(); caption('garo',l); fillerSay(l); armWait(9000+Math.random()*3000); },ms); }; armWait(6500);
     const flush=all=>{ const t=speakable(full); let cut=0;
       if(all) cut=t.length;
       else { const re=/[.!?]["')\]]?\s/g; let m; while((m=re.exec(t))) cut=m.index+m[0].length;
         if(!started&&!cut){ const m2=/^(.{24,}?[,;:—–])\s/.exec(t); if(m2) cut=m2[0].length; } }   // start talking at the first natural pause, not after the whole sentence
-      if(cut>spoken){ const part=t.slice(spoken,cut).trim(); spoken=cut; if(part){ const ch=ttsChunks(part); if(!started){ started=true; speak(ch,tok,null,true); } else { S.q.push(...ch); if(S.drain) S.drain(); } } } };
+      if(cut>spoken){ const part=t.slice(spoken,cut).trim(); spoken=cut; if(part){ const ch=ttsChunks(part); if(!started){ started=true; stopWait(); speak(ch,tok,null,true); } else { S.q.push(...ch); if(S.drain) S.drain(); } } } };
     try{
-      full=await garoStream({messages:msgs,mode:'chat',model:chatModel(),signal:ctl.signal,onToken:t=>{ if(S.tok!==tok||!S.on) return; full=t; flush(false); }});
-      if(S.tok!==tok||!S.on) return; flush(true);
+      full=await garoStream({messages:msgs,mode:'chat',model:chatModel(),signal:ctl.signal,...(webOn?{web:true,query:text.slice(0,200)}:{}),onToken:t=>{ if(S.tok!==tok||!S.on) return; full=t; flush(false); }});
+      stopWait(); if(S.tok!==tok||!S.on) return; flush(true);
       S.hist.push({role:'assistant',content:full}); if(S.hist.length>24) S.hist.splice(0,S.hist.length-24);
       if(!started){ S.busy=false; speak(['Sorry, I did not catch that. Could you say it again?'],tok,()=>listen()); return; }
       S.fin=true; if(S.drain) S.drain();
     }catch(e){
-      if(S.tok!==tok||!S.on) return; if(e&&e.name==='AbortError') return; S.busy=false;
+      stopWait(); if(S.tok!==tok||!S.on) return; if(e&&e.name==='AbortError') return; S.busy=false;
       const m=String(e&&e.message||''); const line=/expired|sign in/i.test(m)?'Your session has expired. Please sign in again.':/too quickly/i.test(m)?'You are sending messages a little fast. Give me a moment, then try again.':'Sorry, I could not reach my brain just now. Please try again.';
       speak([line],tok,()=>{ if(/expired|sign in/i.test(m)) end('Signed out'); else listen(); });
     }
@@ -6108,7 +6343,7 @@ const GCALL=(()=>{
   function speak(chunks,tok,after,streaming){
     if(!S.on||S.tok!==tok) return; stopRec(); S.hear=false; clearTimeout(S.endT); clearTimeout(S.promptT); S.q=chunks.slice(); S.fin=!streaming; S.busy=true; ui('speaking','Speaking…');
     if(!streaming) caption('garo',chunks.join(' ')); const shown=[]; let ended=false;
-    const done=()=>{ if(ended) return; ended=true; S.drain=null; if(S.tok!==tok||!S.on) return; S.busy=false; setTimeout(()=>{ if(S.tok!==tok||!S.on) return; if(after) after(); else listen(); },250); };
+    const done=()=>{ if(ended) return; ended=true; S.drain=null; if(S.tok!==tok||!S.on) return; S.busy=false; setTimeout(()=>{ if(S.tok!==tok||!S.on) return; if(after) after(); else listen(); },MOB?650:250); };
     const next=()=>{
       if(S.tok!==tok||!S.on) return;
       const c=S.q.shift();
@@ -6122,7 +6357,7 @@ const GCALL=(()=>{
       poll=setInterval(()=>{ try{ if(Date.now()-t0>900&&!speechSynthesis.speaking&&!speechSynthesis.pending) go(); }catch{} },250);
       try{ speechSynthesis.speak(u); }catch{ go(); }
     };
-    try{ speechSynthesis.cancel(); }catch{} setTimeout(next,60);
+    try{ if(speechSynthesis.speaking||speechSynthesis.pending){ speechSynthesis.cancel(); setTimeout(next,MOB?200:60); } else setTimeout(next,30); }catch{ setTimeout(next,60); }
   }
 
   /* ----- buttons ----- */
@@ -6146,7 +6381,7 @@ const GCALL=(()=>{
   }
   function wire(){
     const on=(id,fn)=>{ const b=$g(id); if(b) b.onclick=fn; };
-    on('garo-call',open); on('gc-end',()=>end('Call ended')); on('gc-mute',mute); on('gc-spk',voiceMenu); on('gc-int',interrupt); on('gc-tap',tapTalk);
+    on('garo-call',open); on('gc-end',()=>end('Call ended')); on('gc-mute',mute); on('gc-spk',voiceMenu); on('gc-int',interrupt); on('gc-tap',tapTalk); const tf=$g('gc-typef'); if(tf) tf.onsubmit=e=>{ e.preventDefault(); const inp=$g('gc-type'), t=inp.value.trim(); if(!t||!S.on) return; inp.value=''; if(S.busy){ S.tok++; if(S.ctl){ try{ S.ctl.abort(); }catch{} S.ctl=null; } S.q=[]; S.fin=true; S.drain=null; try{ speechSynthesis.cancel(); }catch{} } S.hear=false; stopRec(); clearTimeout(S.promptT); S.busy=false; send(t); };
     const i=(id,svg)=>{ const b=$g(id); if(b&&b.querySelector('i')) b.querySelector('i').innerHTML=svg; };
     i('gc-spk',SPK); i('gc-mute',MIC); i('gc-end',END); const gb=$g('garo-call'); if(gb) gb.innerHTML=PHONE;
     const av=$g('gc-av'); if(av&&typeof GARO_FULL==='string') av.style.backgroundImage='url("'+GARO_FULL+'")';
