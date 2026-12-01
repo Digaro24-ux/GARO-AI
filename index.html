@@ -534,7 +534,7 @@ html{scroll-behavior:auto}}
 .adm-entry{margin:6px 10px 0;position:relative;text-align:left}.adm-entry .bdg{top:8px;right:10px}
 .notif{position:fixed;top:56px;right:12px;z-index:45;width:min(400px,calc(100vw - 24px));max-height:min(78vh,640px);display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
 .nhead{display:flex;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}.nhead b{flex:1}
-.nfs{display:flex;gap:6px;padding:8px 12px;overflow-x:auto;border-bottom:1px solid var(--line)}.nf{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:4px 11px;font-size:.8rem;cursor:pointer;white-space:nowrap}.nf[aria-pressed=true]{background:var(--sky);color:var(--onsky);border-color:var(--sky)}
+.nfs{display:flex;flex:none;align-items:center;gap:8px;padding:10px 12px;min-height:54px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-bottom:1px solid var(--line)}.nfs::-webkit-scrollbar{display:none}@media(max-width:480px){.nfs{gap:3px;padding:10px 6px}.nf{padding:6px 8px;font-size:.78rem}}.nhead{flex:none}.nf{flex:none;box-sizing:border-box;min-height:34px;line-height:1.2;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:6px 15px;font-size:.85rem;cursor:pointer;white-space:nowrap}.nf[aria-pressed=true]{background:var(--sky);color:var(--onsky);border-color:var(--sky)}
 .nlist{overflow-y:auto;flex:1;min-height:90px}.nitem{display:flex;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:11px 14px;color:var(--ink);cursor:pointer}.nitem:hover{background:var(--panel)}
 .nitem i{font-style:normal;font-size:1.2rem;width:26px;text-align:center;flex:none}.nitem span{display:flex;flex-direction:column;min-width:0;flex:1}.nitem small{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nitem em{font-size:.72rem;color:var(--muted);font-style:normal}
 .nitem.unread{background:color-mix(in srgb,var(--sky) 10%,transparent)}.nitem.unread b::before{content:"● ";color:var(--sky)}
@@ -863,7 +863,7 @@ html.in-call body{overflow:hidden}
 .tb.callb svg{width:20px;height:20px;display:block}
 /* Call Garo */
 .gcallscr{z-index:9050;background:radial-gradient(120% 80% at 50% 0%,#3b86ff 0%,#1747c9 48%,#081c63 100%)}
-.gc-orb{position:relative;width:170px;height:170px;margin:0 auto 22px}
+.gc-orb{cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;width:170px;height:170px;margin:0 auto 22px}
 .gc-orb .c-av{position:relative;z-index:2;width:150px;height:150px;margin:10px;background-color:#fff;background-size:cover;box-shadow:0 8px 30px rgba(0,0,0,.3)}
 .gc-orb::before,.gc-orb::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.5);opacity:0}
 .gcallscr[data-state=listening] .gc-orb::before{animation:gcp 1.8s ease-out infinite}
@@ -874,17 +874,10 @@ html.in-call body{overflow:hidden}
 @keyframes gcp{0%{transform:scale(.88);opacity:.9}100%{transform:scale(1.35);opacity:0}}
 @keyframes gcb{0%,100%{transform:scale(1)}50%{transform:scale(.94)}}
 .gcallscr[data-state=connecting] #gc-status::after{content:" • •";animation:cdots 1.2s infinite}
-.gc-cap{margin:22px auto 0;max-width:min(560px,90vw);min-height:4.2em;max-height:30vh;overflow:auto;text-align:center;font-size:1.05rem;line-height:1.5;opacity:.95;padding:0 14px}
-.gc-cap[data-who=you]{font-style:italic;opacity:.8}
-.gc-int{position:absolute;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translateX(-50%);border:0;border-radius:22px;padding:10px 22px;background:rgba(255,255,255,.2);color:#fff;font:inherit;font-weight:600;cursor:pointer;z-index:6}
-.gc-int[hidden]{display:none}
 #gcall.hearing .gc-orb{box-shadow:0 0 0 12px rgba(255,255,255,.18)}
 .gcallscr .c-bar{display:flex;position:static;flex:none;width:100%;margin-top:6px;padding:8px 10px 26px}
 /* The caption scrolls inside its own area, so a long sentence can never sit on top of the Tap to interrupt / Tap to talk buttons */
-.gcallscr .c-hero{margin-top:6vh;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;width:100%;overflow:hidden}
-.gcallscr .gc-cap{flex:1 1 auto;min-height:3em;max-height:none;width:100%;margin-top:14px}
-.gcallscr .gc-int{position:static;transform:none;flex:none;margin:10px auto 4px}
-.gcallscr .gc-tap{background:#fff;color:#111}
+.gcallscr .c-hero{margin-top:0;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;overflow:hidden}
 @media (prefers-reduced-motion:reduce){.gc-orb::before,.gc-orb::after,.gcallscr .c-av{animation:none!important}}
 
 /* Ask Garo upgrade: menu above the panel, chips that wrap, modes, file highlight */
@@ -898,7 +891,6 @@ html.in-call body{overflow:hidden}
 .ide-f.fresh{animation:idefresh 2.6s ease 1;box-shadow:inset 2px 0 0 var(--ide-acc)}.ide-f .nw{font-size:.62rem;font-weight:700;color:#06231a;background:var(--ide-acc);border-radius:6px;padding:1px 5px}
 @keyframes idefresh{0%,60%{background:color-mix(in srgb,var(--ide-acc) 30%,transparent)}100%{background:none}}
 @media (prefers-reduced-motion:reduce){.ide-f.fresh{animation:none}}
-.gc-typef{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(112px + env(safe-area-inset-bottom));width:min(92vw,420px);display:flex;gap:6px;z-index:6}.gc-typef input{flex:1;min-width:0;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.45);color:#fff;font:inherit;font-size:.9rem}.gc-typef button{width:38px;border-radius:50%;border:0;background:#fff;color:#111;font-weight:700}
 </style>
 <style id="gs-css">
 .sicon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}
@@ -1515,11 +1507,8 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
 </div>
 <button class="c-pill" id="call-pill" type="button" hidden aria-label="Return to the call"><i></i><span id="call-pill-n"></span><span id="call-pill-t">00:00</span><span>Tap to return</span></button>
 <div class="gcallscr" id="gcall" hidden data-state="idle" role="dialog" aria-modal="true" aria-label="Call with Garo">
- <div class="c-hero"><div class="gc-orb"><span class="c-av" id="gc-av"></span></div><h2>Garo</h2><p id="gc-status" aria-live="polite"></p><p id="gc-time" style="opacity:.7;font-variant-numeric:tabular-nums">00:00</p>
-  <div class="gc-cap" id="gc-cap" aria-live="polite"></div></div>
- <button class="gc-int" id="gc-int" type="button" hidden>Tap to interrupt</button>
- <button class="gc-int gc-tap" id="gc-tap" type="button" hidden>Tap to talk</button>
- <form class="gc-typef" id="gc-typef" autocomplete="off"><input id="gc-type" type="text" maxlength="500" placeholder="Or type to Garo…" aria-label="Type a message to Garo"><button type="submit" aria-label="Send">↑</button></form>
+ <div class="c-hero"><div class="gc-orb" id="gc-orb" role="button" tabindex="0" aria-label="Tap to interrupt Garo"><span class="c-av" id="gc-av"></span></div><h2>Garo</h2><p id="gc-status" aria-live="polite"></p><p id="gc-time" style="opacity:.7;font-variant-numeric:tabular-nums">00:00</p>
+  </div>
  <div class="c-bar">
   <button class="cb" id="gc-spk" type="button"><i></i><span>Voice</span></button>
   <button class="cb" id="gc-mute" type="button"><i></i><span>Mute</span></button>
@@ -1536,6 +1525,7 @@ const CFG = {
   SUPABASE_URL: "https://pqtcwnyeowcycvkmmjow.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_-rhFaqBNexDaBaFQguMRrA_x8_1O-bi",
   API_URL: "https://garoai.duckdns.org",
+  CALL_WS_URL: "",         // Call Garo audio backend, e.g. "wss://garoai.duckdns.org/v1/call". Empty = use the built-in browser voice pipeline (works today). See GARO-CALL-BACKEND.md
   REQUIRE_VERIFY: true,    // true: new accounts get in at once, then must confirm their email with an emailed code before using the app. false: they only see a Not now button.
   GOOGLE: false,           // set true after enabling Google in Supabase -> Authentication -> Providers
   ADMIN_URL: "https://garoai-admin.duckdns.org",
@@ -1620,6 +1610,13 @@ $('f-up').onsubmit = async e => { e.preventDefault(); say('msg-up','');
   busyBtn(e.target,true);
   const {data:su,error}=await sb.auth.signUp({email,password:p,options:{emailRedirectTo:redirect,data:{full_name:name.slice(0,60),country:$('up-country').value,dob,phone:pn.phone}}});
   busyBtn(e.target,false);
+  if(error&&/rate limit|over_email_send_rate_limit|error sending|smtp|unexpected_failure/i.test(String(error.message)+String(error.code))){
+    /* The email service is busy: create the account without any email (Edge Function "register"), sign in, and verify afterwards. */
+    try{ busyBtn(e.target,true); const fr=await sb.functions.invoke('register',{body:{email,password:p,data:{full_name:name.slice(0,60),country:$('up-country').value,dob,phone:pn.phone}}});
+      if(!fr.error&&fr.data&&fr.data.ok){ const {data:si,error:se}=await sb.auth.signInWithPassword({email,password:p}); busyBtn(e.target,false);
+        if(!se&&si&&si.session){ e.target.reset(); CP_UP.set('NG'); updateMeter(''); try{ verifyGate(true); }catch{} return; }
+        return say('msg-up','Your account was created. Sign in with your email and password.','ok'); }
+      busyBtn(e.target,false); let m=''; try{ m=(fr.error&&fr.error.context&&await fr.error.context.json()).error||''; }catch{} if(m) return say('msg-up',m,'err'); }catch{ busyBtn(e.target,false); } }
   if(error){ say('msg-up',friendly(error),'err'); if(/error sending|smtp|unexpected_failure/i.test(String(error.message)+String(error.code))) resendBox('msg-up',email,'signup'); return; }
   // Supabase hides whether an email is already registered: an empty identities list means it is.
   if(su&&su.user&&Array.isArray(su.user.identities)&&su.user.identities.length===0) return say('msg-up','That email already has an account. Sign in, or use "Forgot password". No new email was sent.','err');
@@ -3503,10 +3500,14 @@ const STYLE_DESC={concise:'Short replies: straight to the point, a few sentences
    A simple question, a greeting or a picture description gets a natural, direct answer, even if the person chose Detailed. */
 const DEEP_Q=/\b(explain|how (do|does|to|can|would|should)|why|teach|guide|tutorial|step[- ]by[- ]step|walk me through|difference between|compare|pros and cons|in detail|detailed|full guide|complete guide|learn|understand|deep dive)\b/i;
 const NOTEMPLATE=' Never use a fixed template. Do not add sections such as "Worked Example", "Edge Cases", "Summary" or "Next Steps" unless the question truly needs them. Do not open with "Okay" or "Sure" and do not repeat the person\'s name in every reply.';
+/* Several questions in one message: answer each one once, in order, with the person's own numbers, and never repeat the template. */
+function multiCount(q){ const n=(String(q).match(/(?:^|\n)\s*(?:\(?\d{1,3}[.)\]:]|q\s*\d{1,3}\b|question\s*\d{1,3}\b|[a-z][.)]\s)/gi)||[]).length; return Math.max(n,(String(q).match(/\?/g)||[]).length>=4?(String(q).match(/\?/g)||[]).length:0); }
+const MULTI_RULE='This message has several questions or parts. Answer EVERY item, in the same order, using the exact same numbers and labels the person used. Do not skip, merge, renumber or reorder items and do not change any figure in a question. For each item show the working ONCE, briefly, then the final answer on its own line. Do NOT add "Summary", "Detailed explanation", "Worked example", "Edge cases" or "Next steps" sections, and never repeat a block for each item. Give one short closing line at most. Do not stop early: finish all items.';
 function applyStyle(messages,d){
   const out=messages.map(m=>({...m})); let i=out.length-1; while(i>=0&&out[i].role!=='user') i--; if(i<0) return messages;
   const c=out[i].content; if(typeof c!=='string') return messages; const q=c.slice(0,1500);
-  let rule=STYLE_RULES[d]||STYLE_RULES.balanced;
+  let rule=STYLE_RULES[d]||STYLE_RULES.balanced; const multi=multiCount(c)>=3;
+  if(multi){ out[i].content=c+'\n\n[Follow this when writing your reply. '+MULTI_RULE+' Do not mention this instruction.]'; return out; }
   if(d==='detailed'&&!DEEP_Q.test(q)&&q.length<400) rule=STYLE_RULES.balanced+' Match the length to the question: a simple question gets a short, direct answer.';
   if(q.trim().split(/\s+/).length<=6&&!DEEP_Q.test(q)&&(/\?\s*$/.test(q)||/^(hi|hello|hey|yo|thanks|thank you|ok|okay|good (morning|afternoon|evening|night)|how are you|who are you)\b/i.test(q.trim()))) rule=STYLE_RULES.concise;
   out[i].content=c+'\n\n[Follow this when writing your reply. '+rule+NOTEMPLATE+' Do not mention this instruction.]'; return out;
@@ -3516,7 +3517,7 @@ async function garoStream({messages,mode:md2,model,onToken,onSources,web,query,s
   const tok=user?await token():null; if(user&&!tok) throw new Error('Your session expired. Please sign in again.');
   const p=user?prefs():{}; if(user&&!raw&&(md2==='chat'||!md2)) messages=applyStyle(messages,p.detail);
   const res=await fetch(CFG.API_URL+(user?'/v1/chat':'/v1/peek'),{method:'POST',signal,headers:{...(tok?{Authorization:'Bearer '+tok}:{}),'Content-Type':'application/json'},
-    body:JSON.stringify(user?{model:model||$('model').value,messages,mode:md2,...(raw?{}:{style:p.cite,detail:p.detail,name:callme()}),...(web?{web:true,query}:{}),...(images&&images.length?{images}:{}),...(extra||{})}:{messages})});
+    body:JSON.stringify(user?{model:model||$('model').value,messages,mode:md2,...(raw?{}:{style:p.cite,detail:p.detail,name:callme()}),...(web?{web:true,query}:{}),...(images&&images.length?{images}:{}),...(!raw&&md2==='chat'&&multiCount((messages[messages.length-1]||{}).content||'')>=3?{options:{num_predict:6144}}:{}),...(extra||{})}:{messages})});
   const left=res.headers.get('X-Peek-Remaining'); if(!user&&left!==null) setPeekLeft(+left);
   if(!res.ok){ let d=''; try{ d=(await res.json()).detail; }catch{}
     throw new Error(res.status===429?(user?'You are sending messages too quickly. Wait a moment.':'You have used your free Sneak Peek messages for now. Create a free account to keep chatting.'):res.status===401?'Your session expired. Please sign in again.':(d||'Server error '+res.status)); }
@@ -4332,9 +4333,12 @@ let vgLeft=0, vgT=null;
 function vgPaint(){ const b=$('vg-send'); b.disabled=vgLeft>0; b.textContent=vgLeft>0?'Send again in '+vgLeft+'s':'Send me a code'; }
 function vgCool(){ vgLeft=60; vgPaint(); clearInterval(vgT); vgT=setInterval(()=>{ vgLeft--; vgPaint(); if(vgLeft<=0) clearInterval(vgT); },1000); }
 async function vgSend(){ if(!user||vgLeft>0) return; $('vg-send').disabled=true; $('vg-send').textContent='Sending…';
+  /* Sends an emailed CODE (the {{ .Token }} in the Supabase email template). No emailRedirectTo: nothing here depends on a link. */
   const {error}=await sb.auth.signInWithOtp({email:user.email,options:{shouldCreateUser:false}});
-  if(error){ say('vg-msg',friendly(error),'err'); vgLeft=0; vgPaint(); if(/rate|too many/i.test(error.message+(error.code||''))) vgCool(); return; }
-  say('vg-msg','Code sent to '+user.email+'. It can take a few minutes.','ok'); vgCool(); }
+  if(error){ const em=String(error.message||'')+(error.code||'');
+    say('vg-msg',/error sending|smtp|unexpected_failure|535|550/i.test(em)?'We could not send the email right now. Please try again in a few minutes.':friendly(error),'err');
+    vgLeft=0; vgPaint(); if(/rate|too many/i.test(em)) vgCool(); return; }
+  say('vg-msg','Code sent to '+user.email+'. It can take a few minutes. Check Spam or Promotions too.','ok'); vgCool(); }
 async function verifyGate(autoSend){
   if(!user){ $('vgate').hidden=true; return; }
   try{ const {data}=await sb.auth.getUser(); if(data&&data.user) user=data.user; }catch{}
@@ -4345,12 +4349,24 @@ async function verifyGate(autoSend){
 $('vg-send').onclick=vgSend;
 $('vg-skip').onclick=()=>{ $('vgate').hidden=true; };
 $('vg-out').onclick=()=>{ $('vgate').hidden=true; logoutLog().finally(()=>sb.auth.signOut()); };
-$('vg-ok').onclick=async()=>{ const t=$('vg-code').value.replace(/\s/g,''); if(t.length<6) return say('vg-msg','Enter the code from your email.','err');
-  $('vg-ok').disabled=true; const {error}=await sb.auth.verifyOtp({email:user.email,token:t,type:'email'});
-  if(error){ $('vg-ok').disabled=false; return say('vg-msg',/expired|invalid/i.test(error.message)?'That code is wrong or has expired. Tap "Send me a code" for a new one.':friendly(error),'err'); }
+$('vg-ok').onclick=async()=>{
+  const t=$('vg-code').value.replace(/\D/g,'');
+  if(t.length<6) return say('vg-msg','Enter the code from your email.','err');
+  if(!user||!user.email) return say('vg-msg','Please sign in again.','err');
+  $('vg-ok').disabled=true; say('vg-msg','Checking…');
+  /* verifyOtp checks the code the person typed. type 'email' is what signInWithOtp issues; 'signup' and 'magiclink'
+     are tried only if Supabase answers with a code that does not match that type (older unconfirmed accounts). */
+  let error=null;
+  for(const type of ['email','signup','magiclink']){
+    const r=await sb.auth.verifyOtp({email:user.email,token:t,type}); error=r.error;
+    if(!error) break;
+    if(!/invalid|expired|not found|otp|token/i.test(String(error.message||'')+String(error.code||''))) break;
+  }
+  if(error){ $('vg-ok').disabled=false; return say('vg-msg',/expired|invalid|otp|token/i.test(String(error.message||'')+String(error.code||''))?'That code is wrong or has expired. Tap "Send me a code" for a new one.':friendly(error),'err'); }
   try{ await sb.auth.updateUser({data:{ev:true}}); }catch{}
   try{ const {data}=await sb.auth.getUser(); if(data&&data.user) user=data.user; }catch{}
-  $('vg-ok').disabled=false; $('vgate').hidden=true; toast('Email verified. Welcome to Garo!'); };
+  $('vg-ok').disabled=false; $('vg-code').value=''; $('vgate').hidden=true; toast('Email verified. Welcome to Garo!'); };
+$('vg-code').addEventListener('input',()=>{ const c=$('vg-code'), d=c.value.replace(/\D/g,'').slice(0,8); if(c.value!==d) c.value=d; });
 $('vg-code').addEventListener('keydown',e=>{ if(e.key==='Enter') $('vg-ok').click(); });
 
 function afterLogin(){
@@ -6312,6 +6328,64 @@ const CALLS=(()=>{
    You speak, the browser turns your voice into text (you never see it sent), Garo answers, and the browser reads the answer aloud. Then it listens again.
    The microphone is paused while Garo talks (no echo). Tap "Tap to interrupt" to cut in, or "Tap to talk" if the microphone ever needs a nudge.
    ===================================================================== */
+/* =====================================================================
+   Call Garo audio transport (WebSocket). Used only when CFG.CALL_WS_URL is set; otherwise Call Garo uses the built-in browser voice pipeline.
+   Wire format (documented in GARO-CALL-BACKEND.md):
+     client -> server  text : {type:"start",token,name,sample_rate:16000} {type:"mute",muted} {type:"interrupt"} {type:"end"}
+     client -> server  binary: PCM16 mono little-endian, 16000 Hz, ~32 ms frames (microphone)
+     server -> client  text : {type:"ready",out_rate:24000} {type:"state",state:"listening|thinking|speaking"} {type:"audio_end"} {type:"error",message} {type:"bye"}
+     server -> client  binary: PCM16 mono little-endian at out_rate (Garo's voice)
+   ===================================================================== */
+const GaroCallWS=(()=>{
+  function create(o){
+    const T={ws:null,stream:null,track:null,ctx:null,node:null,src:null,sink:null,outRate:24000,playAt:0,srcs:new Set(),playing:false,muted:false,closed:false,loud:0,ready:false,tmo:null,aud:null};
+    const emit=(k,a)=>{ try{ o[k]&&o[k](a); }catch{} };
+    const send=j=>{ try{ if(T.ws&&T.ws.readyState===1) T.ws.send(JSON.stringify(j)); }catch{} };
+    function setPlaying(v){ if(T.playing!==v){ T.playing=v; emit('onplaying',v); } }
+    function flush(){ for(const s of T.srcs){ try{ s.onended=null; s.stop(); }catch{} } T.srcs.clear(); T.playAt=0; setPlaying(false); }
+    function play(buf){   // PCM16 -> speaker, scheduled back to back so there are no gaps
+      if(!T.ctx||T.closed) return; const n=buf.byteLength>>1; if(!n) return; const i16=new Int16Array(buf.slice(0,n*2)), f=new Float32Array(n); for(let i=0;i<n;i++) f[i]=i16[i]/32768;
+      const ab=T.ctx.createBuffer(1,n,T.outRate); ab.copyToChannel(f,0); const s=T.ctx.createBufferSource(); s.buffer=ab; s.connect(T.ctx.destination);
+      const t=Math.max(T.ctx.currentTime+0.03,T.playAt); s.start(t); T.playAt=t+ab.duration; T.srcs.add(s); setPlaying(true);
+      s.onended=()=>{ T.srcs.delete(s); if(!T.srcs.size) setPlaying(false); };
+    }
+    function down(f32,inRate){ if(inRate===16000) return f32; const r=inRate/16000, n=Math.floor(f32.length/r), out=new Float32Array(n); for(let i=0;i<n;i++) out[i]=f32[Math.floor(i*r)]; return out; }
+    function mic(f32,inRate){
+      if(T.closed||!T.ready) return; let sum=0; for(let i=0;i<f32.length;i++) sum+=f32[i]*f32[i]; const rms=Math.sqrt(sum/f32.length);
+      if(T.playing&&!T.muted){ T.loud=rms>0.06?T.loud+1:0; if(T.loud>=5){ T.loud=0; api.interrupt(); } } else T.loud=0;   // barge-in: the person talks over Garo
+      if(T.muted) return; const d=down(f32,inRate), i16=new Int16Array(d.length); for(let i=0;i<d.length;i++){ const v=Math.max(-1,Math.min(1,d[i])); i16[i]=v<0?v*32768:v*32767; }
+      try{ if(T.ws&&T.ws.readyState===1&&T.ws.bufferedAmount<512*1024) T.ws.send(i16.buffer); }catch{}
+    }
+    const api={
+      async start(){
+        try{ T.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}); }catch(e){ return emit('onerror',e&&e.name==='NotFoundError'?'No microphone was found on this device.':'Garo needs permission to use your microphone.'); }
+        T.track=T.stream.getAudioTracks()[0]; const AC=window.AudioContext||window.webkitAudioContext; T.ctx=new AC(); try{ await T.ctx.resume(); }catch{}
+        T.src=T.ctx.createMediaStreamSource(T.stream); const sp=T.ctx.createScriptProcessor(1024,1,1); sp.onaudioprocess=e=>mic(e.inputBuffer.getChannelData(0),T.ctx.sampleRate); T.node=sp;
+        T.sink=T.ctx.createGain(); T.sink.gain.value=0; T.src.connect(sp); sp.connect(T.sink); T.sink.connect(T.ctx.destination);   // the processor must be connected to run; the gain of 0 keeps your own voice silent
+        let ws; try{ ws=new WebSocket(o.url); }catch{ return emit('onerror','Could not open the call connection.'); } ws.binaryType='arraybuffer'; T.ws=ws;
+        T.tmo=setTimeout(()=>{ if(!T.ready){ emit('onerror','Garo did not answer the call.'); } },o.connectTimeout||8000);
+        ws.onopen=()=>send({type:'start',token:o.token,name:o.name||'',sample_rate:16000});
+        ws.onmessage=ev=>{ if(typeof ev.data!=='string'){ if(T.ready) play(ev.data); return; } let j; try{ j=JSON.parse(ev.data); }catch{ return; }
+          if(j.type==='ready'){ T.ready=true; clearTimeout(T.tmo); if(j.out_rate>=8000&&j.out_rate<=48000) T.outRate=j.out_rate; emit('onready'); }
+          else if(j.type==='state') emit('onstate',j.state); else if(j.type==='audio_end'){ /* playback drains by itself */ }
+          else if(j.type==='error') emit('onerror',j.message||'The call had a problem.'); else if(j.type==='bye') emit('onbye'); };
+        ws.onerror=()=>{ if(!T.closed&&!T.ready) emit('onerror','Could not connect to Garo.'); };
+        ws.onclose=()=>{ if(!T.closed) emit('onclose',T.ready); };
+      },
+      setMuted(m){ T.muted=!!m; if(T.track) T.track.enabled=!m; send({type:'mute',muted:!!m}); },
+      interrupt(){ flush(); send({type:'interrupt'}); emit('oninterrupt'); },
+      get playing(){ return T.playing; },
+      close(){ if(T.closed) return; T.closed=true; clearTimeout(T.tmo); send({type:'end'}); flush();
+        try{ T.ws&&(T.ws.onmessage=T.ws.onclose=T.ws.onerror=null); T.ws&&T.ws.close(); }catch{}
+        try{ T.node&&(T.node.onaudioprocess=null,T.node.disconnect()); T.src&&T.src.disconnect(); T.sink&&T.sink.disconnect(); }catch{}
+        try{ T.stream&&T.stream.getTracks().forEach(t=>t.stop()); }catch{}
+        try{ T.ctx&&T.ctx.close(); }catch{} T.ws=T.stream=T.track=T.ctx=T.node=T.src=T.sink=null; }
+    };
+    return api;
+  }
+  return {create};
+})();
+
 const GCALL=(()=>{
   const $g=id=>document.getElementById(id);
   const GREET=[
@@ -6343,13 +6417,11 @@ const GCALL=(()=>{
   const END='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.99.99 0 0 1-.29-.7c0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.3 11.3 0 0 0-2.67-1.85.99.99 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg>';
   const PHONE='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
   function ui(st,status){
-    S.st=st; const r=$g('gcall'); r.dataset.state=st; if(status!==undefined) $g('gc-status').textContent=status;
-    $g('gc-int').hidden=!(st==='speaking'||st==='thinking'); $g('gc-int').textContent=st==='thinking'?'Tap to cancel':'Tap to interrupt';
+    S.st=st; const r=$g('gcall'); r.dataset.state=st; $g('gc-status').textContent=st==='connecting'?'Calling…':st==='ended'?'Call ended':st==='idle'?'':(S.muted?'Muted':'Connected');   // audio-only: no words on screen except the call status
     const mb=$g('gc-mute'); mb.classList.toggle('alt',S.muted); mb.querySelector('span').textContent=S.muted?'Unmute':'Mute'; mb.querySelector('i').innerHTML=S.muted?MIC_OFF:MIC;
-    showTap();
   }
-  function showTap(){ const t=$g('gc-tap'); if(t) t.hidden=!(S.on&&S.st==='listening'&&!S.muted&&(S.stuck>=2||!S.recOn&&Date.now()-S.listenAt>3500)); }
-  function caption(who,text){ const c=$g('gc-cap'); c.textContent=text||''; c.dataset.who=who||''; }
+  function showTap(){ const t=$g('gc-tap'); if(!t) return; t.hidden=!(S.on&&S.st==='listening'&&!S.muted&&(S.stuck>=2||!S.recOn&&Date.now()-S.listenAt>3500)); }
+  function caption(){ /* audio-only call: nothing is written on screen */ }
   function tick(){ const s=Math.round((Date.now()-S.t0)/1000); $g('gc-time').textContent=fmt(s); }
 
   /* ----- open and close ----- */
@@ -6367,13 +6439,27 @@ const GCALL=(()=>{
     $g('gcall').hidden=false; document.documentElement.classList.add('in-call'); $g('gc-time').textContent='00:00'; clearInterval(S.timer); S.timer=setInterval(tick,1000); clearInterval(S.watch); S.watch=setInterval(watchdog,1000);
     caption('',''); ui('connecting','Calling Garo…'); ring();
     try{ if('wakeLock' in navigator) navigator.wakeLock.request('screen').then(w=>{ S.wake=w; }).catch(()=>{}); }catch{}
-    const tok=S.tok; setTimeout(()=>{ if(!S.on||S.tok!==tok) return;
-      const full=(typeof meta==='function'&&meta().full_name)||''; const name=String(full||callme()||'').trim();   // the exact name on the account
-      const g=GREET[Math.floor(Math.random()*GREET.length)](name?' '+name:''); S.hist.push({role:'assistant',content:g}); speak([g],tok,()=>listen()); },1300);
+    const tok=S.tok; S.ws=null; S.mode=CFG.CALL_WS_URL?'ws':'browser';
+    if(S.mode==='ws') startWS(tok); else startBrowser(tok);
+  }
+  function acctName(){ const full=(typeof meta==='function'&&meta().full_name)||''; return String(full||callme()||'').trim(); }   // the exact name on the account
+  function startBrowser(tok){ setTimeout(()=>{ if(!S.on||S.tok!==tok) return; S.mode='browser'; const name=acctName();
+      const g=GREET[Math.floor(Math.random()*GREET.length)](name?' '+name:''); S.hist.push({role:'assistant',content:g}); speak([g],tok,()=>listen()); },1300); }
+  /* backend audio mode: the microphone streams to CFG.CALL_WS_URL and Garo's voice streams back (see GaroCallWS). If the backend cannot be reached, the call quietly uses the browser voice pipeline instead. */
+  async function startWS(tok){
+    let jwt=null; try{ jwt=await token(); }catch{}
+    const fallback=why=>{ if(!S.on||S.tok!==tok) return; try{ S.ws&&S.ws.close(); }catch{} S.ws=null; if(S.wsReady){ toast(why||'The call was disconnected.'); end('Call ended'); } else { S.mode='browser'; startBrowser(tok); } };
+    S.wsReady=false;
+    const T=GaroCallWS.create({url:CFG.CALL_WS_URL,token:jwt,name:acctName(),
+      onready(){ if(S.tok!==tok||!S.on) return; S.wsReady=true; ui('listening'); },
+      onstate(st){ if(S.tok!==tok||!S.on) return; ui(st==='speaking'||st==='thinking'?st:'listening'); },
+      onplaying(v){ if(S.tok!==tok||!S.on||!S.wsReady) return; if(v) ui('speaking'); },
+      onerror(m){ fallback(m); }, onclose(){ fallback('The call was disconnected.'); }, onbye(){ if(S.tok===tok) end('Call ended'); } });
+    S.ws=T; T.start();
   }
   let rg=null; function ring(){ try{ const A=window.AudioContext||window.webkitAudioContext; rg=rg||new A(); if(rg.state==='suspended') rg.resume(); const t=rg.currentTime, g=rg.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.03,t+.05); g.gain.setValueAtTime(.03,t+.55); g.gain.linearRampToValueAtTime(0,t+.65); g.connect(rg.destination); const o=rg.createOscillator(); o.frequency.value=440; o.connect(g); o.start(t); o.stop(t+.7); }catch{} }
   function end(msg){
-    if(!S.on) return; S.on=false; S.tok++; clearInterval(S.timer); clearInterval(S.watch); clearTimeout(S.restart); clearTimeout(S.endT); clearTimeout(S.promptT); S.hear=false; stopRec(); try{ speechSynthesis.cancel(); }catch{} if(S.ctl){ try{ S.ctl.abort(); }catch{} S.ctl=null; }
+    if(!S.on) return; S.on=false; S.tok++; if(S.ws){ try{ S.ws.close(); }catch{} S.ws=null; } S.wsReady=false; clearInterval(S.timer); clearInterval(S.watch); clearTimeout(S.restart); clearTimeout(S.endT); clearTimeout(S.promptT); S.hear=false; stopRec(); try{ speechSynthesis.cancel(); }catch{} if(S.ctl){ try{ S.ctl.abort(); }catch{} S.ctl=null; }
     try{ S.wake&&S.wake.release&&S.wake.release(); }catch{} S.wake=null; S.q=[];
     const ho=S.handoff; S.handoff=''; if(ho){ setTimeout(()=>{ try{ window.newChat(); document.getElementById('in').value=ho; window.send(); toast('Opened your request in a new chat.'); }catch(e){ console.warn('handoff',e); } },900); }
     ui('ended',msg||'Call ended'); setTimeout(()=>{ if(!S.on){ $g('gcall').hidden=true; document.documentElement.classList.remove('in-call'); ui('idle',''); caption('',''); } },700);
@@ -6474,11 +6560,11 @@ const GCALL=(()=>{
 
   /* ----- buttons ----- */
   function interrupt(){
-    if(!S.on) return; S.tok++; if(S.ctl){ try{ S.ctl.abort(); }catch{} S.ctl=null; } S.q=[]; S.fin=true; S.drain=null; try{ speechSynthesis.cancel(); }catch{} S.busy=false; caption('',''); listen();
+    if(!S.on) return; if(S.mode==='ws'&&S.ws){ S.ws.interrupt(); ui('listening'); return; } S.tok++; if(S.ctl){ try{ S.ctl.abort(); }catch{} S.ctl=null; } S.q=[]; S.fin=true; S.drain=null; try{ speechSynthesis.cancel(); }catch{} S.busy=false; caption('',''); listen();
   }
   function tapTalk(){ if(!S.on) return; stopRec(); S.stuck=0; S.fails=0; S.muted=false; S.busy=false; listen(); }
   function mute(){
-    if(!S.on) return; S.muted=!S.muted;
+    if(!S.on) return; S.muted=!S.muted; if(S.mode==='ws'&&S.ws){ S.ws.setMuted(S.muted); ui(S.st); return; }
     const busyTxt=S.st==='speaking'?'Speaking…':S.st==='thinking'?'Thinking…':null;
     if(S.muted){ S.hear=false; stopRec(); clearTimeout(S.restart); clearTimeout(S.promptT); ui(S.st,busyTxt||'Muted · tap Unmute to talk'); }
     else { ui(S.st,busyTxt||'Listening…'); if(!S.busy) listen(); }
@@ -6493,7 +6579,7 @@ const GCALL=(()=>{
   }
   function wire(){
     const on=(id,fn)=>{ const b=$g(id); if(b) b.onclick=fn; };
-    on('garo-call',open); on('gc-end',()=>end('Call ended')); on('gc-mute',mute); on('gc-spk',voiceMenu); on('gc-int',interrupt); on('gc-tap',tapTalk); const tf=$g('gc-typef'); if(tf) tf.onsubmit=e=>{ e.preventDefault(); const inp=$g('gc-type'), t=inp.value.trim(); if(!t||!S.on) return; inp.value=''; if(S.busy){ S.tok++; if(S.ctl){ try{ S.ctl.abort(); }catch{} S.ctl=null; } S.q=[]; S.fin=true; S.drain=null; try{ speechSynthesis.cancel(); }catch{} } S.hear=false; stopRec(); clearTimeout(S.promptT); S.busy=false; send(t); };
+    on('garo-call',open); on('gc-end',()=>end('Call ended')); on('gc-mute',mute); on('gc-spk',voiceMenu); const orb=$g('gc-orb'); if(orb){ const tap=()=>{ if(!S.on) return; if(S.mode==='ws'||S.st==='speaking'||S.st==='thinking') interrupt(); else tapTalk(); }; orb.onclick=tap; orb.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tap(); } }; }
     const i=(id,svg)=>{ const b=$g(id); if(b&&b.querySelector('i')) b.querySelector('i').innerHTML=svg; };
     i('gc-spk',SPK); i('gc-mute',MIC); i('gc-end',END); const gb=$g('garo-call'); if(gb) gb.innerHTML=PHONE;
     const av=$g('gc-av'); if(av&&typeof GARO_FULL==='string') av.style.backgroundImage='url("'+GARO_FULL+'")';
