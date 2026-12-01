@@ -1526,6 +1526,7 @@ const CFG = {
   SUPABASE_ANON_KEY: "sb_publishable_-rhFaqBNexDaBaFQguMRrA_x8_1O-bi",
   API_URL: "https://garoai.duckdns.org",
   CALL_WS_URL: "",         // Call Garo audio backend, e.g. "wss://garoai.duckdns.org/v1/call". Empty = use the built-in browser voice pipeline (works today). See GARO-CALL-BACKEND.md
+  VERIFY_EMAIL: false,     // false: people register and go straight into the app, with no email code screen. true: bring the emailed-code screen back.
   REQUIRE_VERIFY: true,    // true: new accounts get in at once, then must confirm their email with an emailed code before using the app. false: they only see a Not now button.
   GOOGLE: false,           // set true after enabling Google in Supabase -> Authentication -> Providers
   ADMIN_URL: "https://garoai-admin.duckdns.org",
@@ -1614,15 +1615,21 @@ $('f-up').onsubmit = async e => { e.preventDefault(); say('msg-up','');
     /* The email service is busy: create the account without any email (Edge Function "register"), sign in, and verify afterwards. */
     try{ busyBtn(e.target,true); const fr=await sb.functions.invoke('register',{body:{email,password:p,data:{full_name:name.slice(0,60),country:$('up-country').value,dob,phone:pn.phone}}});
       if(!fr.error&&fr.data&&fr.data.ok){ const {data:si,error:se}=await sb.auth.signInWithPassword({email,password:p}); busyBtn(e.target,false);
-        if(!se&&si&&si.session){ e.target.reset(); CP_UP.set('NG'); updateMeter(''); try{ verifyGate(true); }catch{} return; }
+        if(!se&&si&&si.session){ e.target.reset(); CP_UP.set('NG'); updateMeter(''); try{ verifyGate(CFG.VERIFY_EMAIL===true); }catch{} return; }
         return say('msg-up','Your account was created. Sign in with your email and password.','ok'); }
       busyBtn(e.target,false); let m=''; try{ m=(fr.error&&fr.error.context&&await fr.error.context.json()).error||''; }catch{} if(m) return say('msg-up',m,'err'); }catch{ busyBtn(e.target,false); } }
   if(error){ say('msg-up',friendly(error),'err'); if(/error sending|smtp|unexpected_failure/i.test(String(error.message)+String(error.code))) resendBox('msg-up',email,'signup'); return; }
   // Supabase hides whether an email is already registered: an empty identities list means it is.
   if(su&&su.user&&Array.isArray(su.user.identities)&&su.user.identities.length===0) return say('msg-up','That email already has an account. Sign in, or use "Forgot password". No new email was sent.','err');
   if(su&&su.session){ e.target.reset();   // email confirmation is switched off: signed in straight away, verify afterwards
-    try{ await sb.auth.updateUser({data:{nv:true}}); }catch{}
-    verifyGate(true); return; }
+    if(CFG.VERIFY_EMAIL===true){ try{ await sb.auth.updateUser({data:{nv:true}}); }catch{} verifyGate(true); }
+    CP_UP.set('NG'); updateMeter(''); return; }
+  /* Confirm email is still ON in Supabase, so no session came back. Create the account through the "register" function
+     (no email needed) and sign in right away, so nobody is left waiting on an inbox. */
+  try{ busyBtn(e.target,true); const fr2=await sb.functions.invoke('register',{body:{email,password:p,data:{full_name:name.slice(0,60),country:$('up-country').value,dob,phone:pn.phone}}});
+    if(!fr2.error&&fr2.data&&fr2.data.ok){ const {data:si2,error:se2}=await sb.auth.signInWithPassword({email,password:p}); busyBtn(e.target,false);
+      if(!se2&&si2&&si2.session){ e.target.reset(); CP_UP.set('NG'); updateMeter(''); return; } }
+    busyBtn(e.target,false); }catch{ busyBtn(e.target,false); }
   e.target.reset(); CP_UP.set('NG'); updateMeter(''); say('msg-up','Account created. We emailed a verification link to '+email+'. Open it, then sign in. Nothing in your inbox after a few minutes? Check Spam, then tap Resend.','ok'); resendBox('msg-up',email,'signup'); };
 
 $('f-forgot').onsubmit = async e => { e.preventDefault(); busyBtn(e.target,true);
@@ -4328,7 +4335,7 @@ $('onb-next').onclick=obNext; $('onb-back').onclick=()=>{ if(obStep>0){ obStep--
 $('onb-skip').onclick=async()=>{ $('onb').hidden=true; await sb.auth.updateUser({data:{onboarded:true}}).then(r=>{ if(r.data&&r.data.user) user=r.data.user; }); const d=obDone; obDone=null; if(d) d(); };
 
 /* ---------- verify email AFTER signing in (6-digit code). Registration itself sends no email, so it can never hit Supabase's email limit. ---------- */
-const needsVerify=()=>{ const m=(user&&user.user_metadata)||{}; return !!(user&&m.nv===true&&m.ev!==true); };
+const needsVerify=()=>{ if(CFG.VERIFY_EMAIL!==true) return false; const m=(user&&user.user_metadata)||{}; return !!(user&&m.nv===true&&m.ev!==true); };
 let vgLeft=0, vgT=null;
 function vgPaint(){ const b=$('vg-send'); b.disabled=vgLeft>0; b.textContent=vgLeft>0?'Send again in '+vgLeft+'s':'Send me a code'; }
 function vgCool(){ vgLeft=60; vgPaint(); clearInterval(vgT); vgT=setInterval(()=>{ vgLeft--; vgPaint(); if(vgLeft<=0) clearInterval(vgT); },1000); }
