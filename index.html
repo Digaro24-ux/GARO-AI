@@ -29,7 +29,7 @@
 <meta property="og:description" content="Meet Garo, a free private AI assistant. Chat, research with your own documents, build projects, and team up in groups.">
 <meta property="og:image" content="https://digaro24-ux.github.io/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Garo, the GARO AI robot assistant">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://digaro24-ux.github.io/og-image.png">
-<meta name="theme-color" content="#020617">
+<meta name="theme-color" content="#020617"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="format-detection" content="telephone=no">
 <meta name="description" content="Meet Garo, a free private AI assistant. Chat, research with your own documents and citations, build projects, and team up in groups.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -61,7 +61,7 @@ input[type=email],input[type=password],input[type=text]{width:100%;padding:11px 
 #msg{min-height:1.4em;font-size:.9rem;margin:14px 0 0}#msg.err{color:var(--bad)}#msg.ok{color:var(--ok)}
 .hint{font-size:.8rem;color:var(--muted);margin:4px 0 0}
 /* app */
-.app{display:grid;grid-template-columns:270px 1fr;height:100dvh}
+.app{display:grid;grid-template-columns:270px 1fr;height:100vh;height:-webkit-fill-available;height:100dvh}
 .side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
 .side header{padding:14px;display:flex;align-items:center;justify-content:space-between}
 .brand{font:700 1.05rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em}
@@ -136,7 +136,7 @@ html{scroll-behavior:smooth}
 #site a{color:inherit}
 #site :focus-visible{outline:3px solid var(--amb);outline-offset:3px}
 #site nav,#site main,#site footer{position:relative;z-index:1}
-#site nav{position:sticky;top:0;z-index:10;background:#020617cc;backdrop-filter:blur(10px);border-bottom:1px solid #1e293bcc;padding:10px 20px}
+#site nav{position:sticky;top:0;z-index:10;background:#020617cc;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #1e293bcc;padding:10px 20px}
 #site .nav{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #site .lbrand{display:flex;align-items:center;gap:10px;text-decoration:none}
 #site .mark{width:36px;height:36px;border:1px solid #38bdf880;border-radius:6px;background:var(--s9);display:grid;place-items:center;color:var(--sky);box-shadow:0 0 15px #38bdf840;position:relative}
@@ -891,12 +891,28 @@ html.in-call body{overflow:hidden}
 .ide-f.fresh{animation:idefresh 2.6s ease 1;box-shadow:inset 2px 0 0 var(--ide-acc)}.ide-f .nw{font-size:.62rem;font-weight:700;color:#06231a;background:var(--ide-acc);border-radius:6px;padding:1px 5px}
 @keyframes idefresh{0%,60%{background:color-mix(in srgb,var(--ide-acc) 30%,transparent)}100%{background:none}}
 @media (prefers-reduced-motion:reduce){.ide-f.fresh{animation:none}}
+
+/* ---- iPhone / Safari ---- */
+@supports (-webkit-touch-callout:none){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea{font-size:max(16px,1em)!important}   /* below 16px Safari zooms the page when you tap a field */
+  button,.btn,a,[role=button]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  input,textarea{-webkit-appearance:none;appearance:none;border-radius:inherit}
+  input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
+  input[type=date],input[type=time]{min-height:2.7em;-webkit-appearance:none;appearance:none}
+  input[type=date]::-webkit-date-and-time-value{text-align:left}
+  .auth,.sheet,.ide-ed,#sbx{-webkit-overflow-scrolling:touch}
+  .box,.gbox{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+  .auth{padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+}
+.toast{max-width:min(88vw,360px);width:max-content;font-size:.8rem;line-height:1.3;padding:7px 13px;border-radius:999px;opacity:.94}
+@media (max-width:760px){.toast{top:auto;right:auto;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 76px);font-size:.76rem;padding:6px 12px;text-align:center}}
 </style>
 <style id="gs-css">
 .sicon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}
 .sicon:hover,.sicon:focus-visible{background:var(--panel);color:var(--ink)}.sicon[hidden]{display:none}
 html.gs-lock{overflow:hidden}
-.gs-ov{position:fixed;inset:0;z-index:10000;background:rgba(2,6,23,.55);display:flex;justify-content:center;align-items:flex-start;padding:10vh 12px 12px;backdrop-filter:blur(2px)}
+.gs-ov{position:fixed;inset:0;z-index:10000;background:rgba(2,6,23,.55);display:flex;justify-content:center;align-items:flex-start;padding:10vh 12px 12px;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .gs-ov[hidden]{display:none}
 .gs-panel{width:min(660px,100%);max-height:78vh;display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.35);overflow:hidden}
 .gs-bar{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
@@ -922,7 +938,7 @@ html.gs-lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.gs-flash{animation:none;outline:2px solid var(--sky);outline-offset:3px}}
 </style>
 <style>
-#bparty{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,6,20,.78);backdrop-filter:blur(4px)}
+#bparty{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,6,20,.78);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 #bparty[hidden]{display:none}
 #bp-cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:71}
 .bp-card{position:relative;z-index:72;width:100%;max-width:420px;max-height:96vh;overflow:auto;border-radius:24px;padding:28px 24px;text-align:center;color:#fff;background:linear-gradient(#23143b,#150c24);border:1px solid rgba(252,211,77,.28);box-shadow:0 20px 60px rgba(0,0,0,.5)}
@@ -1519,6 +1535,31 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
 document.getElementById('hero-img').src=GARO_FULL;</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.min.js"></script>
 <script>
+/* ---- Safari / iPhone compatibility shims (older iOS versions miss these, and one missing function would stop the whole page) ---- */
+(function(){
+  try{ localStorage.setItem('__t','1'); localStorage.removeItem('__t'); }catch(e){   // private mode / blocked storage: keep working in memory
+    const mem={}; const st={getItem:k=>(k in mem)?mem[k]:null,setItem:(k,v)=>{ mem[k]=String(v); },removeItem:k=>{ delete mem[k]; },clear:()=>{ for(const k in mem) delete mem[k]; },key:i=>Object.keys(mem)[i]||null,get length(){ return Object.keys(mem).length; }};
+    try{ Object.defineProperty(window,'localStorage',{value:st,configurable:true}); }catch{}
+    try{ Object.defineProperty(window,'sessionStorage',{value:st,configurable:true}); }catch{} }
+  if(!window.crypto) window.crypto={};
+  if(!crypto.randomUUID) crypto.randomUUID=function(){ const b=new Uint8Array(16); (crypto.getRandomValues?crypto.getRandomValues(b):b.forEach((_,i)=>b[i]=Math.random()*256)); b[6]=b[6]&15|64; b[8]=b[8]&63|128; const h=[...b].map(x=>x.toString(16).padStart(2,'0')); return h.slice(0,4).join('')+'-'+h.slice(4,6).join('')+'-'+h.slice(6,8).join('')+'-'+h.slice(8,10).join('')+'-'+h.slice(10).join(''); };
+  if(!Array.prototype.at) Object.defineProperty(Array.prototype,'at',{value:function(n){ n=Math.trunc(n)||0; if(n<0) n+=this.length; return this[n]; },configurable:true,writable:true});
+  if(!String.prototype.at) Object.defineProperty(String.prototype,'at',{value:function(n){ n=Math.trunc(n)||0; if(n<0) n+=this.length; return this.charAt(n); },configurable:true,writable:true});
+  if(!String.prototype.replaceAll) Object.defineProperty(String.prototype,'replaceAll',{value:function(a,b){ return a instanceof RegExp?this.replace(a,b):this.split(a).join(b); },configurable:true,writable:true});
+  if(typeof AbortSignal!=='undefined'&&!AbortSignal.timeout) AbortSignal.timeout=function(ms){ const c=new AbortController(); setTimeout(()=>c.abort(),ms); return c.signal; };
+  if(!window.requestIdleCallback) window.requestIdleCallback=cb=>setTimeout(()=>cb({timeRemaining:()=>10,didTimeout:false}),1);
+  if(!window.structuredClone) window.structuredClone=o=>JSON.parse(JSON.stringify(o));
+  const mq=window.matchMedia&&matchMedia('all'); if(mq&&!mq.addEventListener){ const P=Object.getPrototypeOf(mq); P.addEventListener=function(t,fn){ this.addListener(fn); }; P.removeEventListener=function(t,fn){ this.removeListener(fn); }; }
+  /* the page height that follows the iPhone keyboard and toolbar (100vh is taller than what you can see in Safari) */
+  const vh=()=>{ const v=window.visualViewport; document.documentElement.style.setProperty('--vvh',(v?v.height:innerHeight)+'px'); };
+  vh(); addEventListener('resize',vh); if(window.visualViewport){ visualViewport.addEventListener('resize',vh); visualViewport.addEventListener('scroll',vh); }
+  /* iPhone Safari only plays video and sound after a tap: the first tap starts anything that was waiting */
+  const unlock=()=>{ document.querySelectorAll('video,audio').forEach(m=>{ if(m.paused&&m.srcObject){ const p=m.play(); if(p&&p.catch) p.catch(()=>{}); } }); try{ (window.__acs||[]).forEach(c=>c.state==='suspended'&&c.resume()); }catch{} };
+  document.addEventListener('touchend',unlock,{passive:true}); document.addEventListener('click',unlock);
+  const AC0=window.AudioContext||window.webkitAudioContext; if(AC0&&!window.AudioContext){ window.AudioContext=AC0; }
+  if(window.AudioContext){ const O=window.AudioContext; const W=function(...a){ const c=new O(...a); (window.__acs=window.__acs||[]).push(c); return c; }; W.prototype=O.prototype; try{ window.AudioContext=W; }catch{} }
+})();
+
 
 // ===== EDIT THESE THREE VALUES (the anon key is public by design; NEVER use the service_role key here) =====
 const CFG = {
@@ -1664,7 +1705,7 @@ function todayKey(){ const d=new Date(); return d.getFullYear()+'-'+String(d.get
 const GREETED=new Set();
 function greetedToday(gid){ const k='garo-greeted:'+user.id+':'+gid+':'+todayKey(); if(GREETED.has(k)) return true; try{ if(localStorage.getItem(k)){ GREETED.add(k); return true; } }catch{} return (G.msgs||[]).some(m=>m.kind==='garo'&&m.user_id===user.id&&m.payload&&m.payload.greeted&&new Date(m.created_at).toDateString()===new Date().toDateString()); }
 function markGreeted(gid){ const k='garo-greeted:'+user.id+':'+gid+':'+todayKey(); GREETED.add(k); try{ localStorage.setItem(k,'1'); for(let i=localStorage.length-1;i>=0;i--){ const x=localStorage.key(i); if(x&&x.startsWith('garo-greeted:')&&!x.endsWith(':'+todayKey())) localStorage.removeItem(x); } }catch{} }
-function needAccount(f){ toast(f+' needs a free account. Use "Sign up free" above.'); }
+function needAccount(f){ toast(f+' needs a free account.'); }
 function setPeekLeft(n){ $('peekleft').textContent=n+' free message'+(n===1?'':'s')+' left this hour.'; }
 document.querySelectorAll('input[type=password]').forEach(inp=>{
   const w=document.createElement('div'); w.className='pw'; inp.replaceWith(w);
@@ -5320,6 +5361,15 @@ function betSample(){
 })();
 
 /* installable app: a tiny service worker (no account data is ever cached) */
+/* iPhone/iPad: Safari cannot show an install button, so a small one-time hint explains Add to Home Screen */
+(function(){ try{
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const standalone=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+  if(!ios||standalone) return; let seen=''; try{ seen=localStorage.getItem('garo-ios-hint')||''; }catch{} if(seen) return;
+  const st=document.createElement('style'); st.textContent='#ioshint{position:fixed;left:50%;width:max-content;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:9400;display:flex;align-items:center;gap:8px;max-width:min(92vw,380px);padding:7px 8px 7px 13px;border-radius:999px;background:#1e293b;color:#fff;font:600 .74rem/1.3 system-ui,-apple-system,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35)}#ioshint button{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:50%;width:24px;height:24px;font-size:.8rem;cursor:pointer;flex:none}';
+  document.head.append(st);
+  setTimeout(()=>{ const d=document.createElement('div'); d.id='ioshint'; d.setAttribute('role','status'); d.innerHTML='<span>Install GARO AI: tap <b>Share</b> ⬆︎ then <b>Add to Home Screen</b></span>'; const x=document.createElement('button'); x.type='button'; x.setAttribute('aria-label','Close'); x.textContent='✕'; x.onclick=()=>{ d.remove(); try{ localStorage.setItem('garo-ios-hint','1'); }catch{} }; d.append(x); document.body.append(d); setTimeout(()=>{ if(d.isConnected){ d.remove(); try{ localStorage.setItem('garo-ios-hint','1'); }catch{} } },20000); },6000);
+ }catch{} })();
 try{ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }catch{}
 
 /* =====================================================================
