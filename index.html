@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 
-:root{--bg:#f1f5f9;--panel:#e6ecf4;--card:#fff;--ink:#0f172a;--muted:#475569;--gold:#b45309;--sky:#0369a1;--onsky:#fff;--line:#cbd5e1;--user:#dbeafe;--ok:#047857;--bad:#b91c1c;--code:#0b1220}
+:root{--bg:#ffffff;--panel:#f4f4f4;--card:#fff;--ink:#0d0d0d;--muted:#5d5d5d;--gold:#b45309;--sky:#0369a1;--onsky:#fff;--line:#e3e3e3;--user:#f0f0f0;--ok:#047857;--bad:#b91c1c;--code:#0b1220}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#020617;--panel:#0b1325;--card:#0f172a;--ink:#e2e8f0;--muted:#94a3b8;--gold:#fbbf24;--sky:#38bdf8;--onsky:#04121f;--line:#1e293b;--user:#10243f;--ok:#34d399;--bad:#f87171;--code:#070d1c}}
 :root[data-theme=dark]{--bg:#020617;--panel:#0b1325;--card:#0f172a;--ink:#e2e8f0;--muted:#94a3b8;--gold:#fbbf24;--sky:#38bdf8;--onsky:#04121f;--line:#1e293b;--user:#10243f;--ok:#34d399;--bad:#f87171;--code:#070d1c}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -930,6 +930,17 @@ html.in-call body{overflow:hidden}
 #dropov .dz b{display:block;font-size:1.25rem;margin:8px 0 4px}#dropov .dz span{opacity:.75;font-size:.92rem}#dropov .dz i{font-style:normal;font-size:2.4rem}
 @keyframes dzin{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){#dropov .dz{animation:none}}
+
+/* chat answers: ChatGPT-style typography */
+.msg.assistant p{margin:0 0 .85em}.msg.assistant p:last-child{margin-bottom:0}
+.msg .mdh{font-weight:700;line-height:1.3;margin:1.15em 0 .45em}.msg .mdh1{font-size:1.28em}.msg .mdh2{font-size:1.15em}.msg .mdh3{font-size:1.04em}
+.msg>.mdh:first-child{margin-top:0}
+.msg .mdl{margin:.2em 0 .85em;padding-left:1.4em}.msg .mdl li{margin:.28em 0;padding-left:.15em}.msg .mdl.sub{margin:.2em 0 .3em}
+.msg .mdhr{border:0;border-top:1px solid var(--line);margin:1.1em 0}
+.msg .mdq{margin:.6em 0;padding:.1em 0 .1em 14px;border-left:3px solid var(--line);color:var(--muted)}
+.msg .mdtbl{overflow-x:auto;margin:.7em 0;border:1px solid var(--line);border-radius:10px}
+.msg .mdtbl table{border-collapse:collapse;width:100%;font-size:.92em}.msg .mdtbl th,.msg .mdtbl td{padding:7px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.msg .mdtbl th{font-weight:700;background:var(--panel)}.msg .mdtbl tr:last-child td{border-bottom:0}
 </style>
 <style id="gs-css">
 .sicon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}
@@ -1889,10 +1900,54 @@ async function save(){
 }
 
 /* ---------- rendering ---------- */
+/* ---------- ChatGPT-style markdown: clean headings (no # signs), lists, tables, rules, simple maths ---------- */
+const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','n':'ⁿ'};
+function texToText(t){
+  let x=String(t);
+  x=x.replace(/(\d)(\\[dt]?frac)/g,'$1 $2');
+  for(let k=0;k<4;k++) x=x.replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g,(m,a,b)=>(/^[\w.]+$/.test(a)&&/^[\w.]+$/.test(b)?a+'/'+b:'('+a+')/('+b+')'));
+  for(let k=0;k<3;k++) x=x.replace(/\\sqrt\s*\{([^{}]*)\}/g,(m,a)=>/^[\w.]+$/.test(a)?'√'+a:'√('+a+')');
+  x=x.replace(/\\(?:text|mathrm|mathbf|textbf|operatorname)\s*\{([^{}]*)\}/g,'$1').replace(/\\left|\\right/g,'')
+   .replace(/\\times/g,'×').replace(/\\div/g,'÷').replace(/\\approx/g,'≈').replace(/\\pm/g,'±').replace(/\\leq?\b/g,'≤').replace(/\\geq?\b/g,'≥').replace(/\\neq?\b/g,'≠')
+   .replace(/\\cdot/g,'·').replace(/\\pi\b/g,'π').replace(/\\infty/g,'∞').replace(/\\(?:Rightarrow|rightarrow|to)\b/g,'→').replace(/\\circ/g,'°').replace(/\\%/g,'%').replace(/\\[,;:! ]/g,' ').replace(/\\(?:quad|qquad)/g,'  ')
+   .replace(/\^\{([0-9+\-n]+)\}/g,(m,a)=>[...a].map(c=>SUP[c]||c).join('')).replace(/\^([0-9n])/g,(m,a)=>SUP[a]||a).replace(/[{}]/g,'');
+  return x.replace(/\s+/g,' ').trim();
+}
+function mdInline(s){   // s is already HTML-escaped
+  return s.replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[\s(])\*([^*\s][^*\n]*?)\*(?=[\s).,;:!?]|$)/g,'$1<em>$2</em>')
+   .replace(/\[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+   .replace(/(<a [^>]*>.*?<\/a>)|(https?:\/\/[^\s<]+)/g,(m,a,u)=>a?a:'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+u+'</a>');
+}
+function mdText(p){
+  p=String(p).replace(/\\\\([()\[\]])/g,'\\$1');
+  p=p.replace(/\\\[([\s\S]+?)\\\]/g,(m,a)=>'\n'+texToText(a)+'\n').replace(/\\\(([\s\S]+?)\\\)/g,(m,a)=>texToText(a)).replace(/\$\$([\s\S]+?)\$\$/g,(m,a)=>'\n'+texToText(a)+'\n');
+  const L=p.replace(/\r/g,'').split('\n'), out=[]; let i=0, para=[];
+  const flush=()=>{ if(para.length){ out.push('<p>'+para.map(l=>mdInline(esc(l))).join('<br>')+'</p>'); para=[]; } };
+  const cells=l=>l.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(c=>c.trim());
+  while(i<L.length){
+    const l=L[i]; let m;
+    if(!l.trim()){ flush(); i++; continue; }
+    if((m=l.match(/^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/))){ flush(); out.push('<div class="mdh mdh'+Math.min(m[1].length,3)+'">'+mdInline(esc(m[2].replace(/^\*\*(.*)\*\*$/,'$1')))+'</div>'); i++; continue; }
+    if(/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)){ flush(); out.push('<hr class="mdhr">'); i++; continue; }
+    if(/^\s*\|.*\|\s*$/.test(l)&&i+1<L.length&&/^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(L[i+1])){
+      flush(); const head=cells(l); i+=2; const rows=[]; while(i<L.length&&/^\s*\|.*\|\s*$/.test(L[i])){ rows.push(cells(L[i])); i++; }
+      out.push('<div class="mdtbl"><table><thead><tr>'+head.map(c=>'<th>'+mdInline(esc(c))+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+head.map((_,k)=>'<td>'+mdInline(esc(r[k]||''))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'); continue; }
+    if((m=l.match(/^(\s*)([-*•]|\d+[.)])\s+(.*)$/))){
+      flush(); const top=[]; const LI=/^(\s*)([-*•]|\d+[.)])\s+(.*)$/;
+      while(i<L.length&&(m=L[i].match(LI))){ const sub=m[1].length>=2&&top.length; const it={ord:/\d/.test(m[2]),html:mdInline(esc(m[3]))};
+        if(sub) (top[top.length-1].kids=top[top.length-1].kids||[]).push(it); else top.push(it); i++;
+        while(i<L.length&&!L[i].trim()&&i+1<L.length&&LI.test(L[i+1])) i++; }
+      const lst=(arr,cls)=>{ const t=arr[0].ord?'ol':'ul'; return '<'+t+' class="mdl'+cls+'">'+arr.map(x=>'<li>'+x.html+(x.kids?lst(x.kids,' sub'):'')+'</li>').join('')+'</'+t+'>'; };
+      out.push(lst(top,'')); continue; }
+    if(/^\s*>\s?/.test(l)){ flush(); const q=[]; while(i<L.length&&/^\s*>\s?/.test(L[i])){ q.push(L[i].replace(/^\s*>\s?/,'')); i++; } out.push('<blockquote class="mdq">'+q.map(x=>mdInline(esc(x))).join('<br>')+'</blockquote>'); continue; }
+    para.push(l); i++;
+  }
+  flush(); return out.join('');
+}
 function md(t){
   return t.split('```').map((p,i)=>{
     if(i%2){ const nl=p.indexOf('\n'); const code=nl>-1?p.slice(nl+1):''; const lg=(nl>-1?p.slice(0,nl):'').trim().toLowerCase(); const run=/^(js|javascript|node|py|python|html|sql|css|json|md|markdown)$/.test(lg)?`<button class="sbrun" type="button" data-lang="${lg}">▶ Sandbox</button>`:''; return `<div class="code"><button class="copy" type="button">Copy</button>${run}<pre><code>${esc(code)}</code></pre></div>`; }
-    return esc(p).replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[\s(])\*([^*\s][^*\n]*?)\*(?=[\s).,;:!?]|$)/g,'$1<em>$2</em>').replace(/^#{1,3}\s+(.+)$/gm,'<strong>$1</strong>').replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>').replace(/\n/g,'<br>');
+    return mdText(p);
   }).join('');
 }
 function bubble(m){ const d=document.createElement('div'); d.className='msg '+m.role; if(m.role==='user'){ d.textContent=m.content; if(m.att&&m.att.length){ const c=document.createElement('div'); for(const a of m.att){ const sp=document.createElement('span'); sp.className='chip'; sp.textContent=(a.kind==='image'?'🖼 ':'📄 ')+a.name; c.append(sp); } d.prepend(c); } } else { d.innerHTML=msgHtml(m,false); if(m.img) hydrateImgs(d,m); } return d; }
@@ -3571,10 +3626,10 @@ const STYLE_DESC={concise:'Short replies: straight to the point, a few sentences
 /* The long "summary, steps, worked example, edge cases" layout is only right when the question asks to be taught something.
    A simple question, a greeting or a picture description gets a natural, direct answer, even if the person chose Detailed. */
 const DEEP_Q=/\b(explain|how (do|does|to|can|would|should)|why|teach|guide|tutorial|step[- ]by[- ]step|walk me through|difference between|compare|pros and cons|in detail|detailed|full guide|complete guide|learn|understand|deep dive)\b/i;
-const NOTEMPLATE=' Never use a fixed template. Do not add sections such as "Worked Example", "Edge Cases", "Summary" or "Next Steps" unless the question truly needs them. Do not open with "Okay" or "Sure" and do not repeat the person\'s name in every reply.';
+const NOTEMPLATE=' Reply the way a clear, professional assistant like ChatGPT does: start straight with the answer. Never introduce yourself, never say who made you or what technology you run on, never mention your knowledge cutoff, and never use the person\'s name unless they ask. Answer only the latest message (earlier messages are context only; do not go back to old topics or start a new one). Use plain headings without # signs only when the answer is long. No closing recap or "next steps" unless asked. Never use a fixed template. Do not add sections such as "Worked Example", "Edge Cases", "Summary" or "Next Steps" unless the question truly needs them. Do not open with "Okay" or "Sure" and do not repeat the person\'s name in every reply.';
 /* Several questions in one message: answer each one once, in order, with the person's own numbers, and never repeat the template. */
 function multiCount(q){ const n=(String(q).match(/(?:^|\n)\s*(?:\(?\d{1,3}[.)\]:]|q\s*\d{1,3}\b|question\s*\d{1,3}\b|[a-z][.)]\s)/gi)||[]).length; return Math.max(n,(String(q).match(/\?/g)||[]).length>=4?(String(q).match(/\?/g)||[]).length:0); }
-const MULTI_RULE='This message has several questions or parts. Answer EVERY item, in the same order, using the exact same numbers and labels the person used. Do not skip, merge, renumber or reorder items and do not change any figure in a question. For each item show the working ONCE, briefly, then the final answer on its own line. Do NOT add "Summary", "Detailed explanation", "Worked example", "Edge cases" or "Next steps" sections, and never repeat a block for each item. Give one short closing line at most. Do not stop early: finish all items.';
+const MULTI_RULE='This message has several questions or parts. Answer EVERY item, in the same order, using the exact same numbers and labels the person used. Sub-parts such as a, b, c, d, e count as separate items: answer EVERY one, even long lists of similar ones. Write numbers in words exactly. Evaluate each expression exactly as written, including square roots. Do not skip, merge, renumber or reorder items and do not change any figure in a question. Start straight with item 1: no greeting, no introduction, no mention of who you are, your technology or your knowledge cutoff, and do not use the person\'s name. For each item show the working ONCE, briefly, then the final answer on its own line. Do NOT add "Summary", "Detailed explanation", "Worked example", "Edge cases" or "Next steps" sections, and never repeat a block for each item. Give one short closing line at most. Do not stop early: finish all items.';
 function applyStyle(messages,d){
   const out=messages.map(m=>({...m})); let i=out.length-1; while(i>=0&&out[i].role!=='user') i--; if(i<0) return messages;
   const c=out[i].content; if(typeof c!=='string') return messages; const q=c.slice(0,1500);
