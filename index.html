@@ -922,6 +922,14 @@ html.in-call body{overflow:hidden}
  .gbox #g-att,.gbox #dm-att{grid-area:att}.gbox #g-emo{grid-area:emo}.gbox .send{grid-area:send}
  .gbox:not(:focus-within):not(:has(textarea:not(:placeholder-shown))){grid-template-columns:auto auto 1fr auto;grid-template-areas:"att emo ta send";padding:6px 8px;border-radius:999px}
 }
+
+/* ---- drag & drop overlay (like Claude) ---- */
+#dropov{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:24px;background:color-mix(in srgb,var(--bg,#0b1220) 72%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none}
+#dropov.on{display:flex}
+#dropov .dz{width:min(520px,100%);padding:44px 24px;border:2px dashed var(--sky,#38bdf8);border-radius:24px;background:var(--panel,#111827);color:var(--text,#e5e7eb);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:dzin .14s ease-out}
+#dropov .dz b{display:block;font-size:1.25rem;margin:8px 0 4px}#dropov .dz span{opacity:.75;font-size:.92rem}#dropov .dz i{font-style:normal;font-size:2.4rem}
+@keyframes dzin{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#dropov .dz{animation:none}}
 </style>
 <style id="gs-css">
 .sicon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}
@@ -1126,14 +1134,14 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
 
   <section id="faq">
    <h2>Questions</h2><p class="lsub">Straight answers.</p>
-   <details><summary>Who is Garo?</summary><p>Garo is the private AI assistant of GARO AI. Your text conversations run on a private server that GARO AI operates, so they are not sent to big AI companies. Only when you use Generate Image or Understand Image, that description or picture is processed by Cloudflare Workers AI through GARO AI's server.</p></details>
+   <details><summary>Who is Garo?</summary><p>Garo is the private AI assistant of GARO AI. Your text conversations run on a private server that GARO AI operates, so they are not sent to big AI companies. Only when you use Generate Image or Understand Image, that description or picture is processed by GARO AI's own private server (Z-Image Turbo for pictures, Gemma for reading them). Nothing goes to a cloud AI service.</p></details>
    <details><summary>Who is the owner of GARO AI?</summary><p>GARO AI is owned by <b>Divinewill Gopeh Inyang</b>, also known as <b>Divine Gopeh</b>: a young Nigerian web developer who studied at the University of the People. Born on 24 October 2003. Dark in complexion.</p></details>
    <details><summary>Is it really free?</summary><p>Yes. There are no per-message charges. It runs on a free server, so it is shared and has fair-use limits.</p></details>
    <details><summary>Is the chat unlimited?</summary><p>There is no fixed message cap by default, but the server has limited power. When several people chat at once, replies queue, and each account has a per-minute limit to keep things fair. The administrator can also give an account extra free usage, or set a daily allowance, for a period of time.</p></details>
-   <details><summary>Can Garo read or create images?</summary><p>Yes, both. <b>Read:</b> attach a picture in a chat (or press + then Understand Image), type your question and press send. Garo looks at the picture and answers using Gemma 3 on GARO AI's own server. <b>Create:</b> press + then Generate Image (or pick Garo Image in the model list), describe the picture and send. Garo draws it with FLUX.1 Schnell, saves it to My files and shows a Download button. Garo only uses an AI model on a picture when you press send. Videos are not supported yet.</p></details>
-   <details><summary>Which models does Garo use?</summary><p>Five. Garo Chat, Garo Think and Garo Code run on GARO AI's private server for text. Garo Image (FLUX.1 Schnell) creates pictures and Garo Vision (Gemma 3) looks at pictures and runs on GARO AI's private server like the text models. Garo Image runs on Cloudflare Workers AI, always through GARO AI's own server, so no access keys are ever in your browser.</p></details>
+   <details><summary>Can Garo read or create images?</summary><p>Yes, both. <b>Read:</b> attach a picture in a chat (or press + then Understand Image), type your question and press send. Garo looks at the picture and answers using Gemma 3 on GARO AI's own server. <b>Create:</b> press + then Generate Image (or pick Garo Image in the model list), describe the picture and send. Garo draws it with Z-Image Turbo, saves it to My files and shows a Download button. Garo only uses an AI model on a picture when you press send. Videos are not supported yet.</p></details>
+   <details><summary>Which models does Garo use?</summary><p>Five. Garo Chat, Garo Think and Garo Code run on GARO AI's private server for text. Garo Image (Z-Image Turbo) creates pictures and Garo Vision (Gemma 3) looks at pictures. All five run on GARO AI's own private server, so nothing is sent to a cloud AI service and no access keys are ever in your browser.</p></details>
    <details><summary>Are there limits on pictures?</summary><p>Yes. The two picture models share one small free daily allowance, and each account also has its own daily limit. When the shared allowance is nearly used up, picture features pause for everyone and the app shows when they return (they come back automatically at 00:00 UTC, which is 1 AM in Nigeria). Normal chat, groups, private messages and sharing pictures with friends are not affected.</p></details>
-   <details><summary>Do pictures I share with friends go to the AI?</summary><p>No. Pictures you send in groups, private chats or to the Administrator are only stored and delivered. They never reach the picture models (FLUX or Gemma). Only the two buttons that say Generate Image and Understand Image, or sending a picture you attached in a chat, use those models.</p></details>
+   <details><summary>Do pictures I share with friends go to the AI?</summary><p>No. Pictures you send in groups, private chats or to the Administrator are only stored and delivered. They never reach the picture models (Z-Image or Gemma). Only the two buttons that say Generate Image and Understand Image, or sending a picture you attached in a chat, use those models.</p></details>
    <details><summary>Can I message a group member privately?</summary><p>Yes. Tap a member's name or picture in a group (or in Group info) to see their profile card, then press Message. You can also long-press a group message and choose Reply privately. Only the two of you can read a private chat, not other members and not group admins. You can block anyone from their profile.</p></details>
    <details><summary>What is "View once"?</summary><p>When you send a picture in a group, a private chat or to the Administrator you can switch on View once. The receiver taps to open it one time, and it is then locked and erased from our storage soon after. No website can stop a screenshot or a photo of the screen, so only share what you trust the receiver with.</p></details>
    <details><summary>Who can change the group picture?</summary><p>Only group admins and the owner. The person who creates a group is its owner and is always an admin. Anyone can tap the group picture to view it.</p></details>
@@ -1249,7 +1257,7 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
  <div class="rshead"><h1>Admin portal</h1><button class="rsx" id="adm-close" type="button" aria-label="Close admin portal" title="Close">✕</button></div>
  <div class="rsbody">
   <button class="adm-burger" id="adm-burger" type="button" aria-controls="adm-nav" onclick="document.getElementById('adm-nav').classList.toggle('open')">☰ <span id="adm-cur">Dashboard</span></button>
-  <nav class="adm-nav" id="adm-nav" aria-label="Admin sections"><h4>Main</h4><button id="adm-t8" type="button" aria-selected="true">Dashboard</button><button id="adm-t15" type="button" aria-selected="false">Usage &amp; analytics</button><button id="adm-t14" type="button" aria-selected="false">Storage</button><h4>User management</h4><button id="adm-t5" type="button" aria-selected="false">All users</button><button id="adm-t13" type="button" aria-selected="false">Login activity</button><button id="adm-t24" type="button" aria-selected="false">AI conversations</button><button id="adm-t4" type="button" aria-selected="false">Help desk inbox</button><button id="adm-t6" type="button" aria-selected="false">Groups</button><h4>Developer & AI</h4><button id="adm-t2" type="button" aria-selected="false">API keys</button><button id="adm-t22" type="button" aria-selected="false">Football models &amp; jobs</button><button id="adm-t23" type="button" aria-selected="false">Football analyses</button><button id="adm-t21" type="button" aria-selected="false">Image AI (Cloudflare)</button><button id="adm-t1" type="button" aria-selected="false">Blocking</button><button id="adm-t9" type="button" aria-selected="false">File management</button><button id="adm-t3" type="button" aria-selected="false">Server activity log</button><h4>System</h4><button id="adm-t19" type="button" aria-selected="false">System health</button><button id="adm-t12" type="button" aria-selected="false">Audit logs</button><button id="adm-t11" type="button" aria-selected="false">Platform settings</button><button id="adm-t20" type="button" aria-selected="false">Administrators</button><h4>Communication</h4><button id="adm-t16" type="button" aria-selected="false">Announcements</button><button id="adm-t10" type="button" aria-selected="false">Birthdays</button><button id="adm-t17" type="button" aria-selected="false">Feedback &amp; reports</button><button id="adm-t18" type="button" aria-selected="false">Knowledge base</button><button id="adm-t7" type="button" aria-selected="false">My profile</button></nav>
+  <nav class="adm-nav" id="adm-nav" aria-label="Admin sections"><h4>Main</h4><button id="adm-t8" type="button" aria-selected="true">Dashboard</button><button id="adm-t15" type="button" aria-selected="false">Usage &amp; analytics</button><button id="adm-t14" type="button" aria-selected="false">Storage</button><h4>User management</h4><button id="adm-t5" type="button" aria-selected="false">All users</button><button id="adm-t13" type="button" aria-selected="false">Login activity</button><button id="adm-t24" type="button" aria-selected="false">AI conversations</button><button id="adm-t4" type="button" aria-selected="false">Help desk inbox</button><button id="adm-t6" type="button" aria-selected="false">Groups</button><h4>Developer & AI</h4><button id="adm-t2" type="button" aria-selected="false">API keys</button><button id="adm-t22" type="button" aria-selected="false">Football models &amp; jobs</button><button id="adm-t23" type="button" aria-selected="false">Football analyses</button><button id="adm-t21" type="button" aria-selected="false">Image AI (Z-Image Turbo)</button><button id="adm-t1" type="button" aria-selected="false">Blocking</button><button id="adm-t9" type="button" aria-selected="false">File management</button><button id="adm-t3" type="button" aria-selected="false">Server activity log</button><h4>System</h4><button id="adm-t19" type="button" aria-selected="false">System health</button><button id="adm-t12" type="button" aria-selected="false">Audit logs</button><button id="adm-t11" type="button" aria-selected="false">Platform settings</button><button id="adm-t20" type="button" aria-selected="false">Administrators</button><h4>Communication</h4><button id="adm-t16" type="button" aria-selected="false">Announcements</button><button id="adm-t10" type="button" aria-selected="false">Birthdays</button><button id="adm-t17" type="button" aria-selected="false">Feedback &amp; reports</button><button id="adm-t18" type="button" aria-selected="false">Knowledge base</button><button id="adm-t7" type="button" aria-selected="false">My profile</button></nav>
   <div id="adm-dash"></div><div id="adm-act" hidden></div><div id="adm-stor" hidden></div><div id="adm-usage" hidden></div><div id="adm-ann" hidden></div><div id="adm-fb" hidden></div><div id="adm-kb" hidden></div><div id="adm-health" hidden></div><div id="adm-admins" hidden></div><div id="adm-files" hidden></div><div id="adm-bday" hidden></div><div id="adm-set" hidden></div><div id="adm-audit" hidden></div><div id="adm-inbox" hidden></div><div id="adm-dir" hidden></div><div id="adm-groups" hidden></div><div id="adm-me" hidden></div>
   <div id="adm-users" hidden>
    <p class="hint" style="margin:0 0 6px">Every account is listed here. Block people for a number of days, give or limit usage for a set time, or delete accounts that break the Terms of Use. Every action is logged.</p>
@@ -1430,6 +1438,7 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
 </section>
 
 <!-- ========== APP ========== -->
+<div id="dropov" aria-hidden="true"><div class="dz"><i>📎</i><b id="dz-t">Drop files to add them</b><span id="dz-s">Pictures, documents and code files</span></div></div>
 <div id="app" class="app" hidden>
  <aside class="side" id="side">
   <header><a class="brand" href="#" aria-label="GARO AI home"><img class="brandimg" src="garoai-logo.png" alt="" width="30" height="30"><span>GARO AI</span></a><button class="sicon" id="gs-btn" type="button" aria-label="Search chats" title="Search (Ctrl+K)" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></header>
@@ -1955,7 +1964,7 @@ function buildModelMenu(){
     b.append(el('span',null,el('b',{textContent:gname(o.value)}),el('small',{textContent:(GM[o.value]||{}).description||''})));
     b.onclick=()=>{ setModel(o.value); closePops(); }; m.append(b); }
   m.append(document.createElement('hr'));
-  for(const [name,desc,fn,on] of [['Garo Image','Creates pictures from your description (FLUX.1 Schnell)',()=>toggleMode('image','Generate Image')(),mode==='image'],['Garo Vision','Looks at a picture and answers your question (Gemma 3)',()=>openUnderstand(),false]]){
+  for(const [name,desc,fn,on] of [['Garo Image','Creates pictures from your description (Z-Image Turbo)',()=>toggleMode('image','Generate Image')(),mode==='image'],['Garo Vision','Looks at a picture and answers your question (Gemma 3)',()=>openUnderstand(),false]]){
     const b=document.createElement('button'); b.type='button'; b.setAttribute('role','option'); b.setAttribute('aria-selected',on); b.append(el('span',null,el('b',{textContent:name}),el('small',{textContent:desc}))); b.onclick=()=>{ closePops(); fn(); }; m.append(b); }
 }
 function setModel(id,auto){ $('model').value=id; if(!auto) lastManual=id; setPref('dv-model',lastManual||id); syncCaps(); }
@@ -2556,7 +2565,7 @@ window.generateImage=async function(text){
     a.img={name,data:j.image}; a.content='Here is your image.'; a.status='';
     try{ const path=user.id+'/'+crypto.randomUUID()+'/'+name; const up=await sb.storage.from('user-files').upload(path,blob,{contentType:j.mime||'image/jpeg'});
       if(!up.error){ await quiet('register_file',{p_bucket:'user-files',p_path:path,p_name:name,p_mime:j.mime||'image/jpeg'}); a.img={name,path}; } else a.content='Here is your image. It could not be saved to My files, so download it now.'; }catch{ a.content='Here is your image. It could not be saved to My files, so download it now.'; }
-  }catch(e){ a.error=true; a.status=''; a.content='⚠ '+e.message; if(e.code==='kill_switch'||e.code==='cloudflare_exhausted'||e.code==='model_disabled'||e.code==='user_limit') refreshImgStatus(); }
+  }catch(e){ a.error=true; a.status=''; a.content='⚠ '+e.message; if(e.code==='kill_switch'||e.code==='cloudflare_exhausted'||e.code==='insufficient_quota'||e.code==='model_disabled'||e.code==='user_limit') refreshImgStatus(); }
   finally{ setBusy(false); render(); await save(); renderList(); refreshImgStatus(); }
 };
 
@@ -3062,7 +3071,7 @@ async function loadDash(){ const box=$('adm-dash'); box.innerHTML=''; box.append
   const leg=el('div',{style:'flex:1;min-width:140px'}); if(!tot) leg.append(el('p',{className:'hint',textContent:'No AI requests recorded yet. Usage appears here once your Garo AI server reports it.'})); ms.forEach((m,i)=>leg.append(el('div',{style:'font-size:.85rem;margin:3px 0'},el('span',{style:'display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;background:'+cols[i%6]}),m.model+'  '+Math.round(m.n/tot*100)+'% ('+fnum(m.n)+')')));
   body.append(pane('AI model usage (last 30 days)',el('div',{style:'display:flex;gap:14px;align-items:center;flex-wrap:wrap'},dn,leg)));
   const h=d.health||{}, hl=(n,ok,t)=>el('div',{style:'margin:4px 0'},el('span',{textContent:ok?'✔ ':'✖ ',style:'font-weight:700;color:'+(ok?'var(--ok)':'var(--bad)')}),n+': '+t);
-  body.append(pane('System health',hl('Database',!!h.database,h.database?'healthy':'problem'),hl('File storage',!!h.storage,h.storage?'healthy':'problem'),hl('Database version',Number(h.schema)>=10,'v'+h.schema+(Number(h.schema)>=10?' (up to date)':' (run GARO-SETUP-ALL.sql)')),hl('Cloudflare AI (images)',h.cf_ai_enabled!==false,h.cf_ai_enabled===false?'switched off':'on'),hl('Maintenance mode',!(window.SETTINGS||SETTINGS).maintenance_mode,((window.SETTINGS||SETTINGS).maintenance_mode)?'ON (visitors see a banner)':'off')));
+  body.append(pane('System health',hl('Database',!!h.database,h.database?'healthy':'problem'),hl('File storage',!!h.storage,h.storage?'healthy':'problem'),hl('Database version',Number(h.schema)>=10,'v'+h.schema+(Number(h.schema)>=10?' (up to date)':' (run GARO-SETUP-ALL.sql)')),hl('Image AI (Z-Image Turbo)',h.cf_ai_enabled!==false,h.cf_ai_enabled===false?'switched off':'on'),hl('Maintenance mode',!(window.SETTINGS||SETTINGS).maintenance_mode,((window.SETTINGS||SETTINGS).maintenance_mode)?'ON (visitors see a banner)':'off')));
   body.append(abtn('Refresh',loadDash,{main:true})); }
 
 /* ---------- v11 helpers ---------- */
@@ -3285,21 +3294,21 @@ let presT=null;
 window.v10Start=function(){ clearInterval(presT); const ping=()=>{ if(user&&document.visibilityState==='visible') quiet('touch_presence'); }; ping(); presT=setInterval(ping,60000);
   quiet('claim_my_birthday').then(n=>{ if(Number(n)>0){ try{ loadNotifs(); }catch{} } }); };
 
-/* ---------- Administrator: Image AI (Cloudflare) card. Numbers come from the Supabase ledger via the gateway. ---------- */
+/* ---------- Administrator: Image AI (Z-Image Turbo) card. Numbers come from the Supabase ledger via the gateway. ---------- */
 Object.assign(PANES,{21:'adm-cf'});
 const OLD_TAB_CF=window.admTab;
 window.admTab=function(n){ OLD_TAB_CF(n); if(n===21) loadCf(); };
 { const t=$('adm-t21'); if(t) t.onclick=()=>admTab(21); }
 async function loadCf(){
-  const box=mkBox('adm-cf'); box.append(ahead('Image AI (Cloudflare)','The shared daily allowance for Generate Image and Understand Image. It is kept in Supabase, so it survives server restarts and the same numbers show everywhere. It resets at 00:00 UTC.'));
+  const box=mkBox('adm-cf'); box.append(ahead('Image AI (Z-Image Turbo)','The daily picture limit for the whole site. Pictures are made on your own server, so this only protects its CPU. It is kept in Supabase, so it survives server restarts and the same numbers show everywhere. It resets at 00:00 UTC.'));
   const body=el('div'); box.append(body); loading(body);
   let d; try{ d=await callApi('/v1/admin/neurons'); }catch(e){ body.innerHTML=''; amsg(/did not accept|admin/i.test(e.message)?e.message:'The image budget could not be read. Run 9-gateway-ledger-search.sql in Supabase and restart the gateway. ('+e.message+')'); return; }
   amsg(''); body.innerHTML='';
   const pct=Math.min(100,Math.round(100*d.used/Math.max(1,d.hard_stop))), userCap=d.hard_stop-d.admin_reserve;
-  const state=!d.enabled?['Switched off in server settings','var(--bad)']:d.locked?['Paused until 00:00 UTC'+(d.lock_reason?' · '+d.lock_reason:''),'var(--bad)']:!d.configured?['Cloudflare keys not set','var(--bad)']:['Running','var(--ok)'];
+  const state=!d.enabled?['Switched off in server settings','var(--bad)']:d.locked?['Paused until 00:00 UTC'+(d.lock_reason?' · '+d.lock_reason:''),'var(--bad)']:!d.configured?['Image model not set up on the server','var(--bad)']:['Running','var(--ok)'];
   body.append(el('div',{className:'dgrid'},card('Status',state[0],'',state[1]),card('Used today',d.used+' / '+d.hard_stop,pct+'% of the daily limit'),card('Left for users',String(Math.max(0,userCap-d.used)),'users stop at '+userCap),card('Left for you',String(d.remaining),d.admin_reserve+' kept back for admins')));
-  const bar=el('div',{style:'height:10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);overflow:hidden;margin:4px 0 12px'},el('div',{style:'height:100%;width:'+pct+'%;background:'+(pct>85?'var(--bad)':'var(--sky)')})); bar.setAttribute('role','img'); bar.setAttribute('aria-label',pct+' percent of today\'s image allowance used'); body.append(bar);
-  const mods=[['image_generation','Generate Image (FLUX)',d.images_per_user_per_day+' per person a day']];
+  const bar=el('div',{style:'height:10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);overflow:hidden;margin:4px 0 12px'},el('div',{style:'height:100%;width:'+pct+'%;background:'+(pct>85?'var(--bad)':'var(--sky)')})); bar.setAttribute('role','img'); bar.setAttribute('aria-label',pct+' percent of today\'s picture limit used'); body.append(bar);
+  const mods=[['image_generation','Generate Image (Z-Image Turbo)',d.images_per_user_per_day+' per person a day']];
   const mp=pane('Features');
   for(const [op,name,lim] of mods){ const on=(d.models||{})[op]!==false;
     mp.append(el('div',{style:'display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0'},el('span',{style:'flex:1;min-width:200px'},el('b',{textContent:name+' · '+(on?'on':'OFF'),style:'color:'+(on?'var(--ok)':'var(--bad)')}),el('small',{className:'hint',textContent:' '+lim,style:'display:block'})),
@@ -3308,8 +3317,8 @@ async function loadCf(){
   body.append(pane('Kill switch',el('p',{className:'hint',textContent:'Pauses every image feature for everyone right now. It lifts by itself at 00:00 UTC (the next day always starts unlocked).'}),
     abtn('Pause image features until 00:00 UTC',async()=>{ if(!confirm('Pause all image features until 00:00 UTC?')) return; try{ await callApi('/v1/admin/cloudflare/lock',{method:'POST',body:{reason:'Paused by an administrator'}}); toast('Image features paused'); loadCf(); }catch(e){ amsg(e.message); } },{danger:true})));
   const ops=(d.operations||[]);
-  body.append(pane('Today\'s operations',...(ops.length?ops.map(o=>el('div',{className:'hint',textContent:(o.op==='image_generation'?'Generate':'Understand')+' · '+o.status+' · '+o.count+' × · '+(o.actual_units??o.reserved_units??0)+' neurons'})):[el('p',{className:'hint',textContent:'Nothing yet today.'})])));
-  if((d.top_users||[]).length) body.append(pane('Biggest users today',...d.top_users.map(u=>el('div',{className:'hint',textContent:String(u.user_id).slice(0,8)+'… · '+(u.op==='image_generation'?'Generate':'Understand')+' · '+u.ops+' × · '+u.units+' neurons'}))));
+  body.append(pane('Today\'s operations',...(ops.length?ops.map(o=>el('div',{className:'hint',textContent:(o.op==='image_generation'?'Generate':'Understand')+' · '+o.status+' · '+o.count+' × · '+(o.actual_units??o.reserved_units??0)+' images'})):[el('p',{className:'hint',textContent:'Nothing yet today.'})])));
+  if((d.top_users||[]).length) body.append(pane('Biggest users today',...d.top_users.map(u=>el('div',{className:'hint',textContent:String(u.user_id).slice(0,8)+'… · '+(u.op==='image_generation'?'Generate':'Understand')+' · '+u.ops+' × · '+u.units+' images'}))));
   body.append(pane('Health',el('div',{className:'hint',textContent:d.consistent===false?'⚠ The counters do not match the operations. Open the Server activity log and check recent events.':d.consistent===true?'Ledger check passed: counters match every operation.':'No operations recorded yet today.',style:d.consistent===false?'color:var(--bad)':''})));
   if((d.events||[]).length) body.append(pane('Recent events',...d.events.map(e=>el('div',{className:'hint',textContent:dtm(e.created_at)+' · '+e.kind.replace('_',' ')+(e.detail?' · '+e.detail:'')}))));
   body.append(abtn('Refresh',loadCf,{main:true}));
@@ -6681,6 +6690,41 @@ const GCALL=(()=>{
   document.addEventListener('DOMContentLoaded',wire); if(document.readyState!=='loading') wire();
   addEventListener('pagehide',()=>{ try{ speechSynthesis.cancel(); }catch{} });
   return {open,end,get on(){ return S.on; },_s:S};
+})();
+
+/* ---------- drag & drop + paste: collect files sent to the page instead of letting the browser open a blank tab ---------- */
+(function(){
+  const ov=document.getElementById('dropov'); if(!ov) return; let depth=0;
+  const vis=id=>{ const n=document.getElementById(id); return !!(n&&n.offsetParent!==null&&!n.closest('[hidden]')); };
+  const hasFiles=e=>{ const t=e.dataTransfer&&e.dataTransfer.types; return !!t&&[...t].includes('Files'); };
+  function target(){
+    const ide=document.getElementById('ide'); if(ide&&!ide.hidden) return {k:'ide'};
+    const rs=document.getElementById('rs'); if(rs&&!rs.hidden) return {k:'lib',t:'Drop to add to your library',s:'Documents Garo can use as sources'};
+    if(vis('dm-in')) return {k:'dm',t:'Drop a picture to send',s:'Private chat'};
+    if(vis('g-in')) return {k:'group',t:'Drop to share in this group',s:'Pictures, documents and code files'};
+    if(vis('in')) return {k:'chat',t:(typeof mode!=='undefined'&&mode==='research')?'Drop to add to your library':'Drop files to add them to this chat',s:'Pictures, documents and code files'};
+    return {k:'none',t:'Sign in to add files',s:'Create a free account or log in first'};
+  }
+  function give(files,tg){
+    files=[...files]; if(!files.length) return;
+    if(tg.k==='none'||tg.k==='ide') return;
+    if(typeof user!=='undefined'&&!user) return needAccount('Uploads');
+    if(tg.k==='lib'||(tg.k==='chat'&&typeof mode!=='undefined'&&mode==='research')){ if(tg.k==='chat') openLib(false); return addSources(files); }
+    if(tg.k==='dm'){ const f=files.filter(x=>/^image\//.test(x.type)); if(!f.length) return toast('Only pictures can be sent in private chats.'); toast('Choose how to send your picture.'); return document.getElementById('dm-att').click(); }
+    const inp=document.getElementById(tg.k==='group'?'g-file':'file-up'); if(!inp) return;
+    try{ const dt=new DataTransfer(); files.forEach(x=>dt.items.add(x)); inp.files=dt.files; inp.dispatchEvent(new Event('change',{bubbles:true})); }
+    catch(err){ toast('Your browser cannot take dropped files here. Use the + button instead.'); }
+  }
+  const show=tg=>{ document.getElementById('dz-t').textContent=tg.t; document.getElementById('dz-s').textContent=tg.s; ov.classList.add('on'); };
+  const hide=()=>{ depth=0; ov.classList.remove('on'); };
+  window.addEventListener('dragenter',e=>{ if(!hasFiles(e)) return; e.preventDefault(); depth++; const tg=target(); if(tg.k!=='ide') show(tg); });
+  window.addEventListener('dragover',e=>{ if(!hasFiles(e)) return; e.preventDefault(); try{ e.dataTransfer.dropEffect='copy'; }catch{} });
+  window.addEventListener('dragleave',e=>{ if(!hasFiles(e)) return; depth=Math.max(0,depth-1); if(!depth||(e.clientX<=0&&e.clientY<=0)) hide(); });
+  window.addEventListener('drop',e=>{ if(!hasFiles(e)) return; e.preventDefault(); const tg=target(); hide(); if(e.defaultPrevented&&tg.k==='ide'&&e.__ideHandled) return; if(tg.k==='ide') return; give(e.dataTransfer.files,tg); });
+  window.addEventListener('dragend',hide); window.addEventListener('blur',hide);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') hide(); });
+  // paste a picture or file straight into the message box (Ctrl/Cmd+V), like Claude
+  document.addEventListener('paste',e=>{ const fl=e.clipboardData&&e.clipboardData.files; if(!fl||!fl.length) return; const a=document.activeElement; if(!a||!/^(in|g-in|dm-in)$/.test(a.id||'')) return; e.preventDefault(); give(fl,target()); });
 })();
 </script>
 </body>
