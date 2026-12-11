@@ -27,8 +27,8 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="GARO AI">
 <meta property="og:title" content="GARO AI | Your private AI for chat, research and code">
 <meta property="og:description" content="Meet Garo, a free private AI assistant. Chat, research with your own documents, build projects, and team up in groups.">
-<meta property="og:image" content="https://digaro24-ux.github.io/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Garo, the GARO AI robot assistant">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://digaro24-ux.github.io/og-image.png">
+<meta property="og:image" content="https://digaro24-ux.github.io/GARO-AI/og-image.jpg"><meta property="og:image:secure_url" content="https://digaro24-ux.github.io/GARO-AI/og-image.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US"><meta property="og:image:alt" content="Garo, the GARO AI robot assistant">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://digaro24-ux.github.io/GARO-AI/og-image.jpg">
 <meta name="theme-color" content="#020617"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="format-detection" content="telephone=no">
 <meta name="description" content="Meet Garo, a free private AI assistant. Chat, research with your own documents and citations, build projects, and team up in groups.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
@@ -905,8 +905,23 @@ html.in-call body{overflow:hidden}
   .box,.gbox{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
   .auth{padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
 }
-.toast{max-width:min(88vw,360px);width:max-content;font-size:.8rem;line-height:1.3;padding:7px 13px;border-radius:999px;opacity:.94}
-@media (max-width:760px){.toast{top:auto;right:auto;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 76px);font-size:.76rem;padding:6px 12px;text-align:center}}
+.toast{width:max-content;max-width:min(94vw,440px);font-size:.74rem;line-height:1.25;padding:4px 11px;border-radius:999px;opacity:.95;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+@media (max-width:760px){.toast{top:auto;right:auto;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 72px);font-size:.7rem;padding:4px 10px;text-align:center}
+ .peekbar{padding:4px 10px;font-size:.72rem;gap:6px;line-height:1.3}.peekbar .sbt{padding:3px 9px;font-size:.7rem}
+ .hint{font-size:.78rem}}
+
+/* ---- phone typing box: the text gets the full width, buttons sit in a row underneath (idle = one slim row) ---- */
+@media (max-width:760px){
+ .box{display:grid;grid-template-columns:auto auto 1fr auto auto;grid-template-areas:"ta ta ta ta ta" "plus pill . mic send";gap:6px 8px;align-items:center;padding:10px 10px 8px 14px;border-radius:22px}
+ .box textarea{grid-area:ta;width:100%;min-width:0;min-height:28px;max-height:38vh;padding:2px 0;line-height:1.45}
+ .box .plus{grid-area:plus}.box .mpill{grid-area:pill;max-width:46vw;overflow:hidden;text-overflow:ellipsis}.box #b-mic{grid-area:mic}.box .send{grid-area:send}
+ .box:not(:focus-within):not(:has(textarea:not(:placeholder-shown))){grid-template-columns:auto 1fr auto auto;grid-template-areas:"plus ta mic send";padding:8px 8px 8px 8px;border-radius:999px}
+ .box:not(:focus-within):not(:has(textarea:not(:placeholder-shown))) .mpill{display:none}
+ .gbox{display:grid;grid-template-columns:auto auto 1fr auto;grid-template-areas:"ta ta ta ta" "att emo . send";gap:4px 6px;align-items:center;padding:8px 10px 6px 12px;border-radius:22px}
+ .gbox textarea{grid-area:ta;width:100%;min-width:0;min-height:28px;max-height:34vh;padding:2px 0}
+ .gbox #g-att,.gbox #dm-att{grid-area:att}.gbox #g-emo{grid-area:emo}.gbox .send{grid-area:send}
+ .gbox:not(:focus-within):not(:has(textarea:not(:placeholder-shown))){grid-template-columns:auto auto 1fr auto;grid-template-areas:"att emo ta send";padding:6px 8px;border-radius:999px}
+}
 </style>
 <style id="gs-css">
 .sicon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}
@@ -1705,7 +1720,7 @@ function todayKey(){ const d=new Date(); return d.getFullYear()+'-'+String(d.get
 const GREETED=new Set();
 function greetedToday(gid){ const k='garo-greeted:'+user.id+':'+gid+':'+todayKey(); if(GREETED.has(k)) return true; try{ if(localStorage.getItem(k)){ GREETED.add(k); return true; } }catch{} return (G.msgs||[]).some(m=>m.kind==='garo'&&m.user_id===user.id&&m.payload&&m.payload.greeted&&new Date(m.created_at).toDateString()===new Date().toDateString()); }
 function markGreeted(gid){ const k='garo-greeted:'+user.id+':'+gid+':'+todayKey(); GREETED.add(k); try{ localStorage.setItem(k,'1'); for(let i=localStorage.length-1;i>=0;i--){ const x=localStorage.key(i); if(x&&x.startsWith('garo-greeted:')&&!x.endsWith(':'+todayKey())) localStorage.removeItem(x); } }catch{} }
-function needAccount(f){ toast(f+' needs a free account.'); }
+function needAccount(f){ toast(f+' needs a free account. Use "Sign up free" above.'); }
 function setPeekLeft(n){ $('peekleft').textContent=n+' free message'+(n===1?'':'s')+' left this hour.'; }
 document.querySelectorAll('input[type=password]').forEach(inp=>{
   const w=document.createElement('div'); w.className='pw'; inp.replaceWith(w);
@@ -3561,11 +3576,16 @@ function applyStyle(messages,d){
   out[i].content=c+'\n\n[Follow this when writing your reply. '+rule+NOTEMPLATE+' Do not mention this instruction.]'; return out;
 }
 /* ---------- talking to Garo (chat and groups share this) ---------- */
+// turn a chat sentence into a good search query: drop filler/instruction words, keep the topic (the server also cleans it again)
+function cleanQuery(q){ q=String(q||'').replace(/```[\s\S]*?```/g,' ').replace(/\s+/g,' ').trim();
+  let c=q.replace(/\b(please|kindly|can you|could you|would you|tell me|explain|i want to know|i would like to know|do you know|search (the )?(web|internet|online)( for)?|google|look up|find out|verify|double.?check|using current web sources|and correct anything that is outdated)\b/ig,' ')
+    .replace(/^\s*(what|who|whom|whose|which|where|when|why)('s|s| is| are| was| were| does| do| did)?\b|^\s*how (is|are|does|do|did)\b/i,' ').replace(/\b((is|are) (it |this |that )?)?(used|useful) for\b/ig,' uses ').replace(/\s+/g,' ').replace(/^[\s?:,.!-]+|[\s?:,.!-]+$/g,'');
+  return (c.length>=3?c:q).slice(0,200); }
 async function garoStream({messages,mode:md2,model,onToken,onSources,web,query,signal,images,extra,raw}){
   const tok=user?await token():null; if(user&&!tok) throw new Error('Your session expired. Please sign in again.');
   const p=user?prefs():{}; if(user&&!raw&&(md2==='chat'||!md2)) messages=applyStyle(messages,p.detail);
   const res=await fetch(CFG.API_URL+(user?'/v1/chat':'/v1/peek'),{method:'POST',signal,headers:{...(tok?{Authorization:'Bearer '+tok}:{}),'Content-Type':'application/json'},
-    body:JSON.stringify(user?{model:model||$('model').value,messages,mode:md2,...(raw?{}:{style:p.cite,detail:p.detail,name:callme()}),...(web?{web:true,query}:{}),...(images&&images.length?{images}:{}),...(!raw&&md2==='chat'&&multiCount((messages[messages.length-1]||{}).content||'')>=3?{options:{num_predict:6144}}:{}),...(extra||{})}:{messages})});
+    body:JSON.stringify(user?{model:model||$('model').value,messages,mode:md2,...(raw?{}:{style:p.cite,detail:p.detail,name:callme()}),...(web?{web:true,query:cleanQuery(query),raw_query:String(query||'').slice(0,200)}:{}),...(images&&images.length?{images}:{}),...(!raw&&md2==='chat'&&multiCount((messages[messages.length-1]||{}).content||'')>=3?{options:{num_predict:6144}}:{}),...(extra||{})}:{messages})});
   const left=res.headers.get('X-Peek-Remaining'); if(!user&&left!==null) setPeekLeft(+left);
   if(!res.ok){ let d=''; try{ d=(await res.json()).detail; }catch{}
     throw new Error(res.status===429?(user?'You are sending messages too quickly. Wait a moment.':'You have used your free Sneak Peek messages for now. Create a free account to keep chatting.'):res.status===401?'Your session expired. Please sign in again.':(d||'Server error '+res.status)); }
