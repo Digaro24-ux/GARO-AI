@@ -1218,8 +1218,9 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
 
 <div id="v-reset" class="au-wrap" hidden>
  <div class="au-card">
-  <h2 class="au-h au-amb">Set New // Password</h2>
+  <h2 class="au-h au-amb" id="rs-h">Set New // Password</h2>
   <form id="f-reset" novalidate>
+   <p class="au-msg" id="rs-note" style="margin:0 0 10px"></p>
    <label class="au-l" for="rs-pass">New password</label>
    <input class="au-i" id="rs-pass" type="password" autocomplete="new-password" minlength="10" required>
    <button class="au-btn au-bamb au-full" type="submit">Save new password</button>
@@ -1623,6 +1624,17 @@ applyTheme(localStorage.getItem('dv-theme')||'dark');
 (function(){ const h=location.hash||''; if(/(^|[#&])error(_code)?=/.test(h)){ try{ const q=new URLSearchParams(h.replace(/^#/,'')); const code=q.get('error_code')||'', d=(q.get('error_description')||'').replace(/\+/g,' ');
   window.__authHashError=/otp_expired|expired|invalid/i.test(code+' '+d)?'That email link has expired or was already used. Sign in and tap "Resend verification email", or use "Forgot password" for a new link.':(d||'That link did not work. Please try again.'); history.replaceState(null,'',location.pathname+location.search+'#login'); }catch{} } })();
 const redirect = location.origin + location.pathname;
+/* Password reset email: sent by our own Gmail sender (Edge Function "send-reset"). Falls back to Supabase's sender only if that function is not deployed yet. */
+let resetToken = null, mustChange = false;
+(function(){ try{ const q=new URLSearchParams(location.search), t=q.get('reset'); if(t&&/^[\w-]{10,200}$/.test(t)){ resetToken=t; recovering=true; q.delete('reset'); history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash); } }catch{} })();
+async function sendResetEmail(email,source){
+  let r; try{ r=await fetch(CFG.SUPABASE_URL+'/functions/v1/send-reset',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.SUPABASE_ANON_KEY,Authorization:'Bearer '+CFG.SUPABASE_ANON_KEY},body:JSON.stringify({email,source:source||'user'}),signal:AbortSignal.timeout(30000)}); }
+  catch{ const e=new Error('We could not reach the server. Check your connection and try again.'); e.code='network'; e.garo=true; throw e; }
+  if(r.status===404){ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:redirect}); if(error) throw error; return {ok:true,legacy:true}; }   // function not deployed yet
+  const j=await r.json().catch(()=>({}));
+  if(r.ok&&j.ok) return j;
+  const e=new Error(j.error==='rate_limited'?(j.retry_after>120?'Too many reset requests for this email. Please try again in about '+Math.ceil(j.retry_after/60)+' minutes.':'Please wait '+(j.retry_after||60)+' seconds before asking for another link.'):j.error==='invalid_email'?'That email address does not look right.':j.error==='not_configured'?'Password reset email is not switched on yet. Please contact support.':j.error==='send_failed'?'We could not send the email right now. Please try again in a few minutes.':'Something went wrong. Please try again.'); e.code=j.error||'error'; e.garo=true; throw e; }
+
 const friendly = e => { const m=String((e&&e.message)||''), c=String((e&&e.code)||'');
   return /invalid login|invalid_credentials/i.test(m+c) ? 'Email or password is incorrect. If you forgot your password, use "Forgot password".'
   : /not confirmed|email_not_confirmed/i.test(m+c) ? 'Your email is not verified yet. Open the link we emailed you (check Spam), or tap "Resend verification email" below.'
@@ -1642,7 +1654,7 @@ function resendBox(msgId,email,type){ const m=$(msgId); let b=m.parentNode.query
   b=document.createElement('button'); b.type='button'; b.className='btn alt au-resend'; b.style.cssText='margin-top:8px;width:100%'; m.after(b); let left=0, t=null;
   const paint=()=>{ b.disabled=left>0; b.textContent=left>0?'Resend in '+left+'s':(type==='signup'?'Resend verification email':'Send the reset link again'); };
   const cool=()=>{ left=60; paint(); clearInterval(t); t=setInterval(()=>{ left--; paint(); if(left<=0) clearInterval(t); },1000); };
-  b.onclick=async()=>{ b.disabled=true; b.textContent='Sending…'; try{ const {error}=type==='signup'?await sb.auth.resend({type:'signup',email,options:{emailRedirectTo:redirect}}):await sb.auth.resetPasswordForEmail(email,{redirectTo:redirect}); if(error) throw error; say(msgId,'Sent to '+email+'. It can take a few minutes. Check Spam or Promotions too.','ok'); }catch(e){ say(msgId,friendly(e),'err'); } cool(); };
+  b.onclick=async()=>{ b.disabled=true; b.textContent='Sending…'; try{ const {error}=type==='signup'?await sb.auth.resend({type:'signup',email,options:{emailRedirectTo:redirect}}):(await sendResetEmail(email,'user'),{}); if(error) throw error; say(msgId,'Sent to '+email+'. It can take a few minutes. Check Spam or Promotions too.','ok'); }catch(e){ say(msgId,e&&e.garo?e.message:friendly(e),'err'); } cool(); };
   paint(); }
 const openAuth=m=>{ location.hash = m==='up'?'#register':m==='reset'?'#reset':'#login'; };
 let curView=null;
@@ -1710,17 +1722,18 @@ $('f-up').onsubmit = async e => { e.preventDefault(); say('msg-up','');
 
 $('f-forgot').onsubmit = async e => { e.preventDefault(); busyBtn(e.target,true);
   const em=$('fg-email').value.trim().toLowerCase(); if(!em){ busyBtn(e.target,false); return say('msg-fg','Enter your email.','err'); }
-  const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:redirect});
-  busyBtn(e.target,false); if(error) return say('msg-fg',friendly(error),'err');
+  let error=null; try{ await sendResetEmail(em,'user'); }catch(x){ error=x; }
+  busyBtn(e.target,false); if(error) return say('msg-fg',error.garo?error.message:friendly(error),'err');
   say('msg-fg','If '+em+' has an account, a reset link is on its way. It can take a few minutes. Check Spam too.','ok'); resendBox('msg-fg',em,'reset'); };
 
 $('f-reset').onsubmit = async e => { e.preventDefault(); const p=$('rs-pass').value;
   if(!strong(p)) return say('msg-rs','Password needs 10+ characters with a letter and a number.','err');
   busyBtn(e.target,true);
-  const {error}=await sb.auth.updateUser({password:p}); busyBtn(e.target,false);
+  if(resetToken){ const {error:ve}=await sb.auth.verifyOtp({type:'recovery',token_hash:resetToken}); if(ve){ busyBtn(e.target,false); resetToken=null; recovering=false; mustChange=false; view('forgot'); return say('msg-fg','That reset link has expired or was already used. Enter your email to get a new one.','err'); } }
+  const {error}=await sb.auth.updateUser({password:p,data:{must_change_password:false}}); busyBtn(e.target,false);
   if(error) return say('msg-rs',friendly(error),'err');
-  recovering=false; history.replaceState(null,'',location.pathname); toast('Password updated');
-  const {data:{session}}=await sb.auth.getSession(); if(session) enterApp(session); else route(); };
+  resetToken=null; mustChange=false; recovering=false; history.replaceState(null,'',location.pathname); toast('Password updated'); try{ await sb.auth.signOut({scope:'others'}); }catch{}
+  const {data:{session}}=await sb.auth.getSession(); if(session&&session.user&&session.user.user_metadata) session.user.user_metadata.must_change_password=false; if(session) enterApp(session); else route(); };
 
 $('out').onclick = () => { $('profile').hidden=true; sessionStorage.removeItem('dv-mode'); logoutLog().finally(()=>sb.auth.signOut()); };
 $('out-all').onclick = () => { $('profile').hidden=true; sessionStorage.removeItem('dv-mode'); logoutLog().finally(()=>sb.auth.signOut({scope:'global'})); };
@@ -1804,6 +1817,7 @@ setInterval(sessionAlive,120000); document.addEventListener('visibilitychange',(
 /* ---------- app ---------- */
 function leaveApp(){ try{ GCALL.end(); CALLS.stop(); }catch{} welcomeSignOut(); if(window.dmReset) dmReset(); v4Reset(); user=null; chats=[]; cur=null; pending=[]; lib.length=0; mode='chat'; stopBday(); PHONE=null; $('pnudge').hidden=true; stopGroup(); stopPoll(); G.list=[]; G.profiles={}; try{ setTab('chats'); }catch{} renderAtts(); refreshChip(); $('in').placeholder=PLACE.chat; $('onb').hidden=true; $('rs').hidden=true; $('role').hidden=true; $('vgate').hidden=true; $('profile').hidden=true; $('app').hidden=true; $('dot').className='dot'; $('stxt').textContent=''; route(); }
 async function enterApp(session){
+  if(session&&session.user&&session.user.user_metadata&&session.user.user_metadata.must_change_password===true&&!mustChange){ mustChange=true; recovering=true; $('rs-h').textContent='Create Your // Password'; $('rs-note').textContent='You signed in with a temporary password. Choose your own new password to continue.'; route(); return; }
   if (user && user.id===session.user.id) return;
   user = session.user; $('site').hidden=true; guestUI(false); setWho(); history.replaceState(null,'',location.pathname+location.search);
   window.MODELS_P=loadModels(); await loadChats(); welcomeNewSignIn(); newChat(); pollStatus(); resumePending(); dmInit();
@@ -3193,13 +3207,13 @@ function openUser(id){ openSheet('User',async b=>{ b.innerHTML='<p class="hint l
   const gen=()=>{ const w='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789'; const r=crypto.getRandomValues(new Uint32Array(12)); let o=''; for(const n of r) o+=w[n%w.length]; return o.slice(0,10)+'7'+'k'; };
   const res=el('p',{className:'hint',role:'status',style:'user-select:all;word-break:break-all'});
   rescue.append(pw,el('div',{},abtn('Make one for me',()=>{ pw.value=gen(); }),abtn('Set temporary password',async()=>{ const v=pw.value.trim(); if(v.length<10||!/[A-Za-z]/.test(v)||!/\d/.test(v)) return toast('The password needs 10+ characters with a letter and a number.'); if(!confirmIn('Set this temporary password for '+nm+'? They are signed out everywhere and can sign in with it.')) return;
-    try{ await rpc('site_admin_set_temp_password',{p_user:id,p_password:v}); res.textContent='Done. Send them: email '+d.email+' · temporary password '+v+' . Ask them to change it in their profile straight away.'; res.style.color='var(--ok)'; try{ await navigator.clipboard.writeText('Email: '+d.email+'\nTemporary password: '+v); toast('Copied. Send it to them privately.'); }catch{ toast('Password set'); } pw.value=''; }catch(e){ res.textContent=need9(e); res.style.color='var(--bad)'; } },{main:true})),res);
+    try{ await rpc('site_admin_set_temp_password',{p_user:id,p_password:v}); res.textContent='Done. Send them: email '+d.email+' · temporary password '+v+' . When they sign in they will be asked to create their own new password, so this one stops working after that.'; res.style.color='var(--ok)'; try{ await navigator.clipboard.writeText('Email: '+d.email+'\nTemporary password: '+v); toast('Copied. Send it to them privately.'); }catch{ toast('Password set'); } pw.value=''; }catch(e){ res.textContent=need9(e); res.style.color='var(--bad)'; } },{main:true})),res);
   acts.append(rescue);
   // 3) email link and sign-out
-  acts.append(abtn('Send password reset link',async()=>{ if(!d.email) return; if(!confirmIn('Email a password reset link to '+d.email+'?')) return; const {error}=await sb.auth.resetPasswordForEmail(d.email,{redirectTo:location.origin+location.pathname}); if(error){ res.textContent=smtpHelp(error.message||''); res.style.color='var(--bad)'; return toast('The reset email could not be sent. See the note below.'); } notePost('user.password_recovery','user',id); toast('Reset link requested for '+d.email+'. If it never arrives, use a temporary password.'); }));
+  acts.append(abtn('Send password reset link',async()=>{ if(!d.email) return; if(!confirmIn('Email a password reset link to '+d.email+'?')) return; let error=null; try{ await sendResetEmail(d.email,'admin'); }catch(x){ error=x; } if(error){ res.textContent=smtpHelp(error.message||'')+' If it keeps failing, use a temporary password.'; res.style.color='var(--bad)'; return toast('The reset email could not be sent. See the note below.'); } notePost('user.password_recovery','user',id); toast('Reset link requested for '+d.email+'. If it never arrives, use a temporary password.'); }));
   acts.append(abtn('Sign out everywhere',async()=>{ if(!confirmIn('Sign '+nm+' out of every device? They can log in again.')) return; try{ const n=await rpc('site_admin_revoke_sessions',{p_user:id}); toast(nm+' is signed out ('+(n||0)+' session'+(n===1?'':'s')+' ended). Open pages sign out within a few minutes.'); refresh(); }catch(e){ toast(need9(e)); } }));
   if(!d.is_admin) acts.append(abtn(d.suspended?'Reactivate account':'Suspend account',async()=>{ const why=d.suspended?'':prompt('Reason for suspending '+nm+' (kept in the audit log):'); if(!d.suspended&&why===null) return; if(!confirmIn((d.suspended?'Reactivate ':'Suspend ')+nm+'?')) return; try{ await rpc('site_admin_set_suspended',{p_user:id,p_suspend:!d.suspended,p_reason:why||null}); toast(d.suspended?'Account reactivated':'Account suspended'); refresh(); }catch(e){ toast(e.message); } },{danger:!d.suspended}));
-  b.append(pane('Account actions',acts,el('p',{className:'hint',textContent:'Nobody can read a user’s password. If emails do not reach people, mark the email as verified or set a temporary password above.'})));
+  b.append(pane('Account actions',acts,el('p',{className:'hint',textContent:'Nobody can read a user’s password. The reset link is sent from our own Gmail sender. If an email still does not reach someone, mark the email as verified or give them a temporary password above (they must replace it when they sign in).'})));
   // notes
   const nt=el('textarea',{rows:2,maxLength:4000,placeholder:'Internal note (only administrators see this)',style:'width:100%'}); const nl=el('div'); (notes||[]).forEach(n=>nl.append(row(el('div',{textContent:n.note,style:'white-space:pre-wrap'}),el('div',{className:'hint',textContent:n.author_email+' · '+dtm(n.created_at)}))));
   b.append(pane('Administrator notes',nt,abtn('Add note',async()=>{ if(!nt.value.trim()) return; try{ await rpc('site_admin_add_note',{p_user:id,p_note:nt.value}); toast('Note added'); refresh(); }catch(e){ toast(e.message); } },{main:true}),nl));
