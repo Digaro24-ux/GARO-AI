@@ -1306,11 +1306,11 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
  <button class="bp-msg" id="bp-msg" type="button">See my message from Garo</button>
 </div></section>
 <section id="vgate" class="auth" hidden style="z-index:60"><div class="card" style="text-align:center" role="dialog" aria-label="Verify your email">
- <h1>Verify your email</h1>
- <p class="sub" id="vg-sub">We will email a code to confirm this address.</p>
+ <h1>Code Requested</h1>
+ <p class="sub" id="vg-sub">Enter the six-digit code sent to your email address.</p>
  <input class="sin" id="vg-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Enter the code" style="text-align:center;letter-spacing:.3em;font-size:1.2rem;margin-top:14px">
  <button class="btn" id="vg-ok" type="button">Verify</button>
- <button class="btn alt" id="vg-send" type="button">Send me a code</button>
+ <button class="btn alt" id="vg-send" type="button">Resend code</button>
  <p class="hint" id="vg-msg" role="status" aria-live="polite" style="min-height:1.3em;margin-top:12px"></p>
  <p class="hint">No email after a few minutes? Check Spam or Promotions, then tap the button again.</p>
  <button class="btn alt" id="vg-skip" type="button" hidden>Not now</button>
@@ -1604,8 +1604,8 @@ const CFG = {
   API_URL: "https://garoai.duckdns.org",
   CALL_WS_URL: "",         // Call Garo audio backend, e.g. "wss://garoai.duckdns.org/v1/call". Empty = use the built-in browser voice pipeline (works today). See GARO-CALL-BACKEND.md
   RESET_MODE: "supabase",   // "supabase": reset emails go out through Supabase (set Brevo/any SMTP in Supabase > Authentication > SMTP). "function": use our own Edge Function "send-reset" (Gmail/SMTP) instead.
-  VERIFY_EMAIL: false,     // false: people register and go straight into the app, with no email code screen. true: bring the emailed-code screen back.
-  REQUIRE_VERIFY: true,    // true: new accounts get in at once, then must confirm their email with an emailed code before using the app. false: they only see a Not now button.
+  VERIFY_EMAIL: false,     // Legacy post-login code gate is off; new signup verification is enforced by Supabase Confirm email.
+  REQUIRE_VERIFY: true,    // Legacy post-login gate setting; does not disable Supabase signup email confirmation.
   GOOGLE: false,           // set true after enabling Google in Supabase -> Authentication -> Providers
   ADMIN_URL: "https://garoai-admin.duckdns.org",
   ADMIN_EMAILS: ["digaroinyang@gmail.com"],   // only decides who is offered the admin shortcut; the admin console has its own login
@@ -1616,6 +1616,9 @@ const sb = supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
 const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let user = null, chats = [], cur = null, busy = false, ctl = null, pending = [], mode = 'chat';
+// A new signup stays here until Supabase confirms its six-digit email OTP.
+let pendingSignupEmail = '';
+try { pendingSignupEmail = sessionStorage.getItem('garo-pending-signup-email') || ''; } catch {}
 const lib = [];                       // Deep Research sources, kept in memory for this session
 const applyTheme=t=>{ if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; else delete document.documentElement.dataset.theme; };
 applyTheme(localStorage.getItem('dv-theme')||'dark');
@@ -1672,6 +1675,7 @@ function route(){
   if(j){ setPendingInvite(j[1]); history.replaceState(null,'',location.pathname+location.search);
     if(user){ handleJoin(); return; } view('login'); say('msg-in','Sign in or register to join the group you were invited to.','ok'); return; }
   if(recovering){ view('reset'); return; }
+  if(pendingSignupEmail){ showSignupVerify(pendingSignupEmail); return; }
   if(user) return;                                   // signed in: stay in the app
   if(h==='peek'){ startPeek(); return; }
   view(['login','register','forgot'].includes(h)?h:'landing');
@@ -1680,8 +1684,19 @@ window.addEventListener('hashchange',route);
 function startPeek(){ $('site').hidden=true; curView=null; guestUI(true); $('model').innerHTML='<option>Sneak Peek model</option>'; newChat(); }
 
 $('f-in').onsubmit = async e => { e.preventDefault(); busyBtn(e.target,true); say('msg-in','');
-  const {error}=await sb.auth.signInWithPassword({email:$('in-email').value.trim().toLowerCase(),password:$('in-pass').value});
-  busyBtn(e.target,false); if(error){ say('msg-in',friendly(error),'err'); if(/not confirmed|email_not_confirmed/i.test(String(error.message)+String(error.code))) resendBox('msg-in',$('in-email').value.trim().toLowerCase(),'signup'); else { const b=$('msg-in').parentNode.querySelector('.au-resend'); if(b) b.remove(); } const i=uaInfo(); sb.rpc('log_failed_login',{p_email:$('in-email').value.trim(),p_ua:i.ua,p_browser:i.browser,p_os:i.os}).then(()=>{},()=>{}); } };
+  const email=$('in-email').value.trim().toLowerCase();
+  const {error}=await sb.auth.signInWithPassword({email,password:$('in-pass').value});
+  busyBtn(e.target,false);
+  if(error){
+    if(/not confirmed|email_not_confirmed/i.test(String(error.message)+String(error.code))){
+      pendingSignupEmail=email; try{ sessionStorage.setItem('garo-pending-signup-email',email); }catch{}
+      showSignupVerify(email); say('vg-msg','This account still needs email verification. Enter your signup code or request a new one.','ok');
+    } else {
+      say('msg-in',friendly(error),'err'); const b=$('msg-in').parentNode.querySelector('.au-resend'); if(b) b.remove();
+    }
+    const i=uaInfo(); sb.rpc('log_failed_login',{p_email:email,p_ua:i.ua,p_browser:i.browser,p_os:i.os}).then(()=>{},()=>{});
+  }
+};
 
 $('f-up').onsubmit = async e => { e.preventDefault(); say('msg-up','');
   if(SETTINGS.allow_registration===false) return say('msg-up','New sign-ups are paused for now. Please try again later.','err');
@@ -1698,29 +1713,34 @@ $('f-up').onsubmit = async e => { e.preventDefault(); say('msg-up','');
   if(!strong(p)) return say('msg-up','Password needs 10+ characters with a letter and a number.','err');
   if(p!==$('up-pass2').value) return say('msg-up','Passwords do not match.','err');
   if(!$('up-terms').checked) return say('msg-up','Please accept the Terms and Privacy Policy.','err');
+
   busyBtn(e.target,true);
-  const {data:su,error}=await sb.auth.signUp({email,password:p,options:{emailRedirectTo:redirect,data:{full_name:name.slice(0,60),country:$('up-country').value,dob,phone:pn.phone}}});
+  // Supabase sends the signup OTP using the Confirm signup template ({{ .Token }}).
+  // Do not use the register Edge Function here: it bypasses email confirmation.
+  const {data:su,error}=await sb.auth.signUp({email,password:p,options:{data:{full_name:name.slice(0,60),country:$('up-country').value,dob,phone:pn.phone}}});
   busyBtn(e.target,false);
-  if(error&&/rate limit|over_email_send_rate_limit|error sending|smtp|unexpected_failure/i.test(String(error.message)+String(error.code))){
-    /* The email service is busy: create the account without any email (Edge Function "register"), sign in, and verify afterwards. */
-    try{ busyBtn(e.target,true); const fr=await sb.functions.invoke('register',{body:{email,password:p,data:{full_name:name.slice(0,60),country:$('up-country').value,dob,phone:pn.phone}}});
-      if(!fr.error&&fr.data&&fr.data.ok){ const {data:si,error:se}=await sb.auth.signInWithPassword({email,password:p}); busyBtn(e.target,false);
-        if(!se&&si&&si.session){ e.target.reset(); CP_UP.set('NG'); updateMeter(''); try{ verifyGate(CFG.VERIFY_EMAIL===true); }catch{} return; }
-        return say('msg-up','Your account was created. Sign in with your email and password.','ok'); }
-      busyBtn(e.target,false); let m=''; try{ m=(fr.error&&fr.error.context&&await fr.error.context.json()).error||''; }catch{} if(m) return say('msg-up',m,'err'); }catch{ busyBtn(e.target,false); } }
-  if(error){ say('msg-up',friendly(error),'err'); if(/error sending|smtp|unexpected_failure/i.test(String(error.message)+String(error.code))) resendBox('msg-up',email,'signup'); return; }
-  // Supabase hides whether an email is already registered: an empty identities list means it is.
-  if(su&&su.user&&Array.isArray(su.user.identities)&&su.user.identities.length===0) return say('msg-up','That email already has an account. Sign in, or use "Forgot password". No new email was sent.','err');
-  if(su&&su.session){ e.target.reset();   // email confirmation is switched off: signed in straight away, verify afterwards
-    if(CFG.VERIFY_EMAIL===true){ try{ await sb.auth.updateUser({data:{nv:true}}); }catch{} verifyGate(true); }
-    CP_UP.set('NG'); updateMeter(''); return; }
-  /* Confirm email is still ON in Supabase, so no session came back. Create the account through the "register" function
-     (no email needed) and sign in right away, so nobody is left waiting on an inbox. */
-  try{ busyBtn(e.target,true); const fr2=await sb.functions.invoke('register',{body:{email,password:p,data:{full_name:name.slice(0,60),country:$('up-country').value,dob,phone:pn.phone}}});
-    if(!fr2.error&&fr2.data&&fr2.data.ok){ const {data:si2,error:se2}=await sb.auth.signInWithPassword({email,password:p}); busyBtn(e.target,false);
-      if(!se2&&si2&&si2.session){ e.target.reset(); CP_UP.set('NG'); updateMeter(''); return; } }
-    busyBtn(e.target,false); }catch{ busyBtn(e.target,false); }
-  e.target.reset(); CP_UP.set('NG'); updateMeter(''); say('msg-up','Account created. We emailed a verification link to '+email+'. Open it, then sign in. Nothing in your inbox after a few minutes? Check Spam, then tap Resend.','ok'); resendBox('msg-up',email,'signup'); };
+
+  if(error){
+    say('msg-up',friendly(error),'err');
+    if(/error sending|smtp|unexpected_failure/i.test(String(error.message)+String(error.code))) resendBox('msg-up',email,'signup');
+    return;
+  }
+  // Supabase returns an empty identities array when this email is already registered.
+  if(su&&su.user&&Array.isArray(su.user.identities)&&su.user.identities.length===0)
+    return say('msg-up','That email already has an account. Sign in, or use "Forgot password".','err');
+
+  if(su&&su.session){
+    // A session at signup means Supabase email confirmation is OFF. Do not let an unverified signup enter GARO AI.
+    await sb.auth.signOut({scope:'local'});
+    return say('msg-up','Email confirmation is not enabled in Supabase. Turn ON Authentication > Providers > Email > Confirm email, then try again.','err');
+  }
+  if(!su||!su.user) return say('msg-up','We could not complete registration. Please try again.','err');
+
+  pendingSignupEmail=email;
+  try{ sessionStorage.setItem('garo-pending-signup-email',email); }catch{}
+  e.target.reset(); CP_UP.set('NG'); updateMeter('');
+  showSignupVerify(email);
+};
 
 $('f-forgot').onsubmit = async e => { e.preventDefault(); busyBtn(e.target,true);
   const em=$('fg-email').value.trim().toLowerCase(); if(!em){ busyBtn(e.target,false); return say('msg-fg','Enter your email.','err'); }
@@ -4475,18 +4495,34 @@ async function obFinish(){
 $('onb-next').onclick=obNext; $('onb-back').onclick=()=>{ if(obStep>0){ obStep--; drawOnb(); } };
 $('onb-skip').onclick=async()=>{ $('onb').hidden=true; await sb.auth.updateUser({data:{onboarded:true}}).then(r=>{ if(r.data&&r.data.user) user=r.data.user; }); const d=obDone; obDone=null; if(d) d(); };
 
-/* ---------- verify email AFTER signing in (6-digit code). Registration itself sends no email, so it can never hit Supabase's email limit. ---------- */
+/* ---------- six-digit email verification ---------- */
 const needsVerify=()=>{ if(CFG.VERIFY_EMAIL!==true) return false; const m=(user&&user.user_metadata)||{}; return !!(user&&m.nv===true&&m.ev!==true); };
 let vgLeft=0, vgT=null;
-function vgPaint(){ const b=$('vg-send'); b.disabled=vgLeft>0; b.textContent=vgLeft>0?'Send again in '+vgLeft+'s':'Send me a code'; }
+function vgPaint(){ const b=$('vg-send'); b.disabled=vgLeft>0; b.textContent=vgLeft>0?'Resend in '+vgLeft+'s':'Resend code'; }
 function vgCool(){ vgLeft=60; vgPaint(); clearInterval(vgT); vgT=setInterval(()=>{ vgLeft--; vgPaint(); if(vgLeft<=0) clearInterval(vgT); },1000); }
-async function vgSend(){ if(!user||vgLeft>0) return; $('vg-send').disabled=true; $('vg-send').textContent='Sending…';
-  /* Sends an emailed CODE (the {{ .Token }} in the Supabase email template). No emailRedirectTo: nothing here depends on a link. */
-  const {error}=await sb.auth.signInWithOtp({email:user.email,options:{shouldCreateUser:false}});
+function showSignupVerify(email){
+  $('site').hidden=true; $('app').hidden=true;
+  $('vg-sub').textContent='We sent a six-digit verification code to '+email+'. Enter it below to activate your GARO AI account.';
+  $('vg-code').value=''; $('vg-ok').disabled=false; $('vg-skip').hidden=true;
+  $('vg-send').hidden=false; $('vg-send').textContent='Resend code'; $('vg-out').textContent='Back to sign in';
+  say('vg-msg','Check your inbox, Spam or Promotions folder.','ok');
+  $('vgate').hidden=false;
+}
+async function vgSend(){
+  if(vgLeft>0) return;
+  const email=pendingSignupEmail || (user&&user.email);
+  if(!email) return;
+  $('vg-send').disabled=true; $('vg-send').textContent='Sending…';
+  // Pending new accounts must use resend(type: signup), which sends the Confirm signup OTP.
+  const result=pendingSignupEmail
+    ? await sb.auth.resend({type:'signup',email:pendingSignupEmail})
+    : await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
+  const error=result.error;
   if(error){ const em=String(error.message||'')+(error.code||'');
     say('vg-msg',/error sending|smtp|unexpected_failure|535|550/i.test(em)?'We could not send the email right now. Please try again in a few minutes.':friendly(error),'err');
     vgLeft=0; vgPaint(); if(/rate|too many/i.test(em)) vgCool(); return; }
-  say('vg-msg','Code sent to '+user.email+'. It can take a few minutes. Check Spam or Promotions too.','ok'); vgCool(); }
+  say('vg-msg','A new code has been sent to '+email+'. Check your inbox and Spam folder.','ok'); vgCool();
+}
 async function verifyGate(autoSend){
   if(!user){ $('vgate').hidden=true; return; }
   try{ const {data}=await sb.auth.getUser(); if(data&&data.user) user=data.user; }catch{}
@@ -4496,24 +4532,43 @@ async function verifyGate(autoSend){
   if(autoSend===true) vgSend(); }
 $('vg-send').onclick=vgSend;
 $('vg-skip').onclick=()=>{ $('vgate').hidden=true; };
-$('vg-out').onclick=()=>{ $('vgate').hidden=true; logoutLog().finally(()=>sb.auth.signOut()); };
+$('vg-out').onclick=()=>{
+  if(pendingSignupEmail){
+    pendingSignupEmail=''; try{ sessionStorage.removeItem('garo-pending-signup-email'); }catch{}
+    $('vgate').hidden=true; $('vg-out').textContent='Log out'; view('login'); return;
+  }
+  $('vgate').hidden=true; logoutLog().finally(()=>sb.auth.signOut());
+};
 $('vg-ok').onclick=async()=>{
   const t=$('vg-code').value.replace(/\D/g,'');
-  if(t.length<6) return say('vg-msg','Enter the code from your email.','err');
-  if(!user||!user.email) return say('vg-msg','Please sign in again.','err');
+  if(t.length<6) return say('vg-msg','Enter the six-digit code from your email.','err');
   $('vg-ok').disabled=true; say('vg-msg','Checking…');
-  /* verifyOtp checks the code the person typed. type 'email' is what signInWithOtp issues; 'signup' and 'magiclink'
-     are tried only if Supabase answers with a code that does not match that type (older unconfirmed accounts). */
+
+  if(pendingSignupEmail){
+    const email=pendingSignupEmail;
+    const {data,error}=await sb.auth.verifyOtp({email,token:t,type:'signup'});
+    if(error){ $('vg-ok').disabled=false; return say('vg-msg',/expired|invalid|otp|token/i.test(String(error.message||'')+String(error.code||''))?'That code is incorrect or has expired. Request a new code and try again.':friendly(error),'err'); }
+    pendingSignupEmail=''; try{ sessionStorage.removeItem('garo-pending-signup-email'); }catch{}
+    $('vg-ok').disabled=false; $('vg-code').value=''; $('vgate').hidden=true; $('vg-out').textContent='Log out';
+    const {data:{session}}=await sb.auth.getSession();
+    if(session){ await enterApp(session); toast('Email verified. Welcome to Garo!'); }
+    else { view('login'); say('msg-in','Your email is verified. Sign in with your email and password.','ok'); }
+    return;
+  }
+
+  if(!user||!user.email){ $('vg-ok').disabled=false; return say('vg-msg','Please sign in again.','err'); }
+  /* Legacy post-login verification flow for accounts explicitly marked nv=true. */
   let error=null;
   for(const type of ['email','signup','magiclink']){
     const r=await sb.auth.verifyOtp({email:user.email,token:t,type}); error=r.error;
     if(!error) break;
     if(!/invalid|expired|not found|otp|token/i.test(String(error.message||'')+String(error.code||''))) break;
   }
-  if(error){ $('vg-ok').disabled=false; return say('vg-msg',/expired|invalid|otp|token/i.test(String(error.message||'')+String(error.code||''))?'That code is wrong or has expired. Tap "Send me a code" for a new one.':friendly(error),'err'); }
+  if(error){ $('vg-ok').disabled=false; return say('vg-msg',/expired|invalid|otp|token/i.test(String(error.message||'')+String(error.code||''))?'That code is wrong or has expired. Tap "Resend code" for a new one.':friendly(error),'err'); }
   try{ await sb.auth.updateUser({data:{ev:true}}); }catch{}
   try{ const {data}=await sb.auth.getUser(); if(data&&data.user) user=data.user; }catch{}
-  $('vg-ok').disabled=false; $('vg-code').value=''; $('vgate').hidden=true; toast('Email verified. Welcome to Garo!'); };
+  $('vg-ok').disabled=false; $('vg-code').value=''; $('vgate').hidden=true; toast('Email verified. Welcome to Garo!');
+};
 $('vg-code').addEventListener('input',()=>{ const c=$('vg-code'), d=c.value.replace(/\D/g,'').slice(0,8); if(c.value!==d) c.value=d; });
 $('vg-code').addEventListener('keydown',e=>{ if(e.key==='Enter') $('vg-ok').click(); });
 
