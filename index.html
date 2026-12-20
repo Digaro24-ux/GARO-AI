@@ -44,7 +44,18 @@ button,input,textarea,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 h1{font:700 2rem/1.15 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0 0 6px}
 /* auth */
-.auth{position:fixed;inset:0;z-index:20;background:rgba(8,14,26,.6);overflow-y:auto;display:flex;padding:16px}.card{position:relative;margin:auto}.close{position:absolute;top:10px;right:12px;background:none;border:0;font-size:1.2rem;color:var(--muted);cursor:pointer;padding:6px}.pw{position:relative}.pw input{padding-right:64px}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--muted);cursor:pointer;font-size:1.1rem;padding:6px}.meter{height:4px;border-radius:2px;background:var(--line);margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--bad);transition:width .2s,background .2s}.rules{list-style:none;margin:6px 0 0;padding:0;font-size:.8rem;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}.rules .y{color:var(--ok)}.gb{display:flex;gap:8px;margin-left:auto}.gb button,.sbt{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:.9rem}.gb .pri{background:var(--sky);color:var(--onsky);border-color:var(--sky)}.toast{position:fixed;top:16px;right:16px;z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.9rem}.legal{text-align:center;font-size:.78rem;color:var(--muted);margin:2px 0 0}.legal a{color:inherit;margin:0 8px}
+.auth{position:fixed;inset:0;z-index:20;background:rgba(8,14,26,.6);overflow-y:auto;display:flex;padding:16px}.card{position:relative;margin:auto}
+/* First-run onboarding is a dedicated screen, never a translucent overlay on the landing page or app. */
+.onb-screen{z-index:45;background:var(--bg);align-items:center;justify-content:center;padding:clamp(16px,4vw,36px);}
+.onb-screen .onb-card{width:min(100%,560px);max-width:560px;max-height:calc(100dvh - 32px);overflow-y:auto;padding:clamp(22px,4vw,36px);border-radius:20px;box-shadow:0 24px 80px rgba(0,0,0,.22);}
+.onb-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px;color:var(--ink)}
+.onb-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--sky);color:var(--onsky);font-weight:800;font-size:1.35rem;}
+.onb-brand b,.onb-brand small{display:block;line-height:1.25}.onb-brand b{letter-spacing:.08em;font-size:.9rem}.onb-brand small{color:var(--muted);font-size:.78rem;margin-top:3px}
+.onb-intro{margin:0 0 22px;color:var(--muted);font-size:.92rem;line-height:1.55}
+.onb-screen #onb-step{margin:0 0 5px;color:var(--sky);font-weight:700;letter-spacing:.04em}
+.onb-screen #onb-body{margin-top:8px}.onb-screen .row{gap:10px;flex-wrap:wrap}.onb-screen .row button{flex:1;min-width:100px}
+@media(max-width:520px){.onb-screen{padding:12px}.onb-screen .onb-card{max-height:calc(100dvh - 24px);padding:20px;border-radius:16px}.onb-screen .row{display:grid;grid-template-columns:1fr 1fr}.onb-screen .row button:last-child{grid-column:1/-1}}
+.close{position:absolute;top:10px;right:12px;background:none;border:0;font-size:1.2rem;color:var(--muted);cursor:pointer;padding:6px}.pw{position:relative}.pw input{padding-right:64px}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--muted);cursor:pointer;font-size:1.1rem;padding:6px}.meter{height:4px;border-radius:2px;background:var(--line);margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--bad);transition:width .2s,background .2s}.rules{list-style:none;margin:6px 0 0;padding:0;font-size:.8rem;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}.rules .y{color:var(--ok)}.gb{display:flex;gap:8px;margin-left:auto}.gb button,.sbt{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:.9rem}.gb .pri{background:var(--sky);color:var(--onsky);border-color:var(--sky)}.toast{position:fixed;top:16px;right:16px;z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.9rem}.legal{text-align:center;font-size:.78rem;color:var(--muted);margin:2px 0 0}.legal a{color:inherit;margin:0 8px}
 .card{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
 .sub{color:var(--muted);margin:0 0 20px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin-bottom:18px}
@@ -1248,7 +1259,9 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
  <div class="rsfoot"><button class="btn alt" id="rs-add" type="button">+ Add documents</button><button class="btn" id="rs-done" type="button">Done</button></div>
  <input id="rs-file" type="file" multiple hidden>
 </div></section>
-<section id="onb" class="auth" hidden><div class="card">
+<section id="onb" class="auth onb-screen" hidden><div class="card onb-card">
+ <div class="onb-brand"><span class="onb-mark">G</span><span><b>GARO AI</b><small>Personalise your workspace</small></span></div>
+ <p class="onb-intro">A few quick questions will help Garo tailor your experience. You can change these preferences later in your profile.</p>
  <p class="hint" id="onb-step"></p><h1 id="onb-q" style="font-size:1.4rem;margin:4px 0 12px"></h1><div id="onb-body"></div>
  <p class="hint" id="onb-msg" role="alert" style="color:var(--bad)"></p>
  <div class="row" style="margin-top:14px"><button class="btn alt" id="onb-skip" type="button">Skip for now</button><button class="btn alt" id="onb-back" type="button">Back</button><button class="btn" id="onb-next" type="button">Next</button></div>
@@ -1837,7 +1850,7 @@ async function sessionAlive(){ if(!user) return; try{ const {error}=await sb.aut
 setInterval(sessionAlive,120000); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') sessionAlive(); });
 
 /* ---------- app ---------- */
-function leaveApp(){ try{ GCALL.end(); CALLS.stop(); }catch{} welcomeSignOut(); if(window.dmReset) dmReset(); v4Reset(); user=null; chats=[]; cur=null; pending=[]; lib.length=0; mode='chat'; stopBday(); PHONE=null; $('pnudge').hidden=true; stopGroup(); stopPoll(); G.list=[]; G.profiles={}; try{ setTab('chats'); }catch{} renderAtts(); refreshChip(); $('in').placeholder=PLACE.chat; $('onb').hidden=true; $('rs').hidden=true; $('role').hidden=true; $('vgate').hidden=true; $('profile').hidden=true; $('app').hidden=true; $('dot').className='dot'; $('stxt').textContent=''; route(); }
+function leaveApp(){ try{ GCALL.end(); CALLS.stop(); }catch{} welcomeSignOut(); if(window.dmReset) dmReset(); v4Reset(); user=null; chats=[]; cur=null; pending=[]; lib.length=0; mode='chat'; stopBday(); PHONE=null; $('pnudge').hidden=true; stopGroup(); stopPoll(); G.list=[]; G.profiles={}; try{ setTab('chats'); }catch{} renderAtts(); refreshChip(); $('in').placeholder=PLACE.chat; $('onb').hidden=true; document.body.classList.remove('onboarding-active'); $('rs').hidden=true; $('role').hidden=true; $('vgate').hidden=true; $('profile').hidden=true; $('app').hidden=true; $('dot').className='dot'; $('stxt').textContent=''; route(); }
 async function enterApp(session){
   if(session&&session.user&&session.user.user_metadata&&session.user.user_metadata.must_change_password===true&&!mustChange){ mustChange=true; recovering=true; $('rs-h').textContent='Create Your // Password'; $('rs-note').textContent='You signed in with a temporary password. Choose your own new password to continue.'; route(); return; }
   if (user && user.id===session.user.id) return;
@@ -4466,7 +4479,7 @@ const CITES=[['apa','APA 7th'],['harvard','Harvard'],['chicago','Chicago (author
 const DETAILS=[['concise','Short and direct'],['balanced','Balanced'],['detailed','Detailed and thorough']];
 let ob=null, obStep=0, obDone=null;
 const obSteps=()=>{ const s=['name','use','role','cite','detail']; if(!meta().dob) s.push('dob'); return s; };
-function openOnb(done){ const p=prefs(); ob={callme:callme(),use:[...(p.use||[])],role:p.role||'',cite:p.cite,detail:p.detail,dob:''}; obStep=0; obDone=done||null; $('onb').hidden=false; drawOnb(); }
+function openOnb(done){ const p=prefs(); ob={callme:callme(),use:[...(p.use||[])],role:p.role||'',cite:p.cite,detail:p.detail,dob:''}; obStep=0; obDone=done||null; $('app').hidden=true; document.body.classList.add('onboarding-active'); $('onb').hidden=false; drawOnb(); }
 function drawOnb(){
   const steps=obSteps(), s=steps[obStep], body=$('onb-body'); body.innerHTML=''; $('onb-msg').textContent='';
   $('onb-step').textContent='Step '+(obStep+1)+' of '+steps.length; $('onb-back').hidden=obStep===0; $('onb-next').textContent=obStep===steps.length-1?'Finish':'Next';
@@ -4490,10 +4503,10 @@ async function obFinish(){
   $('onb-next').disabled=true;
   const ok=await savePrefs({callme:ob.callme,use:ob.use,role:ob.role,cite:ob.cite,detail:ob.detail},{onboarded:true,...(ob.dob?{dob:ob.dob}:{})});
   $('onb-next').disabled=false; if(!ok){ $('onb-msg').textContent=$('p-msg').textContent||'Could not save. Try again.'; return; }
-  $('onb').hidden=true; toast('You are all set. Change these any time in your profile.'); const d=obDone; obDone=null; if(d) d(); startBday();
+  $('onb').hidden=true; document.body.classList.remove('onboarding-active'); $('app').hidden=false; toast('You are all set. Change these any time in your profile.'); const d=obDone; obDone=null; if(d) d(); startBday();
 }
 $('onb-next').onclick=obNext; $('onb-back').onclick=()=>{ if(obStep>0){ obStep--; drawOnb(); } };
-$('onb-skip').onclick=async()=>{ $('onb').hidden=true; await sb.auth.updateUser({data:{onboarded:true}}).then(r=>{ if(r.data&&r.data.user) user=r.data.user; }); const d=obDone; obDone=null; if(d) d(); };
+$('onb-skip').onclick=async()=>{ $('onb').hidden=true; await sb.auth.updateUser({data:{onboarded:true}}).then(r=>{ if(r.data&&r.data.user) user=r.data.user; }); document.body.classList.remove('onboarding-active'); $('app').hidden=false; const d=obDone; obDone=null; if(d) d(); };
 
 /* ---------- six-digit email verification ---------- */
 const needsVerify=()=>{ if(CFG.VERIFY_EMAIL!==true) return false; const m=(user&&user.user_metadata)||{}; return !!(user&&m.nv===true&&m.ev!==true); };
