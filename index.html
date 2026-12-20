@@ -44,18 +44,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 h1{font:700 2rem/1.15 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0 0 6px}
 /* auth */
-.auth{position:fixed;inset:0;z-index:20;background:rgba(8,14,26,.6);overflow-y:auto;display:flex;padding:16px}.card{position:relative;margin:auto}
-/* First-run onboarding is a dedicated screen, never a translucent overlay on the landing page or app. */
-.onb-screen{z-index:45;background:var(--bg);align-items:center;justify-content:center;padding:clamp(16px,4vw,36px);}
-.onb-screen .onb-card{width:min(100%,560px);max-width:560px;max-height:calc(100dvh - 32px);overflow-y:auto;padding:clamp(22px,4vw,36px);border-radius:20px;box-shadow:0 24px 80px rgba(0,0,0,.22);}
-.onb-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px;color:var(--ink)}
-.onb-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--sky);color:var(--onsky);font-weight:800;font-size:1.35rem;}
-.onb-brand b,.onb-brand small{display:block;line-height:1.25}.onb-brand b{letter-spacing:.08em;font-size:.9rem}.onb-brand small{color:var(--muted);font-size:.78rem;margin-top:3px}
-.onb-intro{margin:0 0 22px;color:var(--muted);font-size:.92rem;line-height:1.55}
-.onb-screen #onb-step{margin:0 0 5px;color:var(--sky);font-weight:700;letter-spacing:.04em}
-.onb-screen #onb-body{margin-top:8px}.onb-screen .row{gap:10px;flex-wrap:wrap}.onb-screen .row button{flex:1;min-width:100px}
-@media(max-width:520px){.onb-screen{padding:12px}.onb-screen .onb-card{max-height:calc(100dvh - 24px);padding:20px;border-radius:16px}.onb-screen .row{display:grid;grid-template-columns:1fr 1fr}.onb-screen .row button:last-child{grid-column:1/-1}}
-.close{position:absolute;top:10px;right:12px;background:none;border:0;font-size:1.2rem;color:var(--muted);cursor:pointer;padding:6px}.pw{position:relative}.pw input{padding-right:64px}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--muted);cursor:pointer;font-size:1.1rem;padding:6px}.meter{height:4px;border-radius:2px;background:var(--line);margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--bad);transition:width .2s,background .2s}.rules{list-style:none;margin:6px 0 0;padding:0;font-size:.8rem;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}.rules .y{color:var(--ok)}.gb{display:flex;gap:8px;margin-left:auto}.gb button,.sbt{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:.9rem}.gb .pri{background:var(--sky);color:var(--onsky);border-color:var(--sky)}.toast{position:fixed;top:16px;right:16px;z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.9rem}.legal{text-align:center;font-size:.78rem;color:var(--muted);margin:2px 0 0}.legal a{color:inherit;margin:0 8px}
+.auth{position:fixed;inset:0;z-index:20;background:rgba(8,14,26,.6);overflow-y:auto;display:flex;padding:16px}.card{position:relative;margin:auto}.close{position:absolute;top:10px;right:12px;background:none;border:0;font-size:1.2rem;color:var(--muted);cursor:pointer;padding:6px}.pw{position:relative}.pw input{padding-right:64px}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--muted);cursor:pointer;font-size:1.1rem;padding:6px}.meter{height:4px;border-radius:2px;background:var(--line);margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--bad);transition:width .2s,background .2s}.rules{list-style:none;margin:6px 0 0;padding:0;font-size:.8rem;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}.rules .y{color:var(--ok)}.gb{display:flex;gap:8px;margin-left:auto}.gb button,.sbt{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:.9rem}.gb .pri{background:var(--sky);color:var(--onsky);border-color:var(--sky)}.toast{position:fixed;top:16px;right:16px;z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.9rem}.legal{text-align:center;font-size:.78rem;color:var(--muted);margin:2px 0 0}.legal a{color:inherit;margin:0 8px}
 .card{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
 .sub{color:var(--muted);margin:0 0 20px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin-bottom:18px}
@@ -540,7 +529,7 @@ html{scroll-behavior:auto}}
 .welcome-art{display:block;width:min(210px,52vw);height:auto;aspect-ratio:1;object-fit:cover;margin:0 auto 18px;border-radius:28px;border:1px solid var(--line);box-shadow:0 0 50px color-mix(in srgb,var(--sky) 30%,transparent),0 14px 36px #0006}
 .empty .sayhi{font-size:1.15rem;color:var(--ink);margin:6px 0 4px;font-weight:600}
 /* ===== v4 ===== */
-.maint{position:relative;flex:none;z-index:1;margin:8px 12px 0;padding:9px 14px;border:1px solid color-mix(in srgb,var(--gold) 38%,var(--line));border-left:4px solid var(--gold);border-radius:10px;background:color-mix(in srgb,var(--gold) 13%,var(--card));color:var(--ink);text-align:left;font-size:.9rem;line-height:1.45;font-weight:600;overflow-wrap:anywhere}
+.maint{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--gold);color:#111;text-align:center;padding:7px 12px;font-size:.9rem;font-weight:600}
 .bellbtn{position:relative}.bdg{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;border-radius:9px;background:var(--bad);color:#fff;font-size:.68rem;font-weight:700;display:grid;place-items:center;padding:0 4px;font-style:normal}
 .adm-entry{margin:6px 10px 0;position:relative;text-align:left}.adm-entry .bdg{top:8px;right:10px}
 .notif{position:fixed;top:56px;right:12px;z-index:45;width:min(400px,calc(100vw - 24px));max-height:min(78vh,640px);display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
@@ -952,6 +941,30 @@ html.in-call body{overflow:hidden}
 .msg .mdtbl{overflow-x:auto;margin:.7em 0;border:1px solid var(--line);border-radius:10px}
 .msg .mdtbl table{border-collapse:collapse;width:100%;font-size:.92em}.msg .mdtbl th,.msg .mdtbl td{padding:7px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 .msg .mdtbl th{font-weight:700;background:var(--panel)}.msg .mdtbl tr:last-child td{border-bottom:0}
+
+/* ---- dedicated full-screen stages: onboarding, email code, maintenance (opaque, never an overlay on the app) ---- */
+.stage{position:fixed;inset:0;z-index:70;background:var(--bg);color:var(--ink);overflow-y:auto;display:flex;padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
+.stage[hidden]{display:none!important}
+.stage-in{width:min(540px,100%);margin:auto;padding:8px 0}
+.stage-brand{font:800 1.05rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;color:var(--sky);margin-bottom:22px}
+.stage-title{margin:0 0 6px;font-size:1.55rem;line-height:1.2}.stage-sub{margin:0 0 18px;color:var(--muted);line-height:1.5;font-size:.95rem}
+.stage-bar{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin:4px 0 10px}.stage-bar i{display:block;height:100%;width:0;background:var(--sky);border-radius:3px;transition:width .25s ease}
+.stage-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;margin-top:6px}
+.stage .opt{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:8px 0;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg)}
+.stage .opt:has(input:checked){border-color:var(--sky);background:color-mix(in srgb,var(--sky) 10%,var(--bg))}
+.stage .stage-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.stage .stage-row .btn{margin-top:0;width:auto;flex:1 1 120px}
+.ob-recover{margin-top:14px;padding:14px;border:1px solid var(--bad);border-radius:10px;background:color-mix(in srgb,var(--bad) 8%,var(--bg))}.ob-recover p{margin:6px 0 0;color:var(--muted);font-size:.92rem}
+body:has(.stage:not([hidden])){overflow:hidden}
+.otp{display:flex;gap:8px;justify-content:center;margin:16px 0 4px}.otp input{width:46px;height:56px;text-align:center;font:700 1.5rem/1 ui-monospace,Menlo,Consolas,monospace;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0}
+.otp input:focus{outline:0;border-color:var(--sky);box-shadow:0 0 0 3px color-mix(in srgb,var(--sky) 25%,transparent)}
+@media (max-width:380px){.otp input{width:40px;height:52px}}
+.vg-req{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:12px 14px;border:1px solid var(--ok);border-radius:10px;background:color-mix(in srgb,var(--ok) 10%,var(--bg));margin:14px 0 0}.vg-req b{display:block}.vg-req span{color:var(--muted);font-size:.9rem}
+.vg-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:12px}.vg-links button{background:none;border:0;color:var(--sky);cursor:pointer;font:inherit;text-decoration:underline;padding:4px}.vg-links button:disabled{color:var(--muted);text-decoration:none;cursor:default}
+#maintpage{position:fixed;inset:0;z-index:2147483001;background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:auto}
+#maintpage[hidden]{display:none!important}#maintpage .mt-in{max-width:460px}
+#maintpage .mt-ic{font-size:2.6rem;margin-bottom:10px}#maintpage h1{font-size:1.5rem;line-height:1.35;margin:14px 0 8px}#maintpage p{color:var(--muted);margin:0}
+#maintpage .mt-staff{margin-top:34px;background:none;border:0;color:var(--muted);font-size:.78rem;cursor:pointer;text-decoration:underline;opacity:.7}
+body.maint-on>*:not(#maintpage):not(script):not(style):not(link){display:none!important}
 </style>
 <style id="gs-css">
 .sicon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}
@@ -1259,12 +1272,17 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
  <div class="rsfoot"><button class="btn alt" id="rs-add" type="button">+ Add documents</button><button class="btn" id="rs-done" type="button">Done</button></div>
  <input id="rs-file" type="file" multiple hidden>
 </div></section>
-<section id="onb" class="auth onb-screen" hidden><div class="card onb-card">
- <div class="onb-brand"><span class="onb-mark">G</span><span><b>GARO AI</b><small>Personalise your workspace</small></span></div>
- <p class="onb-intro">A few quick questions will help Garo tailor your experience. You can change these preferences later in your profile.</p>
- <p class="hint" id="onb-step"></p><h1 id="onb-q" style="font-size:1.4rem;margin:4px 0 12px"></h1><div id="onb-body"></div>
- <p class="hint" id="onb-msg" role="alert" style="color:var(--bad)"></p>
- <div class="row" style="margin-top:14px"><button class="btn alt" id="onb-skip" type="button">Skip for now</button><button class="btn alt" id="onb-back" type="button">Back</button><button class="btn" id="onb-next" type="button">Next</button></div>
+<section id="onb" class="stage" hidden role="dialog" aria-modal="true" aria-label="Personalise your workspace"><div class="stage-in">
+ <div class="stage-brand">GARO AI</div>
+ <h2 class="stage-title">Personalise your workspace</h2>
+ <p class="stage-sub">A few quick questions will help Garo tailor your experience. You can change these preferences later in your profile.</p>
+ <div class="stage-bar" aria-hidden="true"><i id="onb-bar"></i></div>
+ <div class="stage-card">
+  <p class="hint" id="onb-step" style="margin-top:0"></p><h1 id="onb-q" style="font-size:1.3rem;margin:4px 0 12px"></h1><div id="onb-body"></div>
+  <p class="hint" id="onb-msg" role="alert" style="color:var(--bad);min-height:1.2em"></p>
+  <div class="ob-recover" id="onb-recover" hidden><b>Your sign-in session has ended</b><p>Your answers could not be saved, but they are kept on this device. Sign in again and you will pick up where you left off.</p><button class="btn" id="onb-resign" type="button">Sign in again</button></div>
+  <div class="stage-row" id="onb-btns"><button class="btn alt" id="onb-skip" type="button">Skip for now</button><button class="btn alt" id="onb-back" type="button">Back</button><button class="btn" id="onb-next" type="button">Next</button></div>
+ </div>
 </div></section>
 <div id="cc" class="cc" role="dialog" aria-label="Cookies and local storage" hidden>
  <button class="cc-x" id="cc-x" type="button" aria-label="Close and keep only essential cookies" title="Close">✕</button>
@@ -1318,17 +1336,22 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
  <button class="bp-go" id="bp-go" type="button">Make a Wish &amp; Blow Candles</button>
  <button class="bp-msg" id="bp-msg" type="button">See my message from Garo</button>
 </div></section>
-<section id="vgate" class="auth" hidden style="z-index:60"><div class="card" style="text-align:center" role="dialog" aria-label="Verify your email">
- <h1>Code Requested</h1>
- <p class="sub" id="vg-sub">Enter the six-digit code sent to your email address.</p>
- <input class="sin" id="vg-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Enter the code" style="text-align:center;letter-spacing:.3em;font-size:1.2rem;margin-top:14px">
- <button class="btn" id="vg-ok" type="button">Verify</button>
- <button class="btn alt" id="vg-send" type="button">Resend code</button>
- <p class="hint" id="vg-msg" role="status" aria-live="polite" style="min-height:1.3em;margin-top:12px"></p>
- <p class="hint">No email after a few minutes? Check Spam or Promotions, then tap the button again.</p>
- <button class="btn alt" id="vg-skip" type="button" hidden>Not now</button>
- <button class="btn alt" id="vg-out" type="button">Log out</button>
+<section id="vgate" class="stage" hidden style="z-index:75" role="dialog" aria-modal="true" aria-label="Verify your email"><div class="stage-in" style="text-align:center">
+ <div class="stage-brand">GARO AI</div>
+ <h1 class="stage-title">Verify your email</h1>
+ <p class="stage-sub" id="vg-sub">We will email a six-digit code to confirm this address.</p>
+ <div class="stage-card">
+  <div class="vg-req" id="vg-req" hidden><span aria-hidden="true" style="font-size:1.3rem">✅</span><div><b>Code requested</b><span id="vg-req-t"></span></div></div>
+  <div class="otp" id="vg-boxes" role="group" aria-label="Six-digit code"></div>
+  <input id="vg-code" type="hidden">
+  <button class="btn" id="vg-ok" type="button">Verify</button>
+  <p class="hint" id="vg-msg" role="status" aria-live="polite" style="min-height:1.3em;margin-top:12px"></p>
+  <div class="vg-links"><button id="vg-send" type="button">Send me a code</button><button id="vg-paste" type="button" hidden>Paste code</button></div>
+  <p class="hint">No email after a few minutes? Check Spam or Promotions, then tap resend.</p>
+  <div class="stage-row"><button class="btn alt" id="vg-skip" type="button" hidden>Not now</button><button class="btn alt" id="vg-out" type="button">Log out</button></div>
+ </div>
 </div></section>
+<div id="maintpage" hidden role="alert"><div class="mt-in"><div class="stage-brand" style="margin-bottom:6px">GARO AI</div><div class="mt-ic" aria-hidden="true">🛠</div><h1 id="mt-msg">Garo is being updated. Please check back shortly.</h1><p id="mt-sub"></p><button class="mt-staff" id="mt-staff" type="button">Staff sign in</button></div></div>
 <section id="profile" class="auth" hidden><div class="card pmenu" role="dialog" aria-label="Profile and settings">
  <div class="phead"><button class="pav" id="p-avbtn" type="button" aria-label="Change profile photo" title="Change profile photo"><span class="av big" id="p-av"></span><span class="pcam" aria-hidden="true">📷</span></button><div class="pwho"><b id="p-who"></b><small id="p-email"></small></div><button class="plog" id="p-logout" type="button">Log out</button><button class="rsx" id="p-close" type="button" aria-label="Close profile" title="Close">✕</button></div>
  <div class="pbody">
@@ -1405,6 +1428,7 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
  </div></section>
 
 <!-- ===== v4 additions ===== -->
+<div id="maint" class="maint" role="status" hidden></div>
 <aside id="notif" class="notif" role="dialog" aria-label="Notifications" hidden>
  <div class="nhead"><b>Notifications</b><button type="button" id="n-all" class="sbt">Mark all read</button><button type="button" id="n-close" class="sbt" aria-label="Close">✕</button></div>
  <div class="nfs"><button type="button" class="nf" data-f="all" aria-pressed="true">All</button><button type="button" class="nf" data-f="unread" aria-pressed="false">Unread</button><button type="button" class="nf" data-f="mentions" aria-pressed="false">Mentions</button><button type="button" class="nf" data-f="groups" aria-pressed="false">Groups</button><button type="button" class="nf" data-f="admin" aria-pressed="false">Admin</button></div>
@@ -1479,8 +1503,7 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
   <div class="foot"><div id="guestfoot"><strong>Keep your chats</strong><p class="hint">Log in to save conversations and pick a model.</p><button class="sbt" id="gf-in" type="button">Log in</button></div><div id="userfoot" hidden><button class="pbtn" id="pbtn" type="button" aria-label="Open profile"><span class="av" id="av"></span><span id="who"></span></button></div></div>
  </aside>
  <main class="main" id="garomain">
-  <div id="maint" class="maint" role="status" aria-live="polite" hidden></div>
- <div class="top">
+  <div class="top">
    <button id="menu" type="button" aria-label="Open chats">☰</button><button class="sbt" id="sbtoggle" type="button" aria-label="Toggle sidebar" style="border-radius:8px;padding:5px 10px">☰</button>
    <span class="ttl">Garo</span><span class="ctitle" id="ctitle">New Chat</span><select id="model" aria-label="Model" hidden></select>
    <span class="dot" id="dot"></span><span class="stxt" id="stxt"></span><div class="gb" id="gb"><button type="button" id="b-in">Log in</button><button type="button" class="pri" id="b-up">Sign up free</button></div>
@@ -1617,8 +1640,8 @@ const CFG = {
   API_URL: "https://garoai.duckdns.org",
   CALL_WS_URL: "",         // Call Garo audio backend, e.g. "wss://garoai.duckdns.org/v1/call". Empty = use the built-in browser voice pipeline (works today). See GARO-CALL-BACKEND.md
   RESET_MODE: "supabase",   // "supabase": reset emails go out through Supabase (set Brevo/any SMTP in Supabase > Authentication > SMTP). "function": use our own Edge Function "send-reset" (Gmail/SMTP) instead.
-  VERIFY_EMAIL: false,     // Legacy post-login code gate is off; new signup verification is enforced by Supabase Confirm email.
-  REQUIRE_VERIFY: true,    // Legacy post-login gate setting; does not disable Supabase signup email confirmation.
+  VERIFY_EMAIL: true,      // true: new people confirm their email with a six-digit code right after registering (Supabase "Confirm email" stays OFF; the code is checked by Supabase verifyOtp). false: no code screen at all.
+  REQUIRE_VERIFY: true,    // true: new accounts get in at once, then must confirm their email with an emailed code before using the app. false: they only see a Not now button.
   GOOGLE: false,           // set true after enabling Google in Supabase -> Authentication -> Providers
   ADMIN_URL: "https://garoai-admin.duckdns.org",
   ADMIN_EMAILS: ["digaroinyang@gmail.com"],   // only decides who is offered the admin shortcut; the admin console has its own login
@@ -1629,9 +1652,6 @@ const sb = supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
 const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let user = null, chats = [], cur = null, busy = false, ctl = null, pending = [], mode = 'chat';
-// A new signup stays here until Supabase confirms its six-digit email OTP.
-let pendingSignupEmail = '';
-try { pendingSignupEmail = sessionStorage.getItem('garo-pending-signup-email') || ''; } catch {}
 const lib = [];                       // Deep Research sources, kept in memory for this session
 const applyTheme=t=>{ if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; else delete document.documentElement.dataset.theme; };
 applyTheme(localStorage.getItem('dv-theme')||'dark');
@@ -1688,7 +1708,6 @@ function route(){
   if(j){ setPendingInvite(j[1]); history.replaceState(null,'',location.pathname+location.search);
     if(user){ handleJoin(); return; } view('login'); say('msg-in','Sign in or register to join the group you were invited to.','ok'); return; }
   if(recovering){ view('reset'); return; }
-  if(pendingSignupEmail){ showSignupVerify(pendingSignupEmail); return; }
   if(user) return;                                   // signed in: stay in the app
   if(h==='peek'){ startPeek(); return; }
   view(['login','register','forgot'].includes(h)?h:'landing');
@@ -1697,19 +1716,8 @@ window.addEventListener('hashchange',route);
 function startPeek(){ $('site').hidden=true; curView=null; guestUI(true); $('model').innerHTML='<option>Sneak Peek model</option>'; newChat(); }
 
 $('f-in').onsubmit = async e => { e.preventDefault(); busyBtn(e.target,true); say('msg-in','');
-  const email=$('in-email').value.trim().toLowerCase();
-  const {error}=await sb.auth.signInWithPassword({email,password:$('in-pass').value});
-  busyBtn(e.target,false);
-  if(error){
-    if(/not confirmed|email_not_confirmed/i.test(String(error.message)+String(error.code))){
-      pendingSignupEmail=email; try{ sessionStorage.setItem('garo-pending-signup-email',email); }catch{}
-      showSignupVerify(email); say('vg-msg','This account still needs email verification. Enter your signup code or request a new one.','ok');
-    } else {
-      say('msg-in',friendly(error),'err'); const b=$('msg-in').parentNode.querySelector('.au-resend'); if(b) b.remove();
-    }
-    const i=uaInfo(); sb.rpc('log_failed_login',{p_email:email,p_ua:i.ua,p_browser:i.browser,p_os:i.os}).then(()=>{},()=>{});
-  }
-};
+  const {error}=await sb.auth.signInWithPassword({email:$('in-email').value.trim().toLowerCase(),password:$('in-pass').value});
+  busyBtn(e.target,false); if(error){ say('msg-in',friendly(error),'err'); if(/not confirmed|email_not_confirmed/i.test(String(error.message)+String(error.code))) resendBox('msg-in',$('in-email').value.trim().toLowerCase(),'signup'); else { const b=$('msg-in').parentNode.querySelector('.au-resend'); if(b) b.remove(); } const i=uaInfo(); sb.rpc('log_failed_login',{p_email:$('in-email').value.trim(),p_ua:i.ua,p_browser:i.browser,p_os:i.os}).then(()=>{},()=>{}); } };
 
 $('f-up').onsubmit = async e => { e.preventDefault(); say('msg-up','');
   if(SETTINGS.allow_registration===false) return say('msg-up','New sign-ups are paused for now. Please try again later.','err');
@@ -1726,34 +1734,28 @@ $('f-up').onsubmit = async e => { e.preventDefault(); say('msg-up','');
   if(!strong(p)) return say('msg-up','Password needs 10+ characters with a letter and a number.','err');
   if(p!==$('up-pass2').value) return say('msg-up','Passwords do not match.','err');
   if(!$('up-terms').checked) return say('msg-up','Please accept the Terms and Privacy Policy.','err');
-
   busyBtn(e.target,true);
-  // Supabase sends the signup OTP using the Confirm signup template ({{ .Token }}).
-  // Do not use the register Edge Function here: it bypasses email confirmation.
-  const {data:su,error}=await sb.auth.signUp({email,password:p,options:{data:{full_name:name.slice(0,60),country:$('up-country').value,dob,phone:pn.phone}}});
+  const {data:su,error}=await sb.auth.signUp({email,password:p,options:{emailRedirectTo:redirect,data:{full_name:name.slice(0,60),country:$('up-country').value,dob,phone:pn.phone,...(CFG.VERIFY_EMAIL===true?{nv:true}:{})}}});
   busyBtn(e.target,false);
-
-  if(error){
-    say('msg-up',friendly(error),'err');
-    if(/error sending|smtp|unexpected_failure/i.test(String(error.message)+String(error.code))) resendBox('msg-up',email,'signup');
-    return;
-  }
-  // Supabase returns an empty identities array when this email is already registered.
-  if(su&&su.user&&Array.isArray(su.user.identities)&&su.user.identities.length===0)
-    return say('msg-up','That email already has an account. Sign in, or use "Forgot password".','err');
-
-  if(su&&su.session){
-    // A session at signup means Supabase email confirmation is OFF. Do not let an unverified signup enter GARO AI.
-    await sb.auth.signOut({scope:'local'});
-    return say('msg-up','Email confirmation is not enabled in Supabase. Turn ON Authentication > Providers > Email > Confirm email, then try again.','err');
-  }
-  if(!su||!su.user) return say('msg-up','We could not complete registration. Please try again.','err');
-
-  pendingSignupEmail=email;
-  try{ sessionStorage.setItem('garo-pending-signup-email',email); }catch{}
-  e.target.reset(); CP_UP.set('NG'); updateMeter('');
-  showSignupVerify(email);
-};
+  if(error&&/rate limit|over_email_send_rate_limit|error sending|smtp|unexpected_failure/i.test(String(error.message)+String(error.code))){
+    /* The email service is busy: create the account without any email (Edge Function "register"), sign in, and verify afterwards. */
+    try{ busyBtn(e.target,true); const fr=await sb.functions.invoke('register',{body:{email,password:p,data:{full_name:name.slice(0,60),country:$('up-country').value,dob,phone:pn.phone}}});
+      if(!fr.error&&fr.data&&fr.data.ok){ const {data:si,error:se}=await sb.auth.signInWithPassword({email,password:p}); busyBtn(e.target,false);
+        if(!se&&si&&si.session){ e.target.reset(); CP_UP.set('NG'); updateMeter(''); if(CFG.VERIFY_EMAIL===true){ try{ await sb.auth.updateUser({data:{nv:true}}); }catch{} try{ await verifyGate(true); }catch{} } return; }
+        return say('msg-up','Your account was created. Sign in with your email and password.','ok'); }
+      busyBtn(e.target,false); let m=''; try{ m=(fr.error&&fr.error.context&&await fr.error.context.json()).error||''; }catch{} if(m) return say('msg-up',m,'err'); }catch{ busyBtn(e.target,false); } }
+  if(error){ say('msg-up',friendly(error),'err'); if(/error sending|smtp|unexpected_failure/i.test(String(error.message)+String(error.code))) resendBox('msg-up',email,'signup'); return; }
+  // Supabase hides whether an email is already registered: an empty identities list means it is.
+  if(su&&su.user&&Array.isArray(su.user.identities)&&su.user.identities.length===0) return say('msg-up','That email already has an account. Sign in, or use "Forgot password". No new email was sent.','err');
+  if(su&&su.session){ e.target.reset();   // email confirmation is switched off: signed in straight away, verify afterwards
+    CP_UP.set('NG'); updateMeter(''); return; }
+  /* Confirm email is still ON in Supabase, so no session came back. Create the account through the "register" function
+     (no email needed) and sign in right away, so nobody is left waiting on an inbox. */
+  try{ busyBtn(e.target,true); const fr2=await sb.functions.invoke('register',{body:{email,password:p,data:{full_name:name.slice(0,60),country:$('up-country').value,dob,phone:pn.phone}}});
+    if(!fr2.error&&fr2.data&&fr2.data.ok){ const {data:si2,error:se2}=await sb.auth.signInWithPassword({email,password:p}); busyBtn(e.target,false);
+      if(!se2&&si2&&si2.session){ e.target.reset(); CP_UP.set('NG'); updateMeter(''); if(CFG.VERIFY_EMAIL===true){ try{ await sb.auth.updateUser({data:{nv:true}}); }catch{} try{ await verifyGate(true); }catch{} } return; } }
+    busyBtn(e.target,false); }catch{ busyBtn(e.target,false); }
+  e.target.reset(); CP_UP.set('NG'); updateMeter(''); say('msg-up','Account created. We emailed a verification link to '+email+'. Open it, then sign in. Nothing in your inbox after a few minutes? Check Spam, then tap Resend.','ok'); resendBox('msg-up',email,'signup'); };
 
 $('f-forgot').onsubmit = async e => { e.preventDefault(); busyBtn(e.target,true);
   const em=$('fg-email').value.trim().toLowerCase(); if(!em){ busyBtn(e.target,false); return say('msg-fg','Enter your email.','err'); }
@@ -1850,14 +1852,13 @@ async function sessionAlive(){ if(!user) return; try{ const {error}=await sb.aut
 setInterval(sessionAlive,120000); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') sessionAlive(); });
 
 /* ---------- app ---------- */
-function leaveApp(){ try{ GCALL.end(); CALLS.stop(); }catch{} welcomeSignOut(); if(window.dmReset) dmReset(); v4Reset(); user=null; chats=[]; cur=null; pending=[]; lib.length=0; mode='chat'; stopBday(); PHONE=null; $('pnudge').hidden=true; stopGroup(); stopPoll(); G.list=[]; G.profiles={}; try{ setTab('chats'); }catch{} renderAtts(); refreshChip(); $('in').placeholder=PLACE.chat; $('onb').hidden=true; document.body.classList.remove('onboarding-active'); $('rs').hidden=true; $('role').hidden=true; $('vgate').hidden=true; $('profile').hidden=true; $('app').hidden=true; $('dot').className='dot'; $('stxt').textContent=''; route(); }
+function leaveApp(){ try{ GCALL.end(); CALLS.stop(); }catch{} welcomeSignOut(); if(window.dmReset) dmReset(); v4Reset(); user=null; chats=[]; cur=null; pending=[]; lib.length=0; mode='chat'; stopBday(); PHONE=null; $('pnudge').hidden=true; stopGroup(); stopPoll(); G.list=[]; G.profiles={}; try{ setTab('chats'); }catch{} renderAtts(); refreshChip(); $('in').placeholder=PLACE.chat; $('onb').hidden=true; $('rs').hidden=true; $('role').hidden=true; $('vgate').hidden=true; $('profile').hidden=true; $('app').hidden=true; $('dot').className='dot'; $('stxt').textContent=''; route(); }
 async function enterApp(session){
   if(session&&session.user&&session.user.user_metadata&&session.user.user_metadata.must_change_password===true&&!mustChange){ mustChange=true; recovering=true; $('rs-h').textContent='Create Your // Password'; $('rs-note').textContent='You signed in with a temporary password. Choose your own new password to continue.'; route(); return; }
   if (user && user.id===session.user.id) return;
   user = session.user; $('site').hidden=true; guestUI(false); setWho(); history.replaceState(null,'',location.pathname+location.search);
   window.MODELS_P=loadModels(); await loadChats(); welcomeNewSignIn(); newChat(); pollStatus(); resumePending(); dmInit();
   afterLogin();
-  if(CFG.REQUIRE_VERIFY!==undefined) verifyGate(false);
 }
 async function token(){ const {data:{session}}=await sb.auth.getSession(); return session && session.access_token; }
 async function loadModels(){
@@ -4469,9 +4470,24 @@ const callme=()=>{ const m=(user&&user.user_metadata)||{}; return ((m.prefs&&m.p
 const meta=()=>(user&&user.user_metadata)||{};
 function ageOf(dob){ const [Y,M,D]=dob.split('-').map(Number), t=new Date(); let a=t.getFullYear()-Y; if(t.getMonth()+1<M||(t.getMonth()+1===M&&t.getDate()<D)) a--; return a; }
 function underAge(){ const d=meta().dob; if(d&&ageOf(d)<16){ toast('Garo is for people aged 16 and over, so this account was signed out.'); sb.auth.signOut(); return true; } return false; }
+let saveNoSession=false;
+const SESSION_RE=/session missing|session_not_found|auth session|jwt|refresh token/i;
+/* A questionnaire answer can only be saved with a live Supabase session. This checks (and if needed refreshes) it first. */
+async function sessionOk(){
+  try{ const r=await sb.auth.getSession(); let ss=r&&r.data&&r.data.session;
+    if(!ss){ const rr=await sb.auth.refreshSession(); ss=rr&&rr.data&&rr.data.session; }
+    if(ss&&ss.user){ if(user&&user.id!==ss.user.id) return false; if(!user) user=ss.user; return true; }
+  }catch(e){ console.warn('[session] check failed',e); }
+  let st=false; try{ localStorage.setItem('_t','1'); localStorage.removeItem('_t'); st=true; }catch{}
+  console.warn('[session] no Supabase session. user in memory:',!!user,'| browser storage usable:',st);
+  return false;
+}
 async function savePrefs(patch,extra){
+  saveNoSession=false;
+  if(!(await sessionOk())){ saveNoSession=true; pmsg('Your sign-in session ended. Please sign in again.','err'); return false; }
   const {data,error}=await sb.auth.updateUser({data:{prefs:{...prefs(),...patch},...(extra||{})}});
-  if(error){ pmsg(error.message,'err'); return false; } user=data.user; setWho(); return true;
+  if(error){ if(SESSION_RE.test(String(error.message||'')+String(error.code||'')+String(error.name||''))){ saveNoSession=true; pmsg('Your sign-in session ended. Please sign in again.','err'); return false; } pmsg(error.message,'err'); return false; }
+  user=data.user; setWho(); return true;
 }
 const USES=['Studying and school work','Research and academic writing','Coding and building projects','Writing and content','Work and business','Just exploring'];
 const ROLES=['Student','Researcher or academic','Developer','Professional','Other'];
@@ -4479,10 +4495,18 @@ const CITES=[['apa','APA 7th'],['harvard','Harvard'],['chicago','Chicago (author
 const DETAILS=[['concise','Short and direct'],['balanced','Balanced'],['detailed','Detailed and thorough']];
 let ob=null, obStep=0, obDone=null;
 const obSteps=()=>{ const s=['name','use','role','cite','detail']; if(!meta().dob) s.push('dob'); return s; };
-function openOnb(done){ const p=prefs(); ob={callme:callme(),use:[...(p.use||[])],role:p.role||'',cite:p.cite,detail:p.detail,dob:''}; obStep=0; obDone=done||null; $('app').hidden=true; document.body.classList.add('onboarding-active'); $('onb').hidden=false; drawOnb(); }
+const OBK='dv-onb-draft';
+function obSaveDraft(){ try{ localStorage.setItem(OBK,JSON.stringify({email:user&&user.email||'',step:obStep,ob})); }catch{} }
+function obClearDraft(){ try{ localStorage.removeItem(OBK); }catch{} }
+function openOnb(done){ const p=prefs(); ob={callme:callme(),use:[...(p.use||[])],role:p.role||'',cite:p.cite,detail:p.detail,dob:''}; obStep=0; obDone=done||null;
+  try{ const d=JSON.parse(localStorage.getItem(OBK)||'null'); if(d&&user&&d.email&&d.email===user.email&&d.ob){ ob={...ob,...d.ob}; obStep=Math.min(d.step||0,obSteps().length-1); } }catch{}
+  $('onb-recover').hidden=true; $('onb-btns').hidden=false; $('onb').hidden=false; drawOnb();
+  sessionOk().then(ok=>{ if(!ok&&!$('onb').hidden) obRecover(); }); }
+function obRecover(){ obSaveDraft(); $('onb-msg').textContent=''; $('onb-recover').hidden=false; $('onb-btns').hidden=true; }
+$('onb-resign').onclick=async()=>{ obSaveDraft(); $('onb').hidden=true; try{ await sb.auth.signOut(); }catch{} try{ leaveApp(); }catch{} view('login'); say('msg-in','Please sign in again. Your setup answers were kept.','ok'); };
 function drawOnb(){
   const steps=obSteps(), s=steps[obStep], body=$('onb-body'); body.innerHTML=''; $('onb-msg').textContent='';
-  $('onb-step').textContent='Step '+(obStep+1)+' of '+steps.length; $('onb-back').hidden=obStep===0; $('onb-next').textContent=obStep===steps.length-1?'Finish':'Next';
+  $('onb-step').textContent='Step '+(obStep+1)+' of '+steps.length; $('onb-bar').style.width=Math.round((obStep+1)/steps.length*100)+'%'; $('onb').scrollTop=0; $('onb-back').hidden=obStep===0; $('onb-next').textContent=obStep===steps.length-1?'Finish':'Next';
   const opts=(type,name,list,isOn,set)=>{ for(const o of list){ const v=Array.isArray(o)?o[0]:o, t=Array.isArray(o)?o[1]:o;
     const l=el('label',{className:'opt'}), i=el('input',{type,name,checked:isOn(v)}); i.onchange=()=>set(v,i.checked); l.append(i,' '+t); body.append(l); } };
   if(s==='name'){ $('onb-q').textContent='What should Garo call you?'; const i=el('input',{type:'text',id:'onb-name',value:ob.callme,maxLength:40,placeholder:'Your first name'}); i.className='au-i-lite'; i.style.cssText='width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit'; i.oninput=()=>ob.callme=i.value.trim(); body.append(i); setTimeout(()=>i.focus(),0); }
@@ -4502,93 +4526,72 @@ function underAgeNow(){ toast('Garo is for people aged 16 and over, so this acco
 async function obFinish(){
   $('onb-next').disabled=true;
   const ok=await savePrefs({callme:ob.callme,use:ob.use,role:ob.role,cite:ob.cite,detail:ob.detail},{onboarded:true,...(ob.dob?{dob:ob.dob}:{})});
-  $('onb-next').disabled=false; if(!ok){ $('onb-msg').textContent=$('p-msg').textContent||'Could not save. Try again.'; return; }
-  $('onb').hidden=true; document.body.classList.remove('onboarding-active'); $('app').hidden=false; toast('You are all set. Change these any time in your profile.'); const d=obDone; obDone=null; if(d) d(); startBday();
+  $('onb-next').disabled=false; if(!ok){ if(saveNoSession) obRecover(); else $('onb-msg').textContent=$('p-msg').textContent||'Could not save. Try again.'; return; }
+  obClearDraft(); $('onb').hidden=true; toast('You are all set. Change these any time in your profile.'); const d=obDone; obDone=null; if(d) d(); startBday();
 }
 $('onb-next').onclick=obNext; $('onb-back').onclick=()=>{ if(obStep>0){ obStep--; drawOnb(); } };
-$('onb-skip').onclick=async()=>{ $('onb').hidden=true; await sb.auth.updateUser({data:{onboarded:true}}).then(r=>{ if(r.data&&r.data.user) user=r.data.user; }); document.body.classList.remove('onboarding-active'); $('app').hidden=false; const d=obDone; obDone=null; if(d) d(); };
+$('onb-skip').onclick=async()=>{
+  if(!(await sessionOk())) return obRecover();
+  const r=await sb.auth.updateUser({data:{onboarded:true}});
+  if(r.error){ if(SESSION_RE.test(String(r.error.message||'')+String(r.error.code||'')+String(r.error.name||''))) return obRecover(); $('onb-msg').textContent='Could not skip right now. Please try again.'; return; }
+  if(r.data&&r.data.user) user=r.data.user; obClearDraft(); $('onb').hidden=true; const d=obDone; obDone=null; if(d) d(); };
 
-/* ---------- six-digit email verification ---------- */
+/* ---------- verify email AFTER signing in (6-digit code). Registration itself sends no email, so it can never hit Supabase's email limit. ---------- */
 const needsVerify=()=>{ if(CFG.VERIFY_EMAIL!==true) return false; const m=(user&&user.user_metadata)||{}; return !!(user&&m.nv===true&&m.ev!==true); };
-let vgLeft=0, vgT=null;
-function vgPaint(){ const b=$('vg-send'); b.disabled=vgLeft>0; b.textContent=vgLeft>0?'Resend in '+vgLeft+'s':'Resend code'; }
+let vgLeft=0, vgT=null, vgBusy=false, vgAfter=null;
+const vgRun=()=>{ const f=vgAfter; vgAfter=null; if(f) f(); };
+const vgVal=()=>[...document.querySelectorAll('#vg-boxes input')].map(i=>i.value).join('');
+function vgFill(t){ const d=String(t||'').replace(/\D/g,'').slice(0,6), bx=[...document.querySelectorAll('#vg-boxes input')]; bx.forEach((i,k)=>i.value=d[k]||''); $('vg-code').value=d; if(d.length===6) bx[5].focus(); else if(bx[d.length]) bx[d.length].focus(); }
+(function(){ const w=$('vg-boxes'); for(let k=0;k<6;k++){ const i=el('input',{type:'text',inputMode:'numeric',maxLength:1,autocomplete:k===0?'one-time-code':'off'}); i.setAttribute('aria-label','Digit '+(k+1)); w.append(i);
+  i.addEventListener('input',()=>{ const d=i.value.replace(/\D/g,''); if(d.length>1){ vgFill(vgVal().slice(0,k)+d); return; } i.value=d; $('vg-code').value=vgVal(); if(d&&k<5) w.children[k+1].focus(); if(vgVal().length===6) $('vg-ok').click(); });
+  i.addEventListener('keydown',e=>{ if(e.key==='Backspace'&&!i.value&&k>0){ w.children[k-1].focus(); w.children[k-1].value=''; $('vg-code').value=vgVal(); } if(e.key==='Enter') $('vg-ok').click(); if(e.key==='ArrowLeft'&&k>0) w.children[k-1].focus(); if(e.key==='ArrowRight'&&k<5) w.children[k+1].focus(); });
+  i.addEventListener('paste',e=>{ const t=(e.clipboardData||window.clipboardData).getData('text'); if(t){ e.preventDefault(); vgFill(t); } }); }
+  if(navigator.clipboard&&navigator.clipboard.readText) $('vg-paste').hidden=false; })();
+function vgPaint(){ const b=$('vg-send'); b.disabled=vgLeft>0||vgBusy; b.textContent=vgLeft>0?'Resend code in '+vgLeft+'s':($('vg-req').hidden?'Send me a code':'Resend code'); }
 function vgCool(){ vgLeft=60; vgPaint(); clearInterval(vgT); vgT=setInterval(()=>{ vgLeft--; vgPaint(); if(vgLeft<=0) clearInterval(vgT); },1000); }
-function showSignupVerify(email){
-  $('site').hidden=true; $('app').hidden=true;
-  $('vg-sub').textContent='We sent a six-digit verification code to '+email+'. Enter it below to activate your GARO AI account.';
-  $('vg-code').value=''; $('vg-ok').disabled=false; $('vg-skip').hidden=true;
-  $('vg-send').hidden=false; $('vg-send').textContent='Resend code'; $('vg-out').textContent='Back to sign in';
-  say('vg-msg','Check your inbox, Spam or Promotions folder.','ok');
-  $('vgate').hidden=false;
-}
-async function vgSend(){
-  if(vgLeft>0) return;
-  const email=pendingSignupEmail || (user&&user.email);
-  if(!email) return;
-  $('vg-send').disabled=true; $('vg-send').textContent='Sending…';
-  // Pending new accounts must use resend(type: signup), which sends the Confirm signup OTP.
-  const result=pendingSignupEmail
-    ? await sb.auth.resend({type:'signup',email:pendingSignupEmail})
-    : await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
-  const error=result.error;
+async function vgSend(){ if(!user||vgLeft>0||vgBusy) return; vgBusy=true; $('vg-send').disabled=true; $('vg-send').textContent='Sending…';
+  /* Sends an emailed CODE (the {{ .Token }} in the Supabase email template). No emailRedirectTo: nothing here depends on a link. */
+  const {error}=await sb.auth.signInWithOtp({email:user.email,options:{shouldCreateUser:false}});
   if(error){ const em=String(error.message||'')+(error.code||'');
     say('vg-msg',/error sending|smtp|unexpected_failure|535|550/i.test(em)?'We could not send the email right now. Please try again in a few minutes.':friendly(error),'err');
-    vgLeft=0; vgPaint(); if(/rate|too many/i.test(em)) vgCool(); return; }
-  say('vg-msg','A new code has been sent to '+email+'. Check your inbox and Spam folder.','ok'); vgCool();
-}
+    vgBusy=false; vgLeft=0; vgPaint(); if(/rate|too many/i.test(em)) vgCool(); return; }
+  vgBusy=false; say('vg-msg',''); $('vg-req').hidden=false; $('vg-req-t').textContent='We sent a six-digit code to '+user.email+'. It can take a minute or two; check Spam or Promotions too.'; vgCool(); const f=document.querySelector('#vg-boxes input'); if(f) f.focus(); }
 async function verifyGate(autoSend){
   if(!user){ $('vgate').hidden=true; return; }
   try{ const {data}=await sb.auth.getUser(); if(data&&data.user) user=data.user; }catch{}
-  if(!needsVerify()){ $('vgate').hidden=true; return; }
-  $('vg-sub').textContent='Your account is ready. To keep using Garo, confirm '+user.email+' with the code we email you.';
-  $('vg-skip').hidden=CFG.REQUIRE_VERIFY!==false; $('vg-code').value=''; say('vg-msg',''); $('vgate').hidden=false; vgPaint();
+  if(!needsVerify()){ $('vgate').hidden=true; vgRun(); return; }
+  if(!$('vgate').hidden) return;                       // already showing: never reset it or send a second code
+  $('vg-sub').textContent='Your account is ready. To keep using Garo, confirm '+user.email+' with the six-digit code we email you.';
+  $('vg-skip').hidden=CFG.REQUIRE_VERIFY!==false; vgFill(''); $('vg-req').hidden=true; say('vg-msg',''); $('vgate').hidden=false; vgPaint();
   if(autoSend===true) vgSend(); }
 $('vg-send').onclick=vgSend;
-$('vg-skip').onclick=()=>{ $('vgate').hidden=true; };
-$('vg-out').onclick=()=>{
-  if(pendingSignupEmail){
-    pendingSignupEmail=''; try{ sessionStorage.removeItem('garo-pending-signup-email'); }catch{}
-    $('vgate').hidden=true; $('vg-out').textContent='Log out'; view('login'); return;
-  }
-  $('vgate').hidden=true; logoutLog().finally(()=>sb.auth.signOut());
-};
+$('vg-skip').onclick=()=>{ $('vgate').hidden=true; vgRun(); };
+$('vg-paste').onclick=async()=>{ try{ const t=await navigator.clipboard.readText(); const d=String(t).replace(/\D/g,''); if(d.length>=6) vgFill(d.slice(0,6)); else say('vg-msg','Copy the six-digit code from your email first, then tap Paste code.','err'); }catch{ say('vg-msg','Your browser did not allow pasting. Press and hold in the first box and choose Paste.','err'); } };
+$('vg-out').onclick=()=>{ $('vgate').hidden=true; vgAfter=null; logoutLog().finally(()=>sb.auth.signOut()); };
 $('vg-ok').onclick=async()=>{
-  const t=$('vg-code').value.replace(/\D/g,'');
+  const t=vgVal().replace(/\D/g,'');
   if(t.length<6) return say('vg-msg','Enter the six-digit code from your email.','err');
+  if(!user||!user.email) return say('vg-msg','Please sign in again.','err');
   $('vg-ok').disabled=true; say('vg-msg','Checking…');
-
-  if(pendingSignupEmail){
-    const email=pendingSignupEmail;
-    const {data,error}=await sb.auth.verifyOtp({email,token:t,type:'signup'});
-    if(error){ $('vg-ok').disabled=false; return say('vg-msg',/expired|invalid|otp|token/i.test(String(error.message||'')+String(error.code||''))?'That code is incorrect or has expired. Request a new code and try again.':friendly(error),'err'); }
-    pendingSignupEmail=''; try{ sessionStorage.removeItem('garo-pending-signup-email'); }catch{}
-    $('vg-ok').disabled=false; $('vg-code').value=''; $('vgate').hidden=true; $('vg-out').textContent='Log out';
-    const {data:{session}}=await sb.auth.getSession();
-    if(session){ await enterApp(session); toast('Email verified. Welcome to Garo!'); }
-    else { view('login'); say('msg-in','Your email is verified. Sign in with your email and password.','ok'); }
-    return;
-  }
-
-  if(!user||!user.email){ $('vg-ok').disabled=false; return say('vg-msg','Please sign in again.','err'); }
-  /* Legacy post-login verification flow for accounts explicitly marked nv=true. */
+  /* verifyOtp checks the code the person typed. type 'email' is what signInWithOtp issues; 'signup' and 'magiclink'
+     are tried only if Supabase answers with a code that does not match that type (older unconfirmed accounts). */
   let error=null;
   for(const type of ['email','signup','magiclink']){
     const r=await sb.auth.verifyOtp({email:user.email,token:t,type}); error=r.error;
     if(!error) break;
     if(!/invalid|expired|not found|otp|token/i.test(String(error.message||'')+String(error.code||''))) break;
   }
-  if(error){ $('vg-ok').disabled=false; return say('vg-msg',/expired|invalid|otp|token/i.test(String(error.message||'')+String(error.code||''))?'That code is wrong or has expired. Tap "Resend code" for a new one.':friendly(error),'err'); }
+  if(error){ $('vg-ok').disabled=false; vgFill(''); return say('vg-msg',/expired|invalid|otp|token/i.test(String(error.message||'')+String(error.code||''))?'That code is wrong or has expired. Tap "Send me a code" for a new one.':friendly(error),'err'); }
   try{ await sb.auth.updateUser({data:{ev:true}}); }catch{}
   try{ const {data}=await sb.auth.getUser(); if(data&&data.user) user=data.user; }catch{}
-  $('vg-ok').disabled=false; $('vg-code').value=''; $('vgate').hidden=true; toast('Email verified. Welcome to Garo!');
-};
-$('vg-code').addEventListener('input',()=>{ const c=$('vg-code'), d=c.value.replace(/\D/g,'').slice(0,8); if(c.value!==d) c.value=d; });
-$('vg-code').addEventListener('keydown',e=>{ if(e.key==='Enter') $('vg-ok').click(); });
+  $('vg-ok').disabled=false; vgFill(''); $('vgate').hidden=true; toast('Email verified. Welcome to Garo!'); vgRun(); };
 
 function afterLogin(){
   if(underAge()) return;
   const go=()=>{ if(isAdmin()&&!sessionStorage.getItem('dv-mode')) askMode(); startBday(); syncProfile(); loadGroups(); v4Start(); handleJoin(); loadPhone().then(maybeNudge); };
-  if(!meta().onboarded) openOnb(go); else go();
+  const proceed=()=>{ if(!meta().onboarded) openOnb(go); else go(); };
+  if(CFG.VERIFY_EMAIL===true&&needsVerify()){ vgAfter=proceed; verifyGate(true); return; }   // 1) verify email  2) onboarding  3) workspace
+  proceed();
 }
 
 /* profile: preferences and birthday */
@@ -4701,8 +4704,20 @@ const lsSet=(k,v)=>{ try{ if(v==null) localStorage.removeItem(k); else localStor
 /* ---------- platform settings (maintenance banner, sign-up switch) ---------- */
 async function loadSettings(){
   try{ const {data}=await sb.rpc('public_settings'); SETTINGS=data||{}; }catch{}
-  const m=$('maint'); if(SETTINGS.maintenance_mode===true){ m.textContent='🛠 '+(SETTINGS.maintenance_message||'Garo is being updated. Please check back shortly.'); m.hidden=false; } else m.hidden=true;
+  applyMaint();
 }
+/* Maintenance: everyone except the Administrator sees ONE clean standalone screen (nothing of the site or app behind it). The Administrator keeps the app plus a slim banner so they can switch it off. */
+const MAINT_DEFAULT='Garo is being updated. Please check back shortly.';
+let maintStaff=false, maintT=null;
+function applyMaint(){
+  const on=SETTINGS.maintenance_mode===true, custom=String(SETTINGS.maintenance_message||'').trim(), admin=isAdmin(), b=$('maint');
+  const block=on&&!admin&&!(maintStaff&&!user);
+  $('mt-msg').textContent=MAINT_DEFAULT; $('mt-sub').textContent=custom&&custom!==MAINT_DEFAULT?custom:'';
+  $('maintpage').hidden=!block; document.body.classList.toggle('maint-on',block);
+  if(on&&admin){ b.textContent='🛠 '+MAINT_DEFAULT+' (maintenance mode is ON; only you can see the app)'; b.hidden=false; } else b.hidden=true;
+  if(on&&maintStaff&&user&&!admin){ clearTimeout(maintT); maintT=setTimeout(async()=>{ if(!isAdmin()){ maintStaff=false; try{ await sb.auth.signOut(); }catch{} applyMaint(); } },5000); }
+}
+$('mt-staff').onclick=()=>{ maintStaff=true; applyMaint(); view('login'); };
 
 /* ---------- presence and sign-in history ---------- */
 let hbT=null;
@@ -5069,7 +5084,7 @@ $('p-notifs').onclick=()=>{ $('profile').hidden=true; openNotifPanel('bell'); };
 async function v4Start(){ try{ betGate(); }catch{}
   startPresence(); startNotifs(); loadSettings();
   syncPrivate(); loadNotifs(); try{ v10Start(); }catch{} try{ CALLS.start(); }catch{} loadAdminProfile().then(()=>quiet('is_site_admin')).then(v=>{ window.SITE_ADMIN=!!v; try{ setWho(); }catch{} return loadAdminThreads(); }); quiet('garo_schema_version').then(v=>{ if(isAdmin()&&!(Number(v)>=15)) toast('Database update needed: run GARO-SETUP-ALL.sql in Supabase.'); });
-  if(!ADMROLE_LOADED){ ADMROLE_LOADED=true; quiet('my_admin_role').then(r=>{ if(r) ADMROLE=r; }); }
+  if(!ADMROLE_LOADED){ ADMROLE_LOADED=true; quiet('my_admin_role').then(r=>{ if(r) ADMROLE=r; try{ applyMaint(); }catch{} }); }
 }
 function v4Reset(){
   stopPresence(); stopNotifs(); stopAdminThread(); closeNotif(); N.list=[]; N.ann=[]; N.seen.clear(); AT.threads=[]; AT.inbox=[]; AT.info={}; window.SITE_ADMIN=false; PRIV={}; ADMROLE=null; ADMROLE_LOADED=false;
