@@ -529,7 +529,7 @@ html{scroll-behavior:auto}}
 .welcome-art{display:block;width:min(210px,52vw);height:auto;aspect-ratio:1;object-fit:cover;margin:0 auto 18px;border-radius:28px;border:1px solid var(--line);box-shadow:0 0 50px color-mix(in srgb,var(--sky) 30%,transparent),0 14px 36px #0006}
 .empty .sayhi{font-size:1.15rem;color:var(--ink);margin:6px 0 4px;font-weight:600}
 /* ===== v4 ===== */
-.maint{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--gold);color:#111;text-align:center;padding:7px 12px;font-size:.9rem;font-weight:600}
+.maintb{margin:8px 12px 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--gold,#fbbf24);border-radius:10px;background:var(--panel);color:var(--text,inherit);font-size:.9rem;font-weight:600;line-height:1.4;flex:0 0 auto}.maintb.ok{border-left-color:#22c55e}
 .bellbtn{position:relative}.bdg{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;border-radius:9px;background:var(--bad);color:#fff;font-size:.68rem;font-weight:700;display:grid;place-items:center;padding:0 4px;font-style:normal}
 .adm-entry{margin:6px 10px 0;position:relative;text-align:left}.adm-entry .bdg{top:8px;right:10px}
 .notif{position:fixed;top:56px;right:12px;z-index:45;width:min(400px,calc(100vw - 24px));max-height:min(78vh,640px);display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
@@ -1428,7 +1428,6 @@ mode();t=setTimeout(window.skelDone,12000)})();</script>
  </div></section>
 
 <!-- ===== v4 additions ===== -->
-<div id="maint" class="maint" role="status" hidden></div>
 <aside id="notif" class="notif" role="dialog" aria-label="Notifications" hidden>
  <div class="nhead"><b>Notifications</b><button type="button" id="n-all" class="sbt">Mark all read</button><button type="button" id="n-close" class="sbt" aria-label="Close">✕</button></div>
  <div class="nfs"><button type="button" class="nf" data-f="all" aria-pressed="true">All</button><button type="button" class="nf" data-f="unread" aria-pressed="false">Unread</button><button type="button" class="nf" data-f="mentions" aria-pressed="false">Mentions</button><button type="button" class="nf" data-f="groups" aria-pressed="false">Groups</button><button type="button" class="nf" data-f="admin" aria-pressed="false">Admin</button></div>
@@ -4540,11 +4539,12 @@ $('onb-skip').onclick=async()=>{
 const needsVerify=()=>{ if(CFG.VERIFY_EMAIL!==true) return false; const m=(user&&user.user_metadata)||{}; return !!(user&&m.nv===true&&m.ev!==true); };
 let vgLeft=0, vgT=null, vgBusy=false, vgAfter=null;
 const vgRun=()=>{ const f=vgAfter; vgAfter=null; if(f) f(); };
+const OTP_LEN=6;
 const vgVal=()=>[...document.querySelectorAll('#vg-boxes input')].map(i=>i.value).join('');
-function vgFill(t){ const d=String(t||'').replace(/\D/g,'').slice(0,6), bx=[...document.querySelectorAll('#vg-boxes input')]; bx.forEach((i,k)=>i.value=d[k]||''); $('vg-code').value=d; if(d.length===6) bx[5].focus(); else if(bx[d.length]) bx[d.length].focus(); }
-(function(){ const w=$('vg-boxes'); for(let k=0;k<6;k++){ const i=el('input',{type:'text',inputMode:'numeric',maxLength:1,autocomplete:k===0?'one-time-code':'off'}); i.setAttribute('aria-label','Digit '+(k+1)); w.append(i);
-  i.addEventListener('input',()=>{ const d=i.value.replace(/\D/g,''); if(d.length>1){ vgFill(vgVal().slice(0,k)+d); return; } i.value=d; $('vg-code').value=vgVal(); if(d&&k<5) w.children[k+1].focus(); if(vgVal().length===6) $('vg-ok').click(); });
-  i.addEventListener('keydown',e=>{ if(e.key==='Backspace'&&!i.value&&k>0){ w.children[k-1].focus(); w.children[k-1].value=''; $('vg-code').value=vgVal(); } if(e.key==='Enter') $('vg-ok').click(); if(e.key==='ArrowLeft'&&k>0) w.children[k-1].focus(); if(e.key==='ArrowRight'&&k<5) w.children[k+1].focus(); });
+function vgFill(t){ const d=String(t||'').replace(/\D/g,'').slice(0,OTP_LEN), bx=[...document.querySelectorAll('#vg-boxes input')]; bx.forEach((i,k)=>i.value=d[k]||''); $('vg-code').value=d; if(d.length===OTP_LEN) bx[OTP_LEN-1].focus(); else if(bx[d.length]) bx[d.length].focus(); }
+(function(){ const w=$('vg-boxes'); for(let k=0;k<OTP_LEN;k++){ const i=el('input',{type:'text',inputMode:'numeric',maxLength:1,autocomplete:k===0?'one-time-code':'off'}); i.setAttribute('aria-label','Digit '+(k+1)); w.append(i);
+  i.addEventListener('input',()=>{ const d=i.value.replace(/\D/g,''); if(d.length>1){ vgFill(vgVal().slice(0,k)+d); return; } i.value=d; $('vg-code').value=vgVal(); if(d&&k<OTP_LEN-1) w.children[k+1].focus(); if(vgVal().length===OTP_LEN) $('vg-ok').click(); });
+  i.addEventListener('keydown',e=>{ if(e.key==='Backspace'&&!i.value&&k>0){ w.children[k-1].focus(); w.children[k-1].value=''; $('vg-code').value=vgVal(); } if(e.key==='Enter') $('vg-ok').click(); if(e.key==='ArrowLeft'&&k>0) w.children[k-1].focus(); if(e.key==='ArrowRight'&&k<OTP_LEN-1) w.children[k+1].focus(); });
   i.addEventListener('paste',e=>{ const t=(e.clipboardData||window.clipboardData).getData('text'); if(t){ e.preventDefault(); vgFill(t); } }); }
   if(navigator.clipboard&&navigator.clipboard.readText) $('vg-paste').hidden=false; })();
 function vgPaint(){ const b=$('vg-send'); b.disabled=vgLeft>0||vgBusy; b.textContent=vgLeft>0?'Resend code in '+vgLeft+'s':($('vg-req').hidden?'Send me a code':'Resend code'); }
@@ -4566,11 +4566,11 @@ async function verifyGate(autoSend){
   if(autoSend===true) vgSend(); }
 $('vg-send').onclick=vgSend;
 $('vg-skip').onclick=()=>{ $('vgate').hidden=true; vgRun(); };
-$('vg-paste').onclick=async()=>{ try{ const t=await navigator.clipboard.readText(); const d=String(t).replace(/\D/g,''); if(d.length>=6) vgFill(d.slice(0,6)); else say('vg-msg','Copy the six-digit code from your email first, then tap Paste code.','err'); }catch{ say('vg-msg','Your browser did not allow pasting. Press and hold in the first box and choose Paste.','err'); } };
+$('vg-paste').onclick=async()=>{ try{ const t=await navigator.clipboard.readText(); const d=String(t).replace(/\D/g,''); if(d.length>=OTP_LEN) vgFill(d.slice(0,OTP_LEN)); else say('vg-msg','Copy the six-digit code from your email first, then tap Paste code.','err'); }catch{ say('vg-msg','Your browser did not allow pasting. Press and hold in the first box and choose Paste.','err'); } };
 $('vg-out').onclick=()=>{ $('vgate').hidden=true; vgAfter=null; logoutLog().finally(()=>sb.auth.signOut()); };
 $('vg-ok').onclick=async()=>{
   const t=vgVal().replace(/\D/g,'');
-  if(t.length<6) return say('vg-msg','Enter the six-digit code from your email.','err');
+  if(t.length<OTP_LEN) return say('vg-msg','Enter the six-digit code from your email.','err');
   if(!user||!user.email) return say('vg-msg','Please sign in again.','err');
   $('vg-ok').disabled=true; say('vg-msg','Checking…');
   /* verifyOtp checks the code the person typed. type 'email' is what signInWithOtp issues; 'signup' and 'magiclink'
@@ -4706,17 +4706,31 @@ async function loadSettings(){
   try{ const {data}=await sb.rpc('public_settings'); SETTINGS=data||{}; }catch{}
   applyMaint();
 }
-/* Maintenance: everyone except the Administrator sees ONE clean standalone screen (nothing of the site or app behind it). The Administrator keeps the app plus a slim banner so they can switch it off. */
+/* Maintenance: visitors who are not signed in see ONE clean standalone screen. Signed-in people (admin included) keep working and see a slim notice at the top of the page, and a short 'updated' notice after it ends. */
 const MAINT_DEFAULT='Garo is being updated. Please check back shortly.';
 let maintStaff=false, maintT=null;
+function maintBar(txt,cls){
+  document.querySelectorAll('main.main').forEach(m=>{ let n=m.querySelector(':scope>.maintb'); if(!txt){ if(n) n.remove(); return; } if(!n){ n=el('div',{className:'maintb',role:'status'}); m.prepend(n); } n.className='maintb'+(cls?' '+cls:''); n.textContent=txt; });
+}
+let maintDoneT=null;
 function applyMaint(){
-  const on=SETTINGS.maintenance_mode===true, custom=String(SETTINGS.maintenance_message||'').trim(), admin=isAdmin(), b=$('maint');
-  const block=on&&!admin&&!(maintStaff&&!user);
+  const on=SETTINGS.maintenance_mode===true, custom=String(SETTINGS.maintenance_message||'').trim(), admin=isAdmin();
+  const block=on&&!admin&&!user&&!maintStaff;
   $('mt-msg').textContent=MAINT_DEFAULT; $('mt-sub').textContent=custom&&custom!==MAINT_DEFAULT?custom:'';
   $('maintpage').hidden=!block; document.body.classList.toggle('maint-on',block);
-  if(on&&admin){ b.textContent='🛠 '+MAINT_DEFAULT+' (maintenance mode is ON; only you can see the app)'; b.hidden=false; } else b.hidden=true;
-  if(on&&maintStaff&&user&&!admin){ clearTimeout(maintT); maintT=setTimeout(async()=>{ if(!isAdmin()){ maintStaff=false; try{ await sb.auth.signOut(); }catch{} applyMaint(); } },5000); }
+  let ls=null; try{ ls=localStorage; }catch{}
+  clearTimeout(maintDoneT);
+  if(on){
+    try{ ls&&(ls.setItem('dv-maint-seen','1'),ls.removeItem('dv-maint-done')); }catch{}
+    maintBar(user?'🛠 '+MAINT_DEFAULT+(custom&&custom!==MAINT_DEFAULT?' '+custom:''):'');
+  } else {
+    let until=0; try{ if(ls&&ls.getItem('dv-maint-seen')==='1'&&user){ until=Date.now()+90000; ls.setItem('dv-maint-done',String(until)); ls.removeItem('dv-maint-seen'); } else until=Number(ls&&ls.getItem('dv-maint-done'))||0; }catch{}
+    const left=until-Date.now();
+    if(user&&left>0){ maintBar('✅ Garo has been updated. Everything is back to normal.','ok'); maintDoneT=setTimeout(()=>maintBar(''),left); }
+    else maintBar('');
+  }
 }
+setInterval(()=>{ if(user&&document.visibilityState==='visible') loadSettings(); },45000);
 $('mt-staff').onclick=()=>{ maintStaff=true; applyMaint(); view('login'); };
 
 /* ---------- presence and sign-in history ---------- */
